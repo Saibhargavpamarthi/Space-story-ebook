@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,12 +26,12 @@
       width: 100%;
       height: 100dvh;
       overflow: hidden;
-      background: radial-gradient(ellipse 
-at 50% 35%, #171c3a 0%, #0b0e20 55%, #050711 100%);
+      background: radial-gradient(ellipse at 50% 35%, #171c3a 0%, #0b0e20 55%, #050711 100%);
       color: #f8fafc;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
 
     #starfield {
@@ -58,6 +59,7 @@ at 50% 35%, #171c3a 0%, #0b0e20 55%, #050711 100%);
        ========================================= */
     .toolbar {
       position: relative;
+      z-index: 20;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -96,8 +98,7 @@ at 50% 35%, #171c3a 0%, #0b0e20 55%, #050711 100%);
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, #38bdf8, #e879f9, #fbbf24);
-      box-shadow: 0 0 10px rgba(56, 189, 
-248, 0.85);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
       transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -139,7 +140,7 @@ at 50% 35%, #171c3a 0%, #0b0e20 55%, #050711 100%);
       align-items: center;
       justify-content: center;
       gap: 6px;
-      height: 31px;
+      height: 32px;
       padding: 0 12px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.2);
@@ -155,8 +156,9 @@ at 50% 35%, #171c3a 0%, #0b0e20 55%, #050711 100%);
       font-weight: 600;
       letter-spacing: 0.02em;
       cursor: pointer;
+      touch-action: manipulation;
       overflow: hidden;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
       white-space: nowrap;
     }
 
@@ -186,13 +188,12 @@ at 50% 35%, #171c3a 0%, #0b0e20 55%, #050711 100%);
     .btn:hover:not(:disabled)::after { left: 165%; }
 
     .btn:hover:not(:disabled) {
-      transform: translateY(-1.5px) 
-scale(1.02);
+      transform: translateY(-1.5px) scale(1.02);
       border-color: rgba(255, 255, 255, 0.48);
       box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 6px 16px rgba(0, 0, 0, 0.38);
     }
 
-    .btn:active:not(:disabled) { transform: translateY(0) scale(0.98); }
+    .btn:active:not(:disabled) { transform: translateY(0) scale(0.97); }
     .btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
     /* Distinct Glossy Active Color Finishes per Control */
@@ -225,8 +226,7 @@ scale(1.02);
     }
 
     #btnFullscreen.active {
-      background: linear-gradient(135deg, rgba(16, 185, 
-129, 0.62) 0%, rgba(4, 120, 87, 0.84) 100%);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.62) 0%, rgba(4, 120, 87, 0.84) 100%);
       border-color: #a7f3d0;
       color: #ecfdf5;
       box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.7), 0 0 20px rgba(16, 185, 129, 0.58);
@@ -251,8 +251,7 @@ scale(1.02);
       background: linear-gradient(135deg, rgba(20, 184, 166, 0.6) 0%, rgba(15, 118, 110, 0.82) 100%);
       border-color: #99f6e4;
       color: #f0fdfa;
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.7), 0 0 18px 
-rgba(20, 184, 166, 0.55);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.7), 0 0 18px rgba(20, 184, 166, 0.55);
     }
 
     #btnTheme.active {
@@ -266,8 +265,7 @@ rgba(20, 184, 166, 0.55);
       background: linear-gradient(135deg, rgba(234, 179, 8, 0.65) 0%, rgba(161, 98, 7, 0.85) 100%);
       border-color: #fef08a;
       color: #fefce8;
-      box-shadow: inset 0 1px 2px 
-rgba(255, 255, 255, 0.7), 0 0 20px rgba(234, 179, 8, 0.6);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.7), 0 0 20px rgba(234, 179, 8, 0.6);
     }
 
     @keyframes plasmaPulse {
@@ -301,6 +299,9 @@ rgba(255, 255, 255, 0.7), 0 0 20px rgba(234, 179, 8, 0.6);
       border-color: #fef08a;
       color: #1a1205;
       font-weight: 700;
+      padding: 0 18px;
+      height: 36px;
+      font-size: 0.82rem;
       box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.75), 0 4px 18px rgba(212, 166, 74, 0.45);
     }
 
@@ -324,6 +325,7 @@ rgba(255, 255, 255, 0.7), 0 0 20px rgba(234, 179, 8, 0.6);
       transform-style: preserve-3d;
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .cover-wrapper.hidden { display: none; }
@@ -365,6 +367,7 @@ rgba(255, 255, 255, 0.7), 0 0 20px rgba(234, 179, 8, 0.6);
       top: 0; bottom: 0; left: 13px; width: 3px;
       background: linear-gradient(90deg, rgba(0,0,0,0.6), rgba(255,255,255,0.12), rgba(0,0,0,0.4));
       z-index: 3;
+      pointer-events: none;
     }
 
     .hardcover.back-cover-style::before { left: auto; right: 13px; }
@@ -389,13 +392,14 @@ rgba(255, 255, 255, 0.7), 0 0 20px rgba(234, 179, 8, 0.6);
       height: 100%;
       object-fit: cover;
       transition: transform 6s ease;
+      pointer-events: none;
     }
 
     .cover-wrapper:hover .cover-art { transform: scale(1.04); }
 
     .cover-overlay {
       position: relative;
-      z-index: 2;
+      z-index: 4;
       padding: 36px 20px 18px;
       background: linear-gradient(to top, rgba(8, 10, 24, 0.96) 24%, rgba(8, 10, 24, 0.74) 72%, transparent 100%);
       text-align: center;
@@ -590,8 +594,7 @@ rgba(255, 255, 255, 0.7), 0 0 20px rgba(234, 179, 8, 0.6);
       background: linear-gradient(180deg, #111631 0%, #090d20 100%);
       color: #e2e8f0;
     }
-    body.theme-midnight .chapter-title 
-{ color: #fde68a; }
+    body.theme-midnight .chapter-title { color: #fde68a; }
     body.theme-midnight .chapter-tag { color: #7dd3fc; }
     body.theme-midnight .prose-flow { color: #cbd5e1; }
     body.theme-midnight .whisper-quote {
@@ -798,8 +801,7 @@ rgba(255, 255, 255, 0.7), 0 0 20px rgba(234, 179, 8, 0.6);
       display: block;
       left: 0;
       transform-origin: right center;
-      animation: flipPrevAnim 0.52s 
-cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+      animation: flipPrevAnim 0.52s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
     }
 
     .flip-face {
@@ -813,8 +815,7 @@ cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
 
     .flip-face.back {
       transform: rotateY(180deg);
-      background: linear-gradient(90deg, #eadbc0 0%, rgba(250,242,226,0.96) 
-45%, rgba(255,255,255,0.4) 82%, rgba(0,0,0,0.08) 100%);
+      background: linear-gradient(90deg, #eadbc0 0%, rgba(250,242,226,0.96) 45%, rgba(255,255,255,0.4) 82%, rgba(0,0,0,0.08) 100%);
       border-radius: 8px 0 0 8px;
     }
 
@@ -853,8 +854,7 @@ cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
       right: 0;
       border-style: solid;
       border-width: 0 0 18px 18px;
-      border-color: transparent transparent rgba(184, 132, 40, 0.28) 
-transparent;
+      border-color: transparent transparent rgba(184, 132, 40, 0.28) transparent;
     }
     .corner-zone.right:hover .corner-curl {
       border-width: 0 0 34px 34px;
@@ -989,8 +989,86 @@ transparent;
       background: rgba(8, 12, 30, 0.9);
       color: #f8fafc;
       font-size: 0.85rem;
-      margin: 10px 0 12px;
+      margin: 10px 0 8px;
       user-select: text;
+    }
+
+    .api-status {
+      font-size: 0.76rem;
+      min-height: 18px;
+      margin-bottom: 10px;
+      color: #7dd3fc;
+    }
+    .api-status.err { color: #fda4af; }
+    .api-status.ok { color: #6ee7b7; }
+
+    .studio-panel {
+      margin-top: 8px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(8, 12, 30, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .studio-progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: #e0f2fe;
+      font-weight: 600;
+    }
+
+    .studio-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .studio-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #fbbf24);
+      transition: width 0.25s ease;
+    }
+
+    .studio-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .studio-thumb {
+      width: 54px;
+      height: 72px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid rgba(212, 166, 74, 0.5);
+      background: #090d24;
+      flex-shrink: 0;
+    }
+
+    .studio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .btn-export {
+      width: 100%;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      border-color: #6ee7b7;
+      color: #ecfdf5;
+      font-weight: 700;
+      height: 36px;
+      font-size: 0.8rem;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.6), 0 4px 16px rgba(16, 185, 129, 0.4);
     }
 
     /* =========================================
@@ -1005,10 +1083,9 @@ transparent;
         scrollbar-width: none;
         justify-content: flex-start;
       }
-      .toolbar::-webkit-scrollbar { display: 
-none; }
+      .toolbar::-webkit-scrollbar { display: none; }
       .brand { display: none; }
-      .btn { height: 30px; padding: 0 9px; font-size: 0.72rem; flex-shrink: 0; }
+      .btn { height: 32px; padding: 0 10px; font-size: 0.73rem; flex-shrink: 0; }
       .cover-wrapper { height: calc(100dvh - 58px); max-width: 94vw; }
 
       /* Mobile 2-Page Book Spread */
@@ -1029,8 +1106,7 @@ none; }
       .float-art { width: 46%; margin: 2px 8px 4px 0; border-radius: 8px; }
       .float-art.right-float { margin: 2px 0 4px 8px; }
       .masked-art.panoramic { margin: -10px -9px 6px -9px; flex: 0 0 40%; }
-      .scene-tag { font-size: 0.55rem; 
-padding: 2px 6px; left: 4px; right: 4px; bottom: 4px; }
+      .scene-tag { font-size: 0.55rem; padding: 2px 6px; left: 4px; right: 4px; bottom: 4px; }
 
       /* Mobile 1-Page Mode */
       .book-container.single-mode .page { padding: 16px 14px; }
@@ -1040,8 +1116,7 @@ padding: 2px 6px; left: 4px; right: 4px; bottom: 4px; }
       .book-container.single-mode .page-footer { font-size: 0.78rem; }
 
       .scrubber-label { min-width: 78px; font-size: 0.68rem; }
-      .chapter-list 
-{ grid-template-columns: 1fr; }
+      .chapter-list { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1055,39 +1130,36 @@ padding: 2px 6px; left: 4px; right: 4px; bottom: 4px; }
         <span>Chronos Beyond the Ice</span>
       </div>
       <div class="toolbar-actions">
-        <button class="btn active" id="btnFrontCover">Front Cover</button>
-        <button class="btn" id="btnBackCover">Back Cover</button>
-        <button class="btn active" 
-id="btnViewMode" title="Switch between 2-Page Book View and 1-Page View">View: 2-Page</button>
-        <button class="btn" id="btnFullscreen" title="Toggle Full Screen">&#x26F6; Full Screen</button>
-        <button class="btn" id="btnChapters">20 Chapters</button>
-        <button class="btn" id="btnApiKey" title="Optional: Add free Gemini API key for live AI image generation">&#x2728; AI Key</button>
-        <button class="btn" id="btnRead">
+        <button type="button" class="btn active" id="btnFrontCover">Front Cover</button>
+        <button type="button" class="btn" id="btnBackCover">Back Cover</button>
+        <button type="button" class="btn active" id="btnViewMode" title="Switch between 2-Page Book View and 1-Page View">View: 2-Page</button>
+        <button type="button" class="btn" id="btnFullscreen" title="Toggle Full Screen">&#x26F6; Full Screen</button>
+        <button type="button" class="btn" id="btnChapters">20 Chapters</button>
+        <button type="button" class="btn" id="btnApiKey" title="Author AI Studio: Generate all 152 images & Export for GitHub">&#x2728; AI Studio</button>
+        <button type="button" class="btn" id="btnRead">
           <span>Read Aloud</span>
           <span class="eq-bars"><span></span><span></span><span></span></span>
         </button>
-        <button class="btn active" id="btnSound">Sound: On</button>
-        <button class="btn" id="btnTheme" 
-title="Switch Paper Theme">Paper: Warm</button>
-        <button class="btn" id="btnFontDown" title="Decrease Font Size">A-</button>
-        <button class="btn" id="btnFontUp" title="Increase Font Size">A+</button>
+        <button type="button" class="btn active" id="btnSound">Sound: On</button>
+        <button type="button" class="btn" id="btnTheme" title="Switch Paper Theme">Paper: Warm</button>
+        <button type="button" class="btn" id="btnFontDown" title="Decrease Font Size">A-</button>
+        <button type="button" class="btn" id="btnFontUp" title="Increase Font Size">A+</button>
       </div>
       <div class="toolbar-progress"><div class="toolbar-progress-fill" id="progressFill"></div></div>
     </header>
 
     <main class="stage">
       <!-- Front Cover -->
-      <div class="cover-wrapper" id="frontCoverWrapper" title="Click to open book">
+      <div class="cover-wrapper" id="frontCoverWrapper" title="Tap to open book">
         <div class="hardcover">
           <div class="cover-frame">
-            <img class="cover-art" 
-id="frontCoverImg" alt="Chronos Beyond the Ice Front Cover" />
+            <img class="cover-art" id="frontCoverImg" alt="Chronos Beyond the Ice Front Cover" />
             <div class="scene-tag">Cover &bull; Antarctic Chronos Rift, Starjets &amp; 15 Exotic Worlds</div>
             <div class="cover-overlay">
               <div class="cover-kicker">20 Chapters &bull; 150 Illustrated Pages</div>
               <h1 class="cover-title">Chronos Beyond the Ice</h1>
               <p class="cover-sub">Through 15 Multiverse Worlds to Earth 2550 AD</p>
-              <button class="btn btn-gold" id="btnOpenBook">Open Book</button>
+              <button type="button" class="btn btn-gold" id="btnOpenBook">Open Book</button>
             </div>
           </div>
         </div>
@@ -1103,13 +1175,12 @@ id="frontCoverImg" alt="Chronos Beyond the Ice Front Cover" />
               <div class="cover-kicker">End of Odyssey</div>
               <h2 class="cover-title" style="font-size: 1.32rem;">Fifteen Worlds, One Timeline</h2>
               <p class="back-blurb">
-                In the heart of Antarctica, glaciologist Dr. Aris Vance discovers a shimmering temporal rift housing an 
-ancient starship. Hurled through black holes and wormholes across fifteen bizarre exoplanets—where matter shifts into living oil paint, floating cubes, liquid water, and stained glass—he returns through the ice portal only to find Earth transformed into the hyper-advanced civilization of 2550 AD.
+                In the heart of Antarctica, glaciologist Dr. Aris Vance discovers a shimmering temporal rift housing an ancient starship. Hurled through black holes and wormholes across fifteen bizarre exoplanets—where matter shifts into living oil paint, floating cubes, liquid water, and stained glass—he returns through the ice portal only to find Earth transformed into the hyper-advanced civilization of 2550 AD.
               </p>
               <div class="back-meta">Complete Illustrated Edition &bull; 20 Chapters &bull; 150 Pages</div>
               <div class="back-actions">
-                <button class="btn btn-gold" id="btnReopenLast">Return to Page 150</button>
-                <button class="btn" id="btnToFront">Front Cover</button>
+                <button type="button" class="btn btn-gold" id="btnReopenLast">Return to Page 150</button>
+                <button type="button" class="btn" id="btnToFront">Front Cover</button>
               </div>
             </div>
           </div>
@@ -1127,8 +1198,7 @@ ancient starship. Hurled through black holes and wormholes across fifteen bizarr
             <div class="corner-zone left" id="cornerPrev" title="Previous Spread">
               <div class="corner-curl"></div>
             </div>
-            <div class="corner-zone right" 
-id="cornerNext" title="Next Spread">
+            <div class="corner-zone right" id="cornerNext" title="Next Spread">
               <div class="corner-curl"></div>
             </div>
 
@@ -1138,55 +1208,157 @@ id="cornerNext" title="Next Spread">
             </div>
           </div>
           <div class="bottom-nav" id="bottomNav">
-            <button class="btn" id="btnPrev">&larr; Prev</button>
-            <div class="scrubber-wrap">
-              <input type="range" id="pageSlider" min="0" max="74" value="0" />
-              <span class="scrubber-label" id="scrubberLabel">Pages 1–2 / 150</
-span>
-            </div>
-            <button class="btn" id="btnNext">Next &rarr;</button>
-          </div>
-        </div>
-      </div>
-    </main>
-  </div>
-
-  <!-- 20 Chapters Modal -->
-  <div class="modal-backdrop" id="chaptersModal">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h3>Table of Contents (20 Chapters &bull; 150 Pages)</h3>
-        <button class="btn" id="btnCloseModal">Close</button>
-      </div>
-      <div class="chapter-list" id="chapterList"></div>
-    </div>
-  </div>
-
-  <!-- Optional Gemini AI Key Modal -->
+            <button type="button" class="btn" id="btnPrev">&larr; Prev</button>
+  <!-- Author AI Art Studio & GitHub Export Modal -->
   <div class="modal-backdrop" id="apiModal">
-    <div class="modal-card" style="max-width: 460px;">
+    <div class="modal-card" style="max-width: 500px;">
       <div class="modal-head">
-        <h3>Photorealistic Gemini AI Art</h3>
-        <button class="btn" id="btnCloseApiModal">Close</button>
+        <h3>Author AI Art Studio &amp; GitHub Export</h3>
+        <button type="button" class="btn" id="btnCloseApiModal">Close</button>
       </div>
-      <p style="font-size: 0.82rem; color: #cbd5e1; line-height: 1.45;">
-        By default, all 152 illustrations render instantly offline with rich cosmic &amp; multiverse artwork. To upgrade pages on-the-fly with live photorealistic Gemini AI images, paste your free Google AI Studio API key 
-below (saved locally in your browser):
+      <p style="font-size: 0.79rem; color: #cbd5e1; line-height: 1.42;">
+        1. Paste your Google AI Studio API key (kept private in your browser, <strong>never</strong> exported).<br />
+        2. Batch-generate all <strong>152 illustrations</strong> with <code>gemini-2.5-flash-image</code>.<br />
+        3. Click <strong>Export for GitHub</strong> to download a standalone <code>index.html</code> with all generated images baked inside for public readers!
       </p>
       <input type="password" class="api-input" id="geminiKeyInput" placeholder="AIzaSy..." />
-      <div style="display: flex; gap: 8px; justify-content: flex-end;">
-        <button class="btn" id="btnClearApiKey">Clear Key</button>
-        <button class="btn btn-gold" id="btnSaveApiKey">Save &amp; Enable AI Art</button>
+      <div style="display: flex; gap: 6px; justify-content: flex-end; margin-bottom: 6px;">
+        <button type="button" class="btn" id="btnClearApiKey">Clear Key</button>
+        <button type="button" class="btn btn-gold" id="btnSaveApiKey">Save Key</button>
+      </div>
+      <div class="api-status" id="apiStatus"></div>
+
+      <div class="studio-panel">
+        <div class="studio-progress-row">
+          <span id="studioCountLabel">Generated: 0 / 152 Images</span>
+          <span id="studioPctLabel">0%</span>
+        </div>
+        <div class="studio-bar"><div class="studio-bar-fill" id="studioBarFill"></div></div>
+        <div class="studio-preview-row">
+          <img class="studio-thumb" id="studioThumb" alt="Latest AI art preview" />
+          <div class="studio-controls">
+            <button type="button" class="btn btn-gold" id="btnStartBatch">&#9654; Generate All 152</button>
+            <button type="button" class="btn" id="btnPauseBatch" disabled>&#10074;&#10074; Pause</button>
+            <button type="button" class="btn" id="btnResetArt">Clear Saved Art</button>
+          </div>
+        </div>
+        <button type="button" class="btn btn-export" id="btnExportGithub">&#11015; Export for GitHub (index.html)</button>
       </div>
     </div>
   </div>
 
   <script>
+    // Public export flag & baked AI images (populated automatically on Export for GitHub)
+    const IS_PUBLIC_EXPORT = false;
+    const EMBEDDED_AI_ART = {};
+
+    // Safe localStorage wrapper so sandboxed iframes never throw SecurityError
+    const safeStore = {
+      get(k, fallback = '') {
+        try { return localStorage.getItem(k) ?? fallback; } catch (e) { return fallback; }
+      },
+      set(k, v) {
+        try { localStorage.setItem(k, v); } catch (e) {}
+      },
+      remove(k) {
+        try { localStorage.removeItem(k); } catch (e) {}
+      }
+    };
+
     // =========================================================
-    // 1. MULTI-LAYER COSMIC ART ENGINE + OPTIONAL GEMINI AI ART
+    // 1. MULTI-LAYER COSMIC ART ENGINE + GEMINI 2.5 FLASH IMAGE
     // =========================================================
     const artCache = new Map();
-    let userGeminiKey = localStorage.getItem('chronos_gemini_key') || '';
+    Object.entries(EMBEDDED_AI_ART).forEach(([k, v]) => {
+      artCache.set(k + '_ai', v);
+    });
+    let userGeminiKey = IS_PUBLIC_EXPORT ? '' : safeStore.get('chronos_gemini_key', '');
+
+    // IndexedDB persistence for 152 compressed AI images (avoids 5MB localStorage limit)
+    const IDB_NAME = 'ChronosAIStudioDB';
+    const IDB_STORE = 'artworks';
+
+    function openArtDB() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) return reject(new Error('No IndexedDB'));
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveArtToDB(key, dataUrl) {
+      try {
+        const db = await openArtDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(dataUrl, key);
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {}
+    }
+
+    async function loadAllArtFromDB() {
+      if (IS_PUBLIC_EXPORT) return;
+      try {
+        const db = await openArtDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const store = tx.objectStore(IDB_STORE);
+          const cursorReq = store.openCursor();
+          cursorReq.onsuccess = (e) => {
+            const cursor = e.target.result;
+            if (cursor) {
+              artCache.set(cursor.key + '_ai', cursor.value);
+              document.querySelectorAll(`img[data-art-key="${cursor.key}"]`).forEach(img => {
+                img.src = cursor.value;
+              });
+              cursor.continue();
+            } else {
+              resolve();
+            }
+          };
+          cursorReq.onerror = () => resolve();
+        });
+      } catch (e) {}
+    }
+
+    async function clearAllArtFromDB() {
+      try {
+        const db = await openArtDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).clear();
+          tx.oncomplete = resolve;
+          tx.onerror = resolve;
+        });
+      } catch (e) {}
+    }
+
+    // Compress generated images to lightweight JPEG (max 560px width, 0.76 quality) for fast GitHub hosting
+    function compressImageDataUrl(rawUrl, maxW = 560, quality = 0.76) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxW / (img.width || maxW));
+          const w = Math.round((img.width || 560) * scale);
+          const h = Math.round((img.height || 746) * scale);
+          const c = document.createElement('canvas');
+          c.width = w;
+          c.height = h;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(c.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => resolve(rawUrl);
+        img.src = rawUrl;
+      });
+    }
 
     function hashSeed(str) {
       let h = 2166136261 >>> 0;
@@ -1253,8 +1425,7 @@ below (saved locally in your browser):
       const rx = 150 + rng() * 60;
       const ry = style === 'oblate' ? rx * 0.66 : style === 'egg' ? rx * 1.25 : rx * (0.86 + rng() * 0.22);
 
-      const pGrad = 
-ctx.createLinearGradient(px - rx, py - ry, px + rx, py + ry);
+      const pGrad = ctx.createLinearGradient(px - rx, py - ry, px + rx, py + ry);
       pGrad.addColorStop(0, c3);
       pGrad.addColorStop(0.5, c2);
       pGrad.addColorStop(1, '#070a1c');
@@ -1272,8 +1443,7 @@ ctx.createLinearGradient(px - rx, py - ry, px + rx, py + ry);
 
       if (style === 'rings' || style === 'wormhole' || style === 'cover') {
         for (let ring = 0; ring < 5; ring++) {
-          ctx.strokeStyle = ring % 2 === 0 ? 
-c3 : c4;
+          ctx.strokeStyle = ring % 2 === 0 ? c3 : c4;
           ctx.lineWidth = 3.2 - ring * 0.45;
           ctx.globalAlpha = 0.7 - ring * 0.1;
           ctx.beginPath();
@@ -1387,7 +1557,11 @@ c3 : c4;
         ctx.arc(0, -68, 13, 0, Math.PI * 2);
         ctx.fill();
         ctx.beginPath();
-        ctx.roundRect(-14, -52, 28, 46, 8);
+        if (ctx.roundRect) {
+          ctx.roundRect(-14, -52, 28, 46, 8);
+        } else {
+          ctx.rect(-14, -52, 28, 46);
+        }
         ctx.fill();
         ctx.lineWidth = 7;
         ctx.strokeStyle = color;
@@ -1445,35 +1619,66 @@ c3 : c4;
       return url;
     }
 
-    // Optional live Gemini AI image 
-upgrade when user supplies their free API key
+    // Active Gemini 2.5 Flash Image endpoint (replaces deprecated Imagen 3 endpoint)
     const inFlightGemini = new Set();
-    async function upgradeWithGeminiAI(key, promptText) {
-      if (!userGeminiKey || artCache.has(key + '_ai') || inFlightGemini.has(key)) return;
+    const apiStatusEl = document.getElementById('apiStatus');
+
+    function setApiStatus(msg, type = '') {
+      if (!apiStatusEl) return;
+      apiStatusEl.textContent = msg;
+      apiStatusEl.className = 'api-status' + (type ? ' ' + type : '');
+    }
+
+    async function upgradeWithGeminiAI(key, promptText, reportToModal = false) {
+      if (IS_PUBLIC_EXPORT || !userGeminiKey || artCache.has(key + '_ai') || inFlightGemini.has(key)) {
+        return artCache.has(key + '_ai');
+      }
       inFlightGemini.add(key);
+      if (reportToModal) setApiStatus(`Generating ${key}...`);
       try {
         const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${encodeURIComponent(userGeminiKey)}`,
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${encodeURIComponent(userGeminiKey)}`,
           {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              instances: [{ prompt: promptText }],
-              parameters: { sampleCount: 1, aspectRatio: '3:4' }
+              contents: [{ parts: [{ text: promptText }] }],
+              generationConfig: {
+                responseModalities: ['IMAGE'],
+                imageConfig: { aspectRatio: '3:4' }
+              }
             })
           }
         );
-        if (!res.ok) return;
         const data = await res.json();
-        const b64 = data?.predictions?.[0]?.bytesBase64Encoded;
-        if (b64) {
-          const dataUrl = `data:image/jpeg;base64,${b64}`;
-          artCache.set(key + '_ai', dataUrl);
-          document.querySelectorAll(`img[data-art-key="${key}"]`).forEach(img => {
-            img.src = dataUrl;
-          });
+        if (!res.ok) {
+          const errMsg = data?.error?.message || `HTTP ${res.status}`;
+          if (reportToModal) setApiStatus(`API Error: ${errMsg}`, 'err');
+          return false;
         }
+        const parts = data?.candidates?.[0]?.content?.parts || [];
+        const imgPart = parts.find(p => p.inlineData && p.inlineData.data);
+        if (imgPart) {
+          const mime = imgPart.inlineData.mimeType || 'image/jpeg';
+          const rawUrl = `data:${mime};base64,${imgPart.inlineData.data}`;
+          const compressedUrl = await compressImageDataUrl(rawUrl, 560, 0.76);
+          artCache.set(key + '_ai', compressedUrl);
+          await saveArtToDB(key, compressedUrl);
+          document.querySelectorAll(`img[data-art-key="${key}"]`).forEach(img => {
+            img.src = compressedUrl;
+          });
+          const thumb = document.getElementById('studioThumb');
+          if (thumb) thumb.src = compressedUrl;
+          updateStudioProgress();
+          if (reportToModal) setApiStatus(`Generated & saved ${key}!`, 'ok');
+          return true;
+        } else if (reportToModal) {
+          setApiStatus('API responded, but no image data was returned for this prompt.', 'err');
+        }
+        return false;
       } catch (e) {
+        if (reportToModal) setApiStatus(`Network error: ${e.message}`, 'err');
+        return false;
       } finally {
         inFlightGemini.delete(key);
       }
@@ -1488,28 +1693,24 @@ upgrade when user supplies their free API key
         palette: ["#0f172a", "#0284c7", "#38bdf8", "#fde047"],
         planet: "Antarctica — Chronos Rift",
         species: "Temporal Light Echoes",
-        visualPrompt: "Photorealistic 
-cinematic sci-fi film still, astronaut inside glowing blue glacial ice cavern in Antarctica touching a swirling cyan time-travel portal ring, floating ice crystals, 8k",
+        visualPrompt: "Photorealistic cinematic sci-fi film still, astronaut inside glowing blue glacial ice cavern in Antarctica touching a swirling cyan time-travel portal ring, floating ice crystals, 8k",
         whisper: "Beneath three kilometers of blue glacial ice, time does not flow—it folds.",
         paragraphs: [
           "Dr. Aris Vance adjusted his thermal visor as the seismic lidar pulsed across the white expanse of Queen Maud Land. For six months, every satellite passing over Sector Nine had recorded an impossible gravitational dimple—a silent pocket where compass needles spun like frantic moths and atomic clocks lost seven seconds every hour.",
-          "Descending into the freshly drilled ice shaft, Aris stepped out of the cage into a vaulted cavern that no drill had carved. A vertical tear of liquid 
-cyan light hovered above an obsidian ring, humming with a harmonic chord that vibrated inside his teeth and scattered snowflakes upward toward the ceiling.",
+          "Descending into the freshly drilled ice shaft, Aris stepped out of the cage into a vaulted cavern that no drill had carved. A vertical tear of liquid cyan light hovered above an obsidian ring, humming with a harmonic chord that vibrated inside his teeth and scattered snowflakes upward toward the ceiling.",
           "When Aris extended a gloved hand toward the shimmering membrane, frost crystals un-melted into floating droplets, and the air smelled sharply of ozone and ancient starlight. Before his radio could relay a single warning to base camp, the rift dilated and pulled him gently across the threshold of history."
         ]
       },
       {
         num: 2, title: "The Star-Forged Vessel", pages: 7, style: "ship",
         palette: ["#1e1b4b", "#312e81", "#60a5fa", "#f59e0b"],
-        planet: "Sub-Glacial Dock — The 
-Aethelgard",
+        planet: "Sub-Glacial Dock — The Aethelgard",
         species: "Biomechanical Flight Core",
         visualPrompt: "Photorealistic sci-fi concept art, astronaut boarding a sleek futuristic silver delta starship inside a vast bioluminescent underground hangar, 8k",
         whisper: "A starship built not of rivets and steel, but of grown memory-alloy.",
         paragraphs: [
           "Beyond the cyan curtain lay no frozen rock, but an immense subterranean hangar bathed in warm amber bioluminescence. Resting on magnetic cradles was the Aethelgard—a sleek, delta-winged starship whose hull rippled like dark mercury whenever Aris took a step closer.",
-          "As his boots touched the boarding ramp, translucent silver 
-filaments rose from the deck, scanning his DNA and translating the console glyphs into crisp English. The ship's navigation core awoke with a resonant chime, displaying a star-chart spanning fifteen linked wormhole gates across distant galaxies.",
+          "As his boots touched the boarding ramp, translucent silver filaments rose from the deck, scanning his DNA and translating the console glyphs into crisp English. The ship's navigation core awoke with a resonant chime, displaying a star-chart spanning fifteen linked wormhole gates across distant galaxies.",
           "With a low sub-harmonic thrumming that shook loose dust from the cavern vault, the Aethelgard lifted off its cradles and shot straight into the vertical chronos tunnel, accelerating past light-speed as the stars stretched into ribbons of gold and cobalt."
         ]
       },
@@ -1522,23 +1723,20 @@ filaments rose from the deck, scanning his DNA and translating the console glyph
         whisper: "To cross an Einstein-Rosen bridge, one must let go of straight lines.",
         paragraphs: [
           "The Aethelgard emerged beside a spinning supermassive black hole whose accretion disk blazed like a tilted halo of molten platinum. Gravitational lensing bent entire starfields into luminous arcs overhead while the ship surfed the edge of the photon sphere.",
-          "Ahead, a natural wormhole 
-yawned open like a throat of braided rainbows, connecting fifteen exotic exoplanets discovered by deep-space astronomers. Aris gripped the flight yoke as relativistic time dilation compressed centuries of Earth history into heartbeats.",
+          "Ahead, a natural wormhole yawned open like a throat of braided rainbows, connecting fifteen exotic exoplanets discovered by deep-space astronomers. Aris gripped the flight yoke as relativistic time dilation compressed centuries of Earth history into heartbeats.",
           "Each leap through a wormhole throat bathed the cockpit in prismatic light, preparing Aris's molecular suit for the fifteen radically different physical laws awaiting him on the planets ahead."
         ]
       },
       {
         num: 4, title: "Planet 1: WASP-12b (The Egg-Shaped Carbon World)", pages: 8, style: "egg",
         palette: ["#271018", "#9f1239", "#fb7185", "#fcd34d"],
-        planet: "WASP-12b — Tidally 
-Stretched Egg Planet",
+        planet: "WASP-12b — Tidally Stretched Egg Planet",
         species: "Living Diamond & Graphite Sculptors",
         visualPrompt: "Photorealistic sci-fi scene, human astronaut shaking hands with a tall humanoid alien made of sparkling faceted diamond on a crimson twilight cliff, huge egg-shaped planet in sky, 8k",
         whisper: "Stretched into an egg by its parent star, its mountains are pure crystalline diamond.",
         paragraphs: [
           "Orbiting dangerously close to a yellow dwarf star, WASP-12b was pulled by ferocious tidal gravity into the unmistakable silhouette of a glowing cosmic egg. Streams of superheated carbon spiraled off its atmosphere into the star like a golden bridge.",
-          "On the twilight ridge where 
-diamond cliffs caught the crimson starlight, Aris met the Litho-Vey—tall, faceted beings whose bodies shifted between smoky graphite and translucent diamond. As Aris touched palms with their elder, his own arm briefly refracted into prismatic crystal lattices.",
+          "On the twilight ridge where diamond cliffs caught the crimson starlight, Aris met the Litho-Vey—tall, faceted beings whose bodies shifted between smoky graphite and translucent diamond. As Aris touched palms with their elder, his own arm briefly refracted into prismatic crystal lattices.",
           "Through resonant chimes struck against diamond spires, the species shared a map of stellar tides, proving that intelligence could thrive even inside a world being slowly devoured by its sun."
         ]
       },
@@ -1551,8 +1749,7 @@ diamond cliffs caught the crimson starlight, Aris met the Litho-Vey—tall, face
         whisper: "Spinning once every four hours, its equator bulges like a cosmic discus.",
         paragraphs: [
           "Seen from orbit, Haumea-Prime looked like a flattened, spinning river pebble encircled by a razor-thin ring of crystalline ice. Its rapid rotation stretched the equator outward while flattening both poles into mirror-smooth glaciers.",
-          "At the low-gravity equatorial belt, Aris encountered the Giro-Kin—
-graceful, elongated beings who glided along magnetic wind currents like living silk ribbons. When Aris leaped beside them, centrifugal momentum carried him in slow, sweeping arcs across the horizon.",
+          "At the low-gravity equatorial belt, Aris encountered the Giro-Kin—graceful, elongated beings who glided along magnetic wind currents like living silk ribbons. When Aris leaped beside them, centrifugal momentum carried him in slow, sweeping arcs across the horizon.",
           "Together they tuned acoustic ice-harps that harmonized with the planet's spin, stabilizing the wormhole beacon anchored at the northern pole."
         ]
       },
@@ -1565,16 +1762,14 @@ graceful, elongated beings who glided along magnetic wind currents like living s
         whisper: "Here, matter has not hardened into atoms—it remains wet, vibrant pigment.",
         paragraphs: [
           "No sun warmed Chromatica-VII; instead, its surface churned with glowing rivers of cobalt, cadmium yellow, and magenta pigment driven by internal geothermal heat. As Aris stepped down the ramp, his boots left ripples of swirling oil paint across the ground.",
-          "From a crest of ultramarine waves rose the Pictorians—expressive 
-humanoid figures sculpted entirely from thick, moving impasto brush strokes. When an elder clasped Aris's hand, Aris watched in awe as his suit and skin temporarily dissolved into swirling ribbons of crimson and gold paint before re-solidifying.",
+          "From a crest of ultramarine waves rose the Pictorians—expressive humanoid figures sculpted entirely from thick, moving impasto brush strokes. When an elder clasped Aris's hand, Aris watched in awe as his suit and skin temporarily dissolved into swirling ribbons of crimson and gold paint before re-solidifying.",
           "Communication required no words: every emotion painted vivid constellations across their shared pigment-fields, leaving a permanent streak of luminescent teal on Aris's helmet."
         ]
       },
       {
         num: 7, title: "Planet 4: Tessera-9 (The Cubic Voxel World)", pages: 8, style: "cubes",
         palette: ["#06282d", "#0d9488", "#2dd4bf", "#fde047"],
-        planet: "Tessera-9 — Geometric 
-Polyhedral Planet",
+        planet: "Tessera-9 — Geometric Polyhedral Planet",
         species: "Floating 3D Cube Collective",
         visualPrompt: "Photorealistic Doctor Strange multiverse style scene, human astronaut interacting with humanoid alien assembled from floating glowing emerald and gold 3D cubes, astronaut arm dissolving into levitating cubes, 8k",
         whisper: "Gravity aligns along orthogonal axes, stacking oceans and clouds into perfect cubes.",
@@ -1587,15 +1782,13 @@ Polyhedral Planet",
       {
         num: 8, title: "Planet 5: Kepler-22b (The Endless Liquid-Water Sphere)", pages: 8, style: "water",
         palette: ["#042f2e", "#0284c7", "#38bdf8", "#a7f3d0"],
-        planet: "Kepler-22b — Deep Pelagic 
-Ocean World",
+        planet: "Kepler-22b — Deep Pelagic Ocean World",
         species: "Translucent Hydro-Morph Beings",
         visualPrompt: "Photorealistic sci-fi film still, human astronaut standing on glowing turquoise ocean touching hands with a graceful humanoid entity made entirely of clear rippling liquid water, astronaut hand turning into clear water, 8k",
         whisper: "Not a single continent breaks the waves—only living spires of sculpted ocean.",
         paragraphs: [
           "Kepler-22b was a sapphire pearl wrapped in a global ocean a hundred kilometers deep, illuminated from below by bioluminescent abyssal reefs. Aris hovered the Aethelgard just above the glassy swells as towering waterspouts rose to greet the hull.",
-          "From the crest of a turquoise 
-wave emerged the Hydros—serene, translucent beings composed entirely of cohesive liquid water held together by bio-electric fields. When Aris dipped his ungloved hand into their outstretched palm, his arm turned into clear, rippling water filled with tiny golden sparks.",
+          "From the crest of a turquoise wave emerged the Hydros—serene, translucent beings composed entirely of cohesive liquid water held together by bio-electric fields. When Aris dipped his ungloved hand into their outstretched palm, his arm turned into clear, rippling water filled with tiny golden sparks.",
           "Through pressure waves pulsed directly through the ocean, the Hydros guided Aris to a submerged sunken gateway pulsing beneath the equator."
         ]
       },
@@ -1608,8 +1801,7 @@ wave emerged the Hydros—serene, translucent beings composed entirely of cohesi
         whisper: "Every footstep rings like a cathedral bell across translucent silica plains.",
         paragraphs: [
           "Lightning storms on Vitrea-Lux had fused its desert continents into vast cathedrals of colored, translucent silica glass. Twin blue suns shone through the landscape, projecting kaleidoscopic rainbows across the valleys.",
-          "Out of a forest of violet glass spires stepped the Vitreans—luminous beings assembled from floating 
-shards of stained glass that chimed softly as they moved. Touching their outstretched shard-hand caused Aris's reflection to fracture into a dozen hovering glass facets around him.",
+          "Out of a forest of violet glass spires stepped the Vitreans—luminous beings assembled from floating shards of stained glass that chimed softly as they moved. Touching their outstretched shard-hand caused Aris's reflection to fracture into a dozen hovering glass facets around him.",
           "By aligning their translucent bodies like a living telescope, the Vitreans focused starlight directly onto the Aethelgard's solar sails."
         ]
       },
@@ -1618,13 +1810,11 @@ shards of stained glass that chimed softly as they moved. Touching their outstre
         palette: ["#2c0b0e", "#dc2626", "#fb923c", "#38bdf8"],
         planet: "LHS-3844b — Eyeball World",
         species: "Twilight-Zone Obsidian Walkers",
-        visualPrompt: "Photorealistic 
-sci-fi scene, human astronaut in twilight zone between fiery lava horizon and blue glaciers meeting tall obsidian-skinned alien nomads with glowing amber eyes, 8k",
+        visualPrompt: "Photorealistic sci-fi scene, human astronaut in twilight zone between fiery lava horizon and blue glaciers meeting tall obsidian-skinned alien nomads with glowing amber eyes, 8k",
         whisper: "One hemisphere burns in eternal noon; the other sleeps under endless ice.",
         paragraphs: [
           "Tidally locked to its red dwarf sun, LHS-3844b resembled a giant cosmic eyeball: a molten magma pupil stared perpetually at the star, ringed by a narrow habitable iris of liquid water and a frozen white sclera on the dark side.",
-          "Along the perpetual sunset belt, Aris met the Umbra-Vanguard—sleek obsidian-skinned nomads with glowing amber eyes who migrated with the shifting twilight winds. Sharing warmth beside a geothermal vent, 
-they traded star-metal alloys for Aris's recordings of Earth's oceans."
+          "Along the perpetual sunset belt, Aris met the Umbra-Vanguard—sleek obsidian-skinned nomads with glowing amber eyes who migrated with the shifting twilight winds. Sharing warmth beside a geothermal vent, they traded star-metal alloys for Aris's recordings of Earth's oceans."
         ]
       },
       {
@@ -1633,24 +1823,21 @@ they traded star-metal alloys for Aris's recordings of Earth's oceans."
         planet: "55 Cancri e — Crystalline Carbon Super-Earth",
         species: "Magma-Core Forgemasters",
         visualPrompt: "Photorealistic sci-fi art, human astronaut in protective energy shield interacting with glowing volcanic-glass humanoid beings beside rivers of golden lava and sparkling diamond cliffs, 8k",
-        whisper: "Beneath rivers of supercritical fluid, mountains glitter 
-with pressurized gems.",
+        whisper: "Beneath rivers of supercritical fluid, mountains glitter with pressurized gems.",
         paragraphs: [
           "Twice the width of Earth and eight times its mass, 55 Cancri e glowed with cracks of golden lava beneath a shimmering haze of supercritical carbon vapor. Lightning arced between graphite clouds like inverted silver trees.",
           "Protected by the Aethelgard's thermal field, Aris conversed with the Ignis-Builders—stocky, luminous beings whose bodies pulsed like cooling volcanic glass. They repaired a micro-fracture in the ship's hull using pure, zero-impurity diamond filament."
         ]
       },
       {
-        num: 12, title: "Planet 9: J1407b (The Super-Saturn Mega-Ring World)", 
-pages: 7, style: "rings",
+        num: 12, title: "Planet 9: J1407b (The Super-Saturn Mega-Ring World)", pages: 7, style: "rings",
         palette: ["#1e1b4b", "#7c3aed", "#38bdf8", "#fde047"],
         planet: "J1407b — 200-Million-Kilometer Ring System",
         species: "Ring-Shepherd Sky-Whales & Riders",
         visualPrompt: "Photorealistic cosmic spectacle, human astronaut flying beside giant bioluminescent sky-whales and winged alien riders inside massive concentric planetary rings, 8k",
         whisper: "Thirty-seven concentric rings fill the sky from horizon to horizon.",
         paragraphs: [
-          "Approaching J1407b required threading the Aethelgard through gaps carved into a ring system two hundred times wider than Saturn's. Billions of tumbling moonlets caught the starlight 
-like a vast celestial amphitheater.",
+          "Approaching J1407b required threading the Aethelgard through gaps carved into a ring system two hundred times wider than Saturn's. Billions of tumbling moonlets caught the starlight like a vast celestial amphitheater.",
           "Inside a shepherd-moon gap, Aris flew alongside bioluminescent sky-leviathans tended by winged riders in iridescent suits. Their telepathic songs echoed across the ice boulders, guiding his ship safely toward the inner gravitational well."
         ]
       },
@@ -1659,8 +1846,7 @@ like a vast celestial amphitheater.",
         palette: ["#091534", "#1d4ed8", "#60a5fa", "#e0f2fe"],
         planet: "HD 189733b — Deep Azure Silicate Giant",
         species: "Aero-Kinetic Wind Sculptors",
-        visualPrompt: "Photorealistic sci-fi scene, human astronaut on a floating 
-sky-citadel above swirling deep cobalt blue gas giant clouds, interacting with translucent manta-like alien beings, 8k",
+        visualPrompt: "Photorealistic sci-fi scene, human astronaut on a floating sky-citadel above swirling deep cobalt blue gas giant clouds, interacting with translucent manta-like alien beings, 8k",
         whisper: "Sapphire clouds hurl sideways rain of molten glass at seven times the speed of sound.",
         paragraphs: [
           "HD 189733b glowed a hypnotic deep cobalt blue, driven by silicate particles suspended in supersonic trade winds. Above the upper cloud deck, golden light refracted through trillions of airborne crystal droplets.",
@@ -1675,8 +1861,7 @@ sky-citadel above swirling deep cobalt blue gas giant clouds, interacting with t
         visualPrompt: "Photorealistic sci-fi art, human astronaut standing on crystalline ice plains with twin orange and red suns setting on horizon, interacting with golden-robed alien astronomers, 8k",
         whisper: "Every traveler casts two shadows—one amber, one crimson.",
         paragraphs: [
-          "Orbiting a pair of dancing stars—an orange K-dwarf and a red 
-M-dwarf—Kepler-16b experienced eclipses every few weeks as one sun passed behind the other. On its icy rings, every spire cast twin overlapping shadows.",
+          "Orbiting a pair of dancing stars—an orange K-dwarf and a red M-dwarf—Kepler-16b experienced eclipses every few weeks as one sun passed behind the other. On its icy rings, every spire cast twin overlapping shadows.",
           "The Chronos-Keepers of Kepler-16b lived inside brass-and-crystal observatories tuned to the binary dance. Recognizing the temporal signature of Aris's Antarctic rift, they calibrated his return coordinates."
         ]
       },
@@ -1689,8 +1874,7 @@ M-dwarf—Kepler-16b experienced eclipses every few weeks as one sun passed behi
         whisper: "Darker than fresh asphalt, reflecting less than one percent of starlight.",
         paragraphs: [
           "TrES-2b swallowed almost every photon that struck its atmosphere, appearing against the stars as a velvet-black sphere veined with faint cherry-red thermal glow. Sensors relied entirely on lidar and quantum resonance.",
-          "Out of the pitch darkness stepped the Lux-Vectors—beings 
-whose bodies were pure geometric constellations of glowing cyan and crimson wireframe light. When Aris touched their lattice, neon contour lines traced across his spacesuit like living circuitry."
+          "Out of the pitch darkness stepped the Lux-Vectors—beings whose bodies were pure geometric constellations of glowing cyan and crimson wireframe light. When Aris touched their lattice, neon contour lines traced across his spacesuit like living circuitry."
         ]
       },
       {
@@ -1698,8 +1882,7 @@ whose bodies were pure geometric constellations of glowing cyan and crimson wire
         palette: ["#0f172a", "#4338ca", "#22d3ee", "#f472b6"],
         planet: "Methuselah — 12.7-Billion-Year-Old Ancient World",
         species: "Elder Archivists of the First Stars",
-        visualPrompt: "Photorealistic sci-fi vista, human astronaut inside an ancient glowing crystal archive temple looking at holographic 
-galaxy memories with tall luminous crystalline elder aliens, 8k",
+        visualPrompt: "Photorealistic sci-fi vista, human astronaut inside an ancient glowing crystal archive temple looking at holographic galaxy memories with tall luminous crystalline elder aliens, 8k",
         whisper: "Born near the dawn of the cosmos, sweeping beams of pulsar light across ancient oceans.",
         paragraphs: [
           "At nearly thirteen billion years old, Methuselah had witnessed the birth and death of entire galactic arms. A rapidly spinning millisecond pulsar swept twin lighthouse beams of violet radiation across its twilight sky.",
@@ -1707,16 +1890,14 @@ galaxy memories with tall luminous crystalline elder aliens, 8k",
         ]
       },
       {
-        num: 17, title: "Planet 14: 
-OGLE-2005-BLG-390Lb (The Cryo-Crystal Rogue)", pages: 7, style: "cubes",
+        num: 17, title: "Planet 14: OGLE-2005-BLG-390Lb (The Cryo-Crystal Rogue)", pages: 7, style: "cubes",
         palette: ["#082f49", "#0284c7", "#bae6fd", "#a855f7"],
         planet: "Hoth-Prime — Sub-Zero Nitrogen Crystal World",
         species: "Superconducting Cryo-Lattice Beings",
         visualPrompt: "Photorealistic sci-fi scene, human astronaut surrounded by levitating hexagonal ice crystals interacting with floating geometric superconducting ice-sculpture alien beings under aurora borealis, 8k",
         whisper: "At fifty degrees above absolute zero, thought travels without resistance.",
         paragraphs: [
-          "Bathed in pale starlight, this frozen super-Earth sparkled with hexagonal towers of solid nitrogen 
-and methane ice. In the ultra-cold atmosphere, magnetic fields floated crystalline boulders effortlessly above the plains.",
+          "Bathed in pale starlight, this frozen super-Earth sparkled with hexagonal towers of solid nitrogen and methane ice. In the ultra-cold atmosphere, magnetic fields floated crystalline boulders effortlessly above the plains.",
           "The Cryo-Minds—levitating geometric sculptures of superconducting ice—linked minds with Aris, compressing the memories of all fourteen worlds into a single harmonic crystal."
         ]
       },
@@ -1729,8 +1910,7 @@ and methane ice. In the ultra-cold atmosphere, magnetic fields floated crystalli
         whisper: "The fifteenth and final anchor before the Antarctic gate realigns.",
         paragraphs: [
           "Kepler-1647b loomed over its lush forest moon like a giant emerald lantern banded with jade storms. Giant floating seed-pods drifted between the upper atmosphere and the moon's canopy.",
-          "Here Aris met the Sylva-Aether—tall, luminescent green-gold beings woven from living starlight and vine-like filaments. Together they activated the fifteenth wormhole anchor, opening a direct corridor back 
-to Antarctica."
+          "Here Aris met the Sylva-Aether—tall, luminescent green-gold beings woven from living starlight and vine-like filaments. Together they activated the fifteenth wormhole anchor, opening a direct corridor back to Antarctica."
         ]
       },
       {
@@ -1747,16 +1927,14 @@ to Antarctica."
         ]
       },
       {
-        num: 20, title: "Earth 2550 AD: The 
-Starlight Civilization", pages: 8, style: "cover",
+        num: 20, title: "Earth 2550 AD: The Starlight Civilization", pages: 8, style: "cover",
         palette: ["#090d24", "#2563eb", "#38bdf8", "#fbbf24"],
         planet: "Neo-Terra — Earth 2550 AD",
         species: "Post-Scarcity Humanity & Star-Fleet",
         visualPrompt: "Photorealistic futuristic Earth 2550 AD utopia, astronaut standing on crystalline terrace overlooking orbital space elevators, floating cloud cities, sleek silver spacejets flying into starry twilight sky, 8k",
         whisper: "Five hundred years had passed—and humanity had finally reached the stars he mapped.",
         paragraphs: [
-          "Emerging onto the Antarctic surface, Aris stared breathless at a restored polar Eden ringed by 
-orbital space elevators rising like silver threads into a crystal-clear sky. Starjets glided effortlessly between floating cloud-cities powered by clean zero-point fusion.",
+          "Emerging onto the Antarctic surface, Aris stared breathless at a restored polar Eden ringed by orbital space elevators rising like silver threads into a crystal-clear sky. Starjets glided effortlessly between floating cloud-cities powered by clean zero-point fusion.",
           "A welcoming delegation of twenty-sixth-century historians and star-captains met him at the pavilion. To them, Dr. Aris Vance was a legend—the pioneer whose 2026 expedition logs had inspired humanity's leap to the stars.",
           "As Aris offered them the harmonic crystal containing the coordinates and languages of fifteen living worlds, the sky-fleet overhead ignited its cyan drives, ready for humanity's next great voyage together."
         ]
@@ -1779,8 +1957,7 @@ orbital space elevators rising like silver threads into a crystal-clear sky. Sta
       for (let p = 0; p < ch.pages; p++) {
         const pageNum = PAGES.length + 1;
         const isFirst = p === 0;
-        const layout = isFirst ? "float-left" : LAYOUTS[(pageNum + ch.num) % 
-LAYOUTS.length];
+        const layout = isFirst ? "float-left" : LAYOUTS[(pageNum + ch.num) % LAYOUTS.length];
         const imgKey = `ch${ch.num}_p${pageNum}`;
 
         const p1 = ch.paragraphs[p % ch.paragraphs.length];
@@ -1813,7 +1990,7 @@ LAYOUTS.length];
     // =========================================================
     // 3. STATE & DOM REFERENCES
     // =========================================================
-    let currentSpread = Number(localStorage.getItem('chronos_spread') || 0);
+    let currentSpread = Number(safeStore.get('chronos_spread', '0')) || 0;
     let isSingleMode = false;
     let isFlipping = false;
     let soundEnabled = true;
@@ -1824,8 +2001,7 @@ LAYOUTS.length];
     const THEMES = [
       { cls: '', label: 'Paper: Warm' },
       { cls: 'theme-ivory', label: 'Paper: Ivory' },
-      { cls: 'theme-midnight', label: 
-'Paper: Night' }
+      { cls: 'theme-midnight', label: 'Paper: Night' }
     ];
     let fontScale = 1;
 
@@ -1836,8 +2012,7 @@ LAYOUTS.length];
     const leftPage = document.getElementById('leftPage');
     const rightPage = document.getElementById('rightPage');
     const flipLeaf = document.getElementById('flipLeaf');
-    const pageSlider = 
-document.getElementById('pageSlider');
+    const pageSlider = document.getElementById('pageSlider');
     const scrubberLabel = document.getElementById('scrubberLabel');
     const progressFill = document.getElementById('progressFill');
 
@@ -1845,8 +2020,7 @@ document.getElementById('pageSlider');
     const btnBackCover = document.getElementById('btnBackCover');
     const btnViewMode = document.getElementById('btnViewMode');
     const btnFullscreen = document.getElementById('btnFullscreen');
-    const btnChapters = 
-document.getElementById('btnChapters');
+    const btnChapters = document.getElementById('btnChapters');
     const btnApiKey = document.getElementById('btnApiKey');
     const btnRead = document.getElementById('btnRead');
     const btnSound = document.getElementById('btnSound');
@@ -1856,362 +2030,153 @@ document.getElementById('btnChapters');
     const btnPrev = document.getElementById('btnPrev');
     const btnNext = document.getElementById('btnNext');
 
-    // Populate Front & Back Cover Artwork (Instant zero-rate-limit art + optional Gemini upgrade)
+    // Populate Front & Back Cover Artwork immediately
+    const FRONT_COVER_PROMPT = 'Epic photorealistic sci-fi book cover illustration, lone astronaut standing before a glowing cyan time-travel portal in Antarctica, futuristic silver spacejets flying past giant ringed exoplanets, 8k';
+    const BACK_COVER_PROMPT = 'Photorealistic sci-fi book back cover art, futuristic Earth 2550 AD skyline with orbital space elevators, sleek silver starjets soaring through aurora borealis above Antarctica, 8k';
+
     const frontCoverImg = document.getElementById('frontCoverImg');
     frontCoverImg.dataset.artKey = 'front_cover';
-    frontCoverImg.src = generateProceduralArt('front_cover', 'cover', ['#090d26', '#1d4ed8', '#38bdf8', '#fbbf24']);
+    frontCoverImg.src = artCache.get('front_cover_ai') || generateProceduralArt('front_cover', 'cover', ['#090d26', '#1d4ed8', '#38bdf8', '#fbbf24']);
 
     const backCoverImg = document.getElementById('backCoverImg');
     backCoverImg.dataset.artKey = 'back_cover';
-    backCoverImg.src = generateProceduralArt('back_cover', 'cover', ['#140c2e', '#7e22ce', '#e879f9', 
-'#38bdf8']);
+    backCoverImg.src = artCache.get('back_cover_ai') || generateProceduralArt('back_cover', 'cover', ['#140c2e', '#7e22ce', '#e879f9', '#38bdf8']);
 
-    if (userGeminiKey) {
+    if (IS_PUBLIC_EXPORT && btnApiKey) {
+      btnApiKey.style.display = 'none';
+    } else if (userGeminiKey) {
       btnApiKey.classList.add('active');
-      upgradeWithGeminiAI('front_cover', 'Epic photorealistic sci-fi book cover illustration, lone astronaut standing before a glowing cyan time-travel portal in Antarctica, futuristic silver spacejets flying past giant ringed exoplanets, 8k');
-      upgradeWithGeminiAI('back_cover', 'Photorealistic sci-fi book back cover art, futuristic Earth 2550 AD skyline with orbital space elevators, sleek silver starjets soaring through aurora borealis above Antarctica, 8k');
     }
 
-    // 
-=========================================================
+    // =========================================================
     // 4. WEB AUDIO PAPER FLIP SOUND
     // =========================================================
-    let audioCtx = null;
-    function playFlipSound() {
-      if (!soundEnabled) return;
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const dur = 0.16;
-        const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * dur, audioCtx.sampleRate);
-        const data = buf.getChannelData(0);
-        for (let i = 0; i < data.length; i++) 
-{
-          data[i] = (Math.random() * 2 - 1) * Math.sin((i / data.length) * Math.PI) * 0.12;
-        }
-        const src = audioCtx.createBufferSource();
-        src.buffer = buf;
-        const filter = audioCtx.createBiquadFilter();
-        filter.type = 'bandpass';
-        filter.frequency.value = 1100;
-        src.connect(filter);
-        filter.connect(audioCtx.destination);
-        src.start();
-      } catch (e) {}
-    }
-
+    // 9. CHAPTERS MODAL, AUTHOR AI STUDIO, EXPORT & GESTURES
     // =========================================================
-    // 5. PAGE 
-RENDERING
-    // =========================================================
-    function wrapSentences(paragraphs) {
-      return paragraphs.map(p => {
-        const parts = p.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [p];
-        return `<p>${parts.map(s => `<span class="read-sent">${s.trim()}</span>`).join(' ')}</p>`;
-      }).join('');
-    }
-
-    function renderSinglePageHTML(pageData) {
-      if (!pageData) return '';
-      const imgSrc = artCache.get(pageData.imgKey + '_ai') || generateProceduralArt(pageData.imgKey, pageData.style, 
-pageData.palette);
-      if (userGeminiKey) upgradeWithGeminiAI(pageData.imgKey, pageData.visualPrompt);
-      const dropcapClass = pageData.isFirst ? 'dropcap' : '';
-
-      if (pageData.layout === 'bleed') {
-        return `
-          <div class="chapter-tag">Chapter ${pageData.chapterNum} &bull; ${pageData.species}</div>
-          <h2 class="chapter-title">${pageData.chapterTitle}</h2>
-          <div class="blend-bleed-wrap">
-            <div class="masked-art">
-              <img data-art-key="${pageData.imgKey}" src="${imgSrc}" alt="${pageData.sceneTag}" />
-              <div class="art-shimmer"></div>
-              <div 
-class="scene-tag">${pageData.sceneTag}</div>
-            </div>
-            <div class="whisper-quote">&ldquo;${pageData.whisper}&rdquo;</div>
-          </div>
-          <div class="page-footer">
-            <span>${pageData.planet}</span>
-            <span>Page ${pageData.pageNum}</span>
-          </div>
-        `;
-      }
-
-      if (pageData.layout === 'panoramic') {
-        return `
-          <div class="masked-art panoramic">
-            <img data-art-key="${pageData.imgKey}" 
-src="${imgSrc}" alt="${pageData.sceneTag}" />
-            <div class="art-shimmer"></div>
-            <div class="scene-tag">${pageData.sceneTag}</div>
-          </div>
-          <div class="chapter-tag">Chapter ${pageData.chapterNum} &bull; ${pageData.planet}</div>
-          <h2 class="chapter-title">${pageData.chapterTitle}</h2>
-          <div class="prose-flow ${dropcapClass}">${wrapSentences(pageData.text)}</div>
-          <div class="page-footer">
-            <span>${pageData.species}</span>
-            <span>Page ${pageData.pageNum}</span>
-          </div>
-        `;
-      }
-
-      const floatSide = pageData.layout === 'float-right' ? 'right-float' : '';
-      return `
-        <div class="chapter-tag">Chapter ${pageData.chapterNum} &bull; ${pageData.planet}</div>
-        <h2 class="chapter-title">${pageData.chapterTitle}</h2>
-        <div class="ornament">&#10022;</div>
-        <div class="prose-flow ${dropcapClass}">
-          <div class="float-art ${floatSide}">
-            <img data-art-key="${pageData.imgKey}" src="${imgSrc}" alt="${pageData.sceneTag}" />
-            <div class="art-shimmer"></div>
-            <div class="scene-tag">${pageData.sceneTag}</div>
-          
-</div>
-          ${wrapSentences(pageData.text)}
-        </div>
-        <div class="page-footer">
-          <span>${pageData.species}</span>
-          <span>Page ${pageData.pageNum}</span>
-        </div>
-      `;
-    }
-
-    function getMaxIndex() {
-      return isSingleMode ? PAGES.length - 1 : Math.ceil(PAGES.length / 2) - 1;
-    }
-
-    function renderSpread() {
-      const maxIdx = getMaxIndex();
-      currentSpread = Math.max(0, Math.min(currentSpread, maxIdx));
-      
-localStorage.setItem('chronos_spread', String(currentSpread));
-
-      pageSlider.max = String(maxIdx);
-      pageSlider.value = String(currentSpread);
-
-      if (isSingleMode) {
-        const p = PAGES[currentSpread];
-        leftPage.innerHTML = renderSinglePageHTML(p);
-        rightPage.innerHTML = '';
-        scrubberLabel.textContent = `Page ${p.pageNum} / ${PAGES.length}`;
-        progressFill.style.width = `${(p.pageNum / PAGES.length) * 100}%`;
-      } else {
-        const leftIdx = currentSpread * 2;
-        const rightIdx = leftIdx + 1;
-        leftPage.innerHTML = 
-renderSinglePageHTML(PAGES[leftIdx]);
-        rightPage.innerHTML = renderSinglePageHTML(PAGES[rightIdx]);
-        const pStart = leftIdx + 1;
-        const pEnd = Math.min(rightIdx + 1, PAGES.length);
-        scrubberLabel.textContent = `Pages ${pStart}–${pEnd} / ${PAGES.length}`;
-        progressFill.style.width = `${(pEnd / PAGES.length) * 100}%`;
-      }
-
-      btnPrev.disabled = currentSpread === 0;
-      btnNext.disabled = currentSpread === maxIdx;
-      updateChapterModalHighlight();
-    }
-
-    // 
-=========================================================
-    // 6. VIEW NAVIGATION & 3D PAGE FLIP
-    // =========================================================
-    function showFrontCover() {
-      stopReadAloud();
-      frontCoverWrapper.classList.remove('hidden', 'opening');
-      backCoverWrapper.classList.add('hidden');
-      bookContainer.classList.remove('visible');
-      btnFrontCover.classList.add('active');
-      
-btnBackCover.classList.remove('active');
-      progressFill.style.width = '0%';
-    }
-
-    function showBackCover() {
-      stopReadAloud();
-      frontCoverWrapper.classList.add('hidden');
-      backCoverWrapper.classList.remove('hidden');
-      bookContainer.classList.remove('visible');
-      btnFrontCover.classList.remove('active');
-      btnBackCover.classList.add('active');
-      progressFill.style.width = '100%';
-    }
-
-    function openBook(targetSpread = currentSpread) {
-      frontCoverWrapper.classList.add('opening');
-      playFlipSound();
-      setTimeout(() => {
-        frontCoverWrapper.classList.add('hidden');
-        frontCoverWrapper.classList.remove('opening');
-        backCoverWrapper.classList.add('hidden');
-        bookContainer.classList.add('visible');
-        btnFrontCover.classList.remove('active');
-        
-btnBackCover.classList.remove('active');
-        currentSpread = targetSpread;
-        renderSpread();
-      }, 280);
-    }
-
-    function turnPage(dir) {
-      if (isFlipping) return;
-      const maxIdx = getMaxIndex();
-      if (dir > 0 && currentSpread >= maxIdx) {
-        showBackCover();
-        return;
-      }
-      if (dir < 0 && currentSpread <= 0) {
-        showFrontCover();
-        return;
-      }
-
-      isFlipping = true;
-      playFlipSound();
-      flipLeaf.className = `flip-leaf 
-${dir > 0 ? 'flip-next' : 'flip-prev'}`;
-
-      setTimeout(() => {
-        currentSpread += dir;
-        renderSpread();
-        if (isReading) startReadAloud();
-      }, 240);
-
-      setTimeout(() => {
-        flipLeaf.className = 'flip-leaf';
-        isFlipping = false;
-      }, 530);
-    }
-
-    // =========================================================
-    // 7. READ ALOUD (WEB SPEECH API)
-    // =========================================================
-    function stopReadAloud() {
-      isReading = 
-false;
-      btnRead.classList.remove('active');
-      document.body.classList.remove('is-reading');
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      document.querySelectorAll('.read-sent.reading-now').forEach(el => el.classList.remove('reading-now'));
-    }
-
-    function speakNextSentence() {
-      if (!isReading || !('speechSynthesis' in window)) return;
-      document.querySelectorAll('.read-sent.reading-now').forEach(el => el.classList.remove('reading-now'));
-
-      if (speechIdx >= speechQueue.length) {
-        const maxIdx = getMaxIndex();
-        if (currentSpread < maxIdx) {
-          
-turnPage(1);
-        } else {
-          stopReadAloud();
-        }
-        return;
-      }
-
-      const el = speechQueue[speechIdx];
-      el.classList.add('reading-now');
-      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
-      const utter = new SpeechSynthesisUtterance(el.textContent);
-      utter.rate = 1.02;
-      utter.onend = () => {
-        if (!isReading) return;
-        speechIdx++;
-        speakNextSentence();
-      };
-      utter.onerror = () => 
-stopReadAloud();
-      window.speechSynthesis.speak(utter);
-    }
-
-    function startReadAloud(startEl = null) {
-      if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      speechQueue = Array.from(spreadEl.querySelectorAll('.read-sent'));
-      if (!speechQueue.length) return;
-      speechIdx = startEl ? Math.max(0, speechQueue.indexOf(startEl)) : 0;
-      isReading = true;
-      btnRead.classList.add('active');
-      document.body.classList.add('is-reading');
-      speakNextSentence();
-    }
-
-    spreadEl.addEventListener('click', (e) => {
-      const sent = e.target.closest('.read-sent');
-      if (sent) startReadAloud(sent);
-    });
-
-    // =========================================================
-    // 8. FULL SCREEN & RESPONSIVE PC / MOBILE VIEW MODE
-    // =========================================================
-    function updateFullscreenUI() {
-      const isNative = !!(document.fullscreenElement || document.webkitFullscreenElement);
-      const active = isNative || 
-document.body.classList.contains('is-fullscreen');
-      btnFullscreen.classList.toggle('active', active);
-      btnFullscreen.innerHTML = active ? '&#x2716; Exit Full' : '&#x26F6; Full Screen';
-    }
-
-    btnFullscreen.addEventListener('click', async () => {
-      const docEl = document.documentElement;
-      const isNative = !!(document.fullscreenElement || document.webkitFullscreenElement);
-      try {
-        if (!isNative && !document.body.classList.contains('is-fullscreen')) {
-          if (docEl.requestFullscreen) 
-await docEl.requestFullscreen();
-          else if (docEl.webkitRequestFullscreen) await docEl.webkitRequestFullscreen();
-          document.body.classList.add('is-fullscreen');
-        } else {
-          if (document.exitFullscreen && isNative) await document.exitFullscreen();
-          else if (document.webkitExitFullscreen && isNative) await document.webkitExitFullscreen();
-          document.body.classList.remove('is-fullscreen');
-        }
-      } catch (e) {
-        document.body.classList.toggle('is-fullscreen');
-      }
-      
-updateFullscreenUI();
-    });
-
-    document.addEventListener('fullscreenchange', () => {
-      if (!document.fullscreenElement) document.body.classList.remove('is-fullscreen');
-      updateFullscreenUI();
-    });
-
-    function toggleViewMode(forceSingle = null) {
-      const anchorPage = isSingleMode ? currentSpread : currentSpread * 2;
-      isSingleMode = forceSingle !== null ? forceSingle : !isSingleMode;
-      bookContainer.classList.toggle('single-mode', isSingleMode);
-      btnViewMode.textContent = isSingleMode ? 'View: 1-Page' : 'View: 
-2-Page';
-      currentSpread = isSingleMode ? anchorPage : Math.floor(anchorPage / 2);
-      if (bookContainer.classList.contains('visible')) renderSpread();
-    }
-
-    if (window.innerWidth <= 640) {
-      toggleViewMode(true);
-    }
-
-    // =========================================================
-    // 9. CHAPTERS MODAL, API KEY MODAL, CONTROLS & GESTURES
-    // =========================================================
-    const chaptersModal = 
-document.getElementById('chaptersModal');
+    const chaptersModal = document.getElementById('chaptersModal');
     const chapterList = document.getElementById('chapterList');
     const apiModal = document.getElementById('apiModal');
     const geminiKeyInput = document.getElementById('geminiKeyInput');
+    const studioCountLabel = document.getElementById('studioCountLabel');
+    const studioPctLabel = document.getElementById('studioPctLabel');
+    const studioBarFill = document.getElementById('studioBarFill');
+    const studioThumb = document.getElementById('studioThumb');
+    const btnStartBatch = document.getElementById('btnStartBatch');
+    const btnPauseBatch = document.getElementById('btnPauseBatch');
+
+    const ALL_ART_JOBS = [
+      { key: 'front_cover', prompt: FRONT_COVER_PROMPT },
+      { key: 'back_cover', prompt: BACK_COVER_PROMPT },
+      ...PAGES.map(p => ({ key: p.imgKey, prompt: p.visualPrompt }))
+    ];
+
+    function getGeneratedCount() {
+      let count = 0;
+      for (const job of ALL_ART_JOBS) {
+        if (artCache.has(job.key + '_ai')) count++;
+      }
+      return count;
+    }
+
+    function updateStudioProgress() {
+      if (!studioCountLabel) return;
+      const done = getGeneratedCount();
+      const total = ALL_ART_JOBS.length;
+      const pct = Math.round((done / total) * 100);
+      studioCountLabel.textContent = `Generated: ${done} / ${total} Images`;
+      studioPctLabel.textContent = `${pct}%`;
+      studioBarFill.style.width = `${pct}%`;
+      if (done > 0 && !studioThumb.src) {
+        const lastDone = [...ALL_ART_JOBS].reverse().find(j => artCache.has(j.key + '_ai'));
+        if (lastDone) studioThumb.src = artCache.get(lastDone.key + '_ai');
+      } else if (!studioThumb.src) {
+        studioThumb.src = frontCoverImg.src;
+      }
+    }
+
+    let isBatchRunning = false;
+    let stopBatchRequested = false;
+
+    async function runBatchGeneration() {
+      if (isBatchRunning) return;
+      if (!userGeminiKey) {
+        setApiStatus('Please paste and save your Gemini API key first.', 'err');
+        return;
+      }
+      isBatchRunning = true;
+      stopBatchRequested = false;
+      btnStartBatch.disabled = true;
+      btnPauseBatch.disabled = false;
+
+      for (const job of ALL_ART_JOBS) {
+        if (stopBatchRequested) break;
+        if (artCache.has(job.key + '_ai')) continue;
+        const ok = await upgradeWithGeminiAI(job.key, job.prompt, true);
+        if (!ok && !stopBatchRequested) {
+          setApiStatus(`Paused on ${job.key}. Check API quota/key and click Resume.`, 'err');
+          break;
+        }
+        // Small cooldown between calls to respect Gemini rate limits
+        await new Promise(r => setTimeout(r, 900));
+      }
+
+      isBatchRunning = false;
+      btnStartBatch.disabled = false;
+      btnPauseBatch.disabled = true;
+      if (getGeneratedCount() === ALL_ART_JOBS.length) {
+        setApiStatus('All 152 AI images generated! Click "Export for GitHub" below.', 'ok');
+      } else if (stopBatchRequested) {
+        setApiStatus('Batch generation paused. Progress is saved in your browser.', '');
+      }
+    }
+
+    function exportStandaloneGitHubHTML() {
+      const bakedMap = {};
+      for (const job of ALL_ART_JOBS) {
+        if (artCache.has(job.key + '_ai')) {
+          bakedMap[job.key] = artCache.get(job.key + '_ai');
+        }
+      }
+      const count = Object.keys(bakedMap).length;
+      if (count === 0) {
+        setApiStatus('Generate at least 1 AI image first before exporting for GitHub!', 'err');
+        return;
+      }
+
+      setApiStatus(`Packaging ${count} AI images into standalone index.html...`);
+
+      // Clone clean document HTML without runtime modal states
+      const rawDoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const exportedHtml = rawDoc
+        .replace(/const IS_PUBLIC_EXPORT = false;/, 'const IS_PUBLIC_EXPORT = true;')
+        .replace(/const EMBEDDED_AI_ART = \{\};/, () => `const EMBEDDED_AI_ART = ${JSON.stringify(bakedMap)};`);
+
+      const blob = new Blob([exportedHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+      setApiStatus(`Downloaded index.html with ${count} baked AI images (API key stripped for safety)!`, 'ok');
+    }
+
+    loadAllArtFromDB().then(() => {
+      updateStudioProgress();
+      if (bookContainer.classList.contains('visible')) renderSpread();
+    });
 
     chapterList.innerHTML = CHAPTER_STARTS.map(ch => `
-      <button class="chapter-item" data-page-idx="${ch.pageIndex}">
+      <button type="button" class="chapter-item" data-page-idx="${ch.pageIndex}">
         <strong>Ch. ${ch.num}: ${ch.title}</strong>
         <small>Starts on Page ${ch.startPage}</small>
       </button>
     `).join('');
 
-    function 
-updateChapterModalHighlight() {
+    function updateChapterModalHighlight() {
       const activePageIdx = isSingleMode ? currentSpread : currentSpread * 2;
       const items = chapterList.querySelectorAll('.chapter-item');
       let activeItem = items[0];
@@ -2225,8 +2190,7 @@ updateChapterModalHighlight() {
     chapterList.addEventListener('click', (e) => {
       const item = e.target.closest('.chapter-item');
       if (!item) return;
-      const pageIdx = 
-Number(item.dataset.pageIdx);
+      const pageIdx = Number(item.dataset.pageIdx);
       const target = isSingleMode ? pageIdx : Math.floor(pageIdx / 2);
       chaptersModal.classList.remove('open');
       btnChapters.classList.remove('active');
@@ -2235,42 +2199,70 @@ Number(item.dataset.pageIdx);
 
     btnApiKey.addEventListener('click', () => {
       geminiKeyInput.value = userGeminiKey;
+      updateStudioProgress();
+      setApiStatus(userGeminiKey ? 'API key loaded. Ready to generate or export.' : 'Paste your Google AI Studio key above to begin.');
       apiModal.classList.add('open');
     });
-    document.getElementById('btnCloseApiModal').addEventListener('click', () => apiModal.classList.remove('open'));
-    
-document.getElementById('btnSaveApiKey').addEventListener('click', () => {
-      userGeminiKey = geminiKeyInput.value.trim();
-      localStorage.setItem('chronos_gemini_key', userGeminiKey);
-      btnApiKey.classList.toggle('active', !!userGeminiKey);
+    document.getElementById('btnCloseApiModal').addEventListener('click', () => {
+      stopBatchRequested = true;
       apiModal.classList.remove('open');
+    });
+    document.getElementById('btnSaveApiKey').addEventListener('click', () => {
+      userGeminiKey = geminiKeyInput.value.trim();
+      safeStore.set('chronos_gemini_key', userGeminiKey);
+      btnApiKey.classList.toggle('active', !!userGeminiKey);
       if (userGeminiKey) {
-        upgradeWithGeminiAI('front_cover', 'Epic photorealistic sci-fi book cover illustration, lone astronaut standing before a glowing cyan time-travel portal in Antarctica, futuristic silver spacejets flying past giant ringed exoplanets, 8k');
-        if (bookContainer.classList.contains('visible')) renderSpread();
-      
-}
+        setApiStatus('API key saved locally! Click "Generate All 152" to build your book art.', 'ok');
+      } else {
+        setApiStatus('Please paste a valid Gemini API key first.', 'err');
+      }
     });
     document.getElementById('btnClearApiKey').addEventListener('click', () => {
+      stopBatchRequested = true;
       userGeminiKey = '';
       geminiKeyInput.value = '';
-      localStorage.removeItem('chronos_gemini_key');
+      safeStore.remove('chronos_gemini_key');
       btnApiKey.classList.remove('active');
-      apiModal.classList.remove('open');
+      setApiStatus('API key cleared.');
     });
 
-    btnFrontCover.addEventListener('click', showFrontCover);
-    btnBackCover.addEventListener('click', showBackCover);
-    
-document.getElementById('btnOpenBook').addEventListener('click', () => openBook(currentSpread));
-    frontCoverWrapper.addEventListener('click', (e) => {
-      if (e.target.id !== 'btnOpenBook') openBook(currentSpread);
+    btnStartBatch.addEventListener('click', runBatchGeneration);
+    btnPauseBatch.addEventListener('click', () => {
+      stopBatchRequested = true;
+      btnPauseBatch.disabled = true;
     });
-    document.getElementById('btnReopenLast').addEventListener('click', () => openBook(getMaxIndex()));
-    document.getElementById('btnToFront').addEventListener('click', showFrontCover);
+    document.getElementById('btnResetArt').addEventListener('click', async () => {
+      stopBatchRequested = true;
+      await clearAllArtFromDB();
+      for (const job of ALL_ART_JOBS) {
+        artCache.delete(job.key + '_ai');
+      }
+      frontCoverImg.src = generateProceduralArt('front_cover', 'cover', ['#090d26', '#1d4ed8', '#38bdf8', '#fbbf24']);
+      backCoverImg.src = generateProceduralArt('back_cover', 'cover', ['#140c2e', '#7e22ce', '#e879f9', '#38bdf8']);
+      if (bookContainer.classList.contains('visible')) renderSpread();
+      updateStudioProgress();
+      setApiStatus('Saved AI images cleared.');
+    });
+    document.getElementById('btnExportGithub').addEventListener('click', exportStandaloneGitHubHTML);
+
+    // Reliable mobile + desktop tap binding helper
+    function bindTap(el, handler) {
+      if (!el) return;
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        handler(e);
+      });
+    }
+
+    bindTap(btnFrontCover, showFrontCover);
+    bindTap(btnBackCover, showBackCover);
+    bindTap(document.getElementById('btnOpenBook'), () => openBook(currentSpread));
+    bindTap(frontCoverWrapper, () => openBook(currentSpread));
+    bindTap(document.getElementById('btnReopenLast'), () => openBook(getMaxIndex()));
+    bindTap(document.getElementById('btnToFront'), showFrontCover);
 
     btnViewMode.addEventListener('click', () => toggleViewMode());
-    btnChapters.addEventListener('click', () => 
-{
+    btnChapters.addEventListener('click', () => {
       chaptersModal.classList.add('open');
       btnChapters.classList.add('active');
       updateChapterModalHighlight();
@@ -2282,8 +2274,7 @@ document.getElementById('btnOpenBook').addEventListener('click', () => openBook(
     chaptersModal.addEventListener('click', (e) => {
       if (e.target === chaptersModal) {
         chaptersModal.classList.remove('open');
-        
-btnChapters.classList.remove('active');
+        btnChapters.classList.remove('active');
       }
     });
 
@@ -2298,8 +2289,7 @@ btnChapters.classList.remove('active');
     btnSound.addEventListener('click', () => {
       soundEnabled = !soundEnabled;
       btnSound.classList.toggle('active', soundEnabled);
-      btnSound.textContent = soundEnabled ? 'Sound: On' : 'Sound: 
-Off';
+      btnSound.textContent = soundEnabled ? 'Sound: On' : 'Sound: Off';
     });
 
     btnTheme.addEventListener('click', () => {
@@ -2311,8 +2301,7 @@ Off';
     });
 
     btnFontDown.addEventListener('click', () => {
-      fontScale = Math.max(0.85, 
-+(fontScale - 0.08).toFixed(2));
+      fontScale = Math.max(0.85, +(fontScale - 0.08).toFixed(2));
       document.documentElement.style.setProperty('--font-scale', fontScale);
     });
 
@@ -2323,8 +2312,7 @@ Off';
 
     btnPrev.addEventListener('click', () => turnPage(-1));
     btnNext.addEventListener('click', () => turnPage(1));
-    document.getElementById('cornerPrev').addEventListener('click', () => 
-turnPage(-1));
+    document.getElementById('cornerPrev').addEventListener('click', () => turnPage(-1));
     document.getElementById('cornerNext').addEventListener('click', () => turnPage(1));
 
     pageSlider.addEventListener('input', (e) => {
@@ -2337,8 +2325,7 @@ turnPage(-1));
       touchStartX = e.changedTouches[0].clientX;
     }, { passive: true });
 
-    
-spreadEl.addEventListener('touchend', (e) => {
+    spreadEl.addEventListener('touchend', (e) => {
       const dx = e.changedTouches[0].clientX - touchStartX;
       if (Math.abs(dx) > 48) {
         turnPage(dx < 0 ? 1 : -1);
@@ -2351,8 +2338,7 @@ spreadEl.addEventListener('touchend', (e) => {
       if (e.key === 'ArrowLeft') turnPage(-1);
     });
 
-    // 
-=========================================================
+    // =========================================================
     // 10. 60FPS AMBIENT STARFIELD CANVAS
     // =========================================================
     const starCanvas = document.getElementById('starfield');
@@ -2363,8 +2349,7 @@ spreadEl.addEventListener('touchend', (e) => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       starCanvas.width = window.innerWidth * dpr;
       starCanvas.height = window.innerHeight * dpr;
-      sCtx.setTransform(dpr, 0, 0, dpr, 0, 
-0);
+      sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       stars = Array.from({ length: 110 }, () => ({
         x: Math.random() * window.innerWidth,
         y: Math.random() * window.innerHeight,
@@ -2379,8 +2364,7 @@ spreadEl.addEventListener('touchend', (e) => {
         sCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
         for (const st of stars) {
           st.a += st.da;
-          if (st.a <= 0.15 || st.a >= 1) st.da *= 
--1;
+          if (st.a <= 0.15 || st.a >= 1) st.da *= -1;
           sCtx.fillStyle = `rgba(224, 242, 254, ${st.a.toFixed(2)})`;
           sCtx.beginPath();
           sCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
