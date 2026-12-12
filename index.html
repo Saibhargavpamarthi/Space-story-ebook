@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1209,6 +1208,28 @@
           </div>
           <div class="bottom-nav" id="bottomNav">
             <button type="button" class="btn" id="btnPrev">&larr; Prev</button>
+            <div class="scrubber-wrap">
+              <input type="range" id="pageSlider" min="0" max="74" value="0" />
+              <span class="scrubber-label" id="scrubberLabel">Pages 1–2 / 150</span>
+            </div>
+            <button type="button" class="btn" id="btnNext">Next &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 20 Chapters Modal -->
+  <div class="modal-backdrop" id="chaptersModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Table of Contents (20 Chapters &bull; 150 Pages)</h3>
+        <button type="button" class="btn" id="btnCloseModal">Close</button>
+      </div>
+      <div class="chapter-list" id="chapterList"></div>
+    </div>
+  </div>
+
   <!-- Author AI Art Studio & GitHub Export Modal -->
   <div class="modal-backdrop" id="apiModal">
     <div class="modal-card" style="max-width: 500px;">
@@ -1619,7 +1640,7 @@
       return url;
     }
 
-    // Active Gemini 2.5 Flash Image endpoint (replaces deprecated Imagen 3 endpoint)
+    // Active Gemini 2.5 Flash Image endpoint
     const inFlightGemini = new Set();
     const apiStatusEl = document.getElementById('apiStatus');
 
@@ -2051,6 +2072,306 @@
     // =========================================================
     // 4. WEB AUDIO PAPER FLIP SOUND
     // =========================================================
+    let audioCtx = null;
+    function playFlipSound() {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const dur = 0.16;
+        const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * dur, audioCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < data.length; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.sin((i / data.length) * Math.PI) * 0.12;
+        }
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 1100;
+        src.connect(filter);
+        filter.connect(audioCtx.destination);
+        src.start();
+      } catch (e) {}
+    }
+
+    // =========================================================
+    // 5. PAGE RENDERING
+    // =========================================================
+    function wrapSentences(paragraphs) {
+      return paragraphs.map(p => {
+        const parts = p.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [p];
+        return `<p>${parts.map(s => `<span class="read-sent">${s.trim()}</span>`).join(' ')}</p>`;
+      }).join('');
+    }
+
+    function renderSinglePageHTML(pageData) {
+      if (!pageData) return '';
+      const imgSrc = artCache.get(pageData.imgKey + '_ai') || generateProceduralArt(pageData.imgKey, pageData.style, pageData.palette);
+      if (userGeminiKey && !IS_PUBLIC_EXPORT) upgradeWithGeminiAI(pageData.imgKey, pageData.visualPrompt);
+      const dropcapClass = pageData.isFirst ? 'dropcap' : '';
+
+      if (pageData.layout === 'bleed') {
+        return `
+          <div class="chapter-tag">Chapter ${pageData.chapterNum} &bull; ${pageData.species}</div>
+          <h2 class="chapter-title">${pageData.chapterTitle}</h2>
+          <div class="blend-bleed-wrap">
+            <div class="masked-art">
+              <img data-art-key="${pageData.imgKey}" src="${imgSrc}" alt="${pageData.sceneTag}" />
+              <div class="art-shimmer"></div>
+              <div class="scene-tag">${pageData.sceneTag}</div>
+            </div>
+            <div class="whisper-quote">&ldquo;${pageData.whisper}&rdquo;</div>
+          </div>
+          <div class="page-footer">
+            <span>${pageData.planet}</span>
+            <span>Page ${pageData.pageNum}</span>
+          </div>
+        `;
+      }
+
+      if (pageData.layout === 'panoramic') {
+        return `
+          <div class="masked-art panoramic">
+            <img data-art-key="${pageData.imgKey}" src="${imgSrc}" alt="${pageData.sceneTag}" />
+            <div class="art-shimmer"></div>
+            <div class="scene-tag">${pageData.sceneTag}</div>
+          </div>
+          <div class="chapter-tag">Chapter ${pageData.chapterNum} &bull; ${pageData.planet}</div>
+          <h2 class="chapter-title">${pageData.chapterTitle}</h2>
+          <div class="prose-flow ${dropcapClass}">${wrapSentences(pageData.text)}</div>
+          <div class="page-footer">
+            <span>${pageData.species}</span>
+            <span>Page ${pageData.pageNum}</span>
+          </div>
+        `;
+      }
+
+      const floatSide = pageData.layout === 'float-right' ? 'right-float' : '';
+      return `
+        <div class="chapter-tag">Chapter ${pageData.chapterNum} &bull; ${pageData.planet}</div>
+        <h2 class="chapter-title">${pageData.chapterTitle}</h2>
+        <div class="ornament">&#10022;</div>
+        <div class="prose-flow ${dropcapClass}">
+          <div class="float-art ${floatSide}">
+            <img data-art-key="${pageData.imgKey}" src="${imgSrc}" alt="${pageData.sceneTag}" />
+            <div class="art-shimmer"></div>
+            <div class="scene-tag">${pageData.sceneTag}</div>
+          </div>
+          ${wrapSentences(pageData.text)}
+        </div>
+        <div class="page-footer">
+          <span>${pageData.species}</span>
+          <span>Page ${pageData.pageNum}</span>
+        </div>
+      `;
+    }
+
+    function getMaxIndex() {
+      return isSingleMode ? PAGES.length - 1 : Math.ceil(PAGES.length / 2) - 1;
+    }
+
+    function renderSpread() {
+      const maxIdx = getMaxIndex();
+      currentSpread = Math.max(0, Math.min(currentSpread, maxIdx));
+      safeStore.set('chronos_spread', String(currentSpread));
+
+      pageSlider.max = String(maxIdx);
+      pageSlider.value = String(currentSpread);
+
+      if (isSingleMode) {
+        const p = PAGES[currentSpread];
+        leftPage.innerHTML = renderSinglePageHTML(p);
+        rightPage.innerHTML = '';
+        scrubberLabel.textContent = `Page ${p.pageNum} / ${PAGES.length}`;
+        progressFill.style.width = `${(p.pageNum / PAGES.length) * 100}%`;
+      } else {
+        const leftIdx = currentSpread * 2;
+        const rightIdx = leftIdx + 1;
+        leftPage.innerHTML = renderSinglePageHTML(PAGES[leftIdx]);
+        rightPage.innerHTML = renderSinglePageHTML(PAGES[rightIdx]);
+        const pStart = leftIdx + 1;
+        const pEnd = Math.min(rightIdx + 1, PAGES.length);
+        scrubberLabel.textContent = `Pages ${pStart}–${pEnd} / ${PAGES.length}`;
+        progressFill.style.width = `${(pEnd / PAGES.length) * 100}%`;
+      }
+
+      btnPrev.disabled = currentSpread === 0;
+      btnNext.disabled = currentSpread === maxIdx;
+      updateChapterModalHighlight();
+    }
+
+    // =========================================================
+    // 6. VIEW NAVIGATION & 3D PAGE FLIP
+    // =========================================================
+    function showFrontCover() {
+      stopReadAloud();
+      frontCoverWrapper.classList.remove('hidden', 'opening');
+      backCoverWrapper.classList.add('hidden');
+      bookContainer.classList.remove('visible');
+      btnFrontCover.classList.add('active');
+      btnBackCover.classList.remove('active');
+      progressFill.style.width = '0%';
+    }
+
+    function showBackCover() {
+      stopReadAloud();
+      frontCoverWrapper.classList.add('hidden');
+      backCoverWrapper.classList.remove('hidden');
+      bookContainer.classList.remove('visible');
+      btnFrontCover.classList.remove('active');
+      btnBackCover.classList.add('active');
+      progressFill.style.width = '100%';
+    }
+
+    function openBook(targetSpread = currentSpread) {
+      frontCoverWrapper.classList.add('opening');
+      playFlipSound();
+      setTimeout(() => {
+        frontCoverWrapper.classList.add('hidden');
+        frontCoverWrapper.classList.remove('opening');
+        backCoverWrapper.classList.add('hidden');
+        bookContainer.classList.add('visible');
+        btnFrontCover.classList.remove('active');
+        btnBackCover.classList.remove('active');
+        currentSpread = targetSpread;
+        renderSpread();
+      }, 280);
+    }
+
+    function turnPage(dir) {
+      if (isFlipping) return;
+      const maxIdx = getMaxIndex();
+      if (dir > 0 && currentSpread >= maxIdx) {
+        showBackCover();
+        return;
+      }
+      if (dir < 0 && currentSpread <= 0) {
+        showFrontCover();
+        return;
+      }
+
+      isFlipping = true;
+      playFlipSound();
+      flipLeaf.className = `flip-leaf ${dir > 0 ? 'flip-next' : 'flip-prev'}`;
+
+      setTimeout(() => {
+        currentSpread += dir;
+        renderSpread();
+        if (isReading) startReadAloud();
+      }, 240);
+
+      setTimeout(() => {
+        flipLeaf.className = 'flip-leaf';
+        isFlipping = false;
+      }, 530);
+    }
+
+    // =========================================================
+    // 7. READ ALOUD (WEB SPEECH API)
+    // =========================================================
+    function stopReadAloud() {
+      isReading = false;
+      btnRead.classList.remove('active');
+      document.body.classList.remove('is-reading');
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.querySelectorAll('.read-sent.reading-now').forEach(el => el.classList.remove('reading-now'));
+    }
+
+    function speakNextSentence() {
+      if (!isReading || !('speechSynthesis' in window)) return;
+      document.querySelectorAll('.read-sent.reading-now').forEach(el => el.classList.remove('reading-now'));
+
+      if (speechIdx >= speechQueue.length) {
+        const maxIdx = getMaxIndex();
+        if (currentSpread < maxIdx) {
+          turnPage(1);
+        } else {
+          stopReadAloud();
+        }
+        return;
+      }
+
+      const el = speechQueue[speechIdx];
+      el.classList.add('reading-now');
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      const utter = new SpeechSynthesisUtterance(el.textContent);
+      utter.rate = 1.02;
+      utter.onend = () => {
+        if (!isReading) return;
+        speechIdx++;
+        speakNextSentence();
+      };
+      utter.onerror = () => stopReadAloud();
+      window.speechSynthesis.speak(utter);
+    }
+
+    function startReadAloud(startEl = null) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      speechQueue = Array.from(spreadEl.querySelectorAll('.read-sent'));
+      if (!speechQueue.length) return;
+      speechIdx = startEl ? Math.max(0, speechQueue.indexOf(startEl)) : 0;
+      isReading = true;
+      btnRead.classList.add('active');
+      document.body.classList.add('is-reading');
+      speakNextSentence();
+    }
+
+    spreadEl.addEventListener('click', (e) => {
+      const sent = e.target.closest('.read-sent');
+      if (sent) startReadAloud(sent);
+    });
+
+    // =========================================================
+    // 8. FULL SCREEN & RESPONSIVE PC / MOBILE VIEW MODE
+    // =========================================================
+    function updateFullscreenUI() {
+      const isNative = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      const active = isNative || document.body.classList.contains('is-fullscreen');
+      btnFullscreen.classList.toggle('active', active);
+      btnFullscreen.innerHTML = active ? '&#x2716; Exit Full' : '&#x26F6; Full Screen';
+    }
+
+    btnFullscreen.addEventListener('click', async () => {
+      const docEl = document.documentElement;
+      const isNative = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      try {
+        if (!isNative && !document.body.classList.contains('is-fullscreen')) {
+          if (docEl.requestFullscreen) await docEl.requestFullscreen();
+          else if (docEl.webkitRequestFullscreen) await docEl.webkitRequestFullscreen();
+          document.body.classList.add('is-fullscreen');
+        } else {
+          if (document.exitFullscreen && isNative) await document.exitFullscreen();
+          else if (document.webkitExitFullscreen && isNative) await document.webkitExitFullscreen();
+          document.body.classList.remove('is-fullscreen');
+        }
+      } catch (e) {
+        document.body.classList.toggle('is-fullscreen');
+      }
+      updateFullscreenUI();
+    });
+
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement) document.body.classList.remove('is-fullscreen');
+      updateFullscreenUI();
+    });
+
+    function toggleViewMode(forceSingle = null) {
+      const anchorPage = isSingleMode ? currentSpread : currentSpread * 2;
+      isSingleMode = forceSingle !== null ? forceSingle : !isSingleMode;
+      bookContainer.classList.toggle('single-mode', isSingleMode);
+      btnViewMode.textContent = isSingleMode ? 'View: 1-Page' : 'View: 2-Page';
+      currentSpread = isSingleMode ? anchorPage : Math.floor(anchorPage / 2);
+      if (bookContainer.classList.contains('visible')) renderSpread();
+    }
+
+    if (window.innerWidth <= 640) {
+      toggleViewMode(true);
+    }
+
+    // =========================================================
     // 9. CHAPTERS MODAL, AUTHOR AI STUDIO, EXPORT & GESTURES
     // =========================================================
     const chaptersModal = document.getElementById('chaptersModal');
@@ -2116,7 +2437,6 @@
           setApiStatus(`Paused on ${job.key}. Check API quota/key and click Resume.`, 'err');
           break;
         }
-        // Small cooldown between calls to respect Gemini rate limits
         await new Promise(r => setTimeout(r, 900));
       }
 
@@ -2145,7 +2465,6 @@
 
       setApiStatus(`Packaging ${count} AI images into standalone index.html...`);
 
-      // Clone clean document HTML without runtime modal states
       const rawDoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       const exportedHtml = rawDoc
         .replace(/const IS_PUBLIC_EXPORT = false;/, 'const IS_PUBLIC_EXPORT = true;')
@@ -2245,7 +2564,6 @@
     });
     document.getElementById('btnExportGithub').addEventListener('click', exportStandaloneGitHubHTML);
 
-    // Reliable mobile + desktop tap binding helper
     function bindTap(el, handler) {
       if (!el) return;
       el.addEventListener('click', (e) => {
