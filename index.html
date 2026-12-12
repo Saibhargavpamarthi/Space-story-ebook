@@ -375,7 +375,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 6s ease;
+      transition: transform 6s ease, opacity 0.4s ease;
     }
 
     .cover-wrapper:hover .cover-art { transform: scale(1.04); }
@@ -447,10 +447,10 @@
       z-index: 4;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(10, 15, 36, 0.72);
+      background: rgba(10, 15, 36, 0.74);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       color: #e0f2fe;
       font-family: 'Inter', sans-serif;
       font-size: 0.64rem;
@@ -607,7 +607,8 @@
       min-height: 0;
       border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 8px 22px rgba(15, 20, 44, 0.22);
+      background: #0b1026;
+      box-shadow: 0 8px 22px rgba(15, 20, 44, 0.25);
     }
 
     .masked-art img,
@@ -620,21 +621,22 @@
     }
 
     .masked-art.panoramic {
-      flex: 0 0 45%;
+      flex: 0 0 46%;
       margin: -16px -16px 8px -16px;
       border-radius: 0;
     }
 
     .float-art {
       position: relative;
-      width: 47%;
+      width: 48%;
       aspect-ratio: 3 / 4;
       float: left;
       margin: 2px 14px 8px 0;
       border-radius: 14px;
       overflow: hidden;
+      background: #0b1026;
       border: 1.5px solid rgba(184, 132, 40, 0.45);
-      box-shadow: 0 8px 20px rgba(24, 18, 10, 0.2);
+      box-shadow: 0 8px 20px rgba(24, 18, 10, 0.22);
       shape-outside: margin-box;
     }
 
@@ -651,7 +653,7 @@
     .art-shimmer {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 75% 22%, rgba(56, 189, 248, 0.16), transparent 50%);
+      background: linear-gradient(120deg, transparent 30%, rgba(56, 189, 248, 0.16) 50%, transparent 70%);
       pointer-events: none;
     }
 
@@ -747,46 +749,6 @@
       flex-shrink: 0;
     }
 
-    .toc-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px 10px;
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      padding-right: 2px;
-    }
-    .toc-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 4px;
-      padding: 3px 5px;
-      border-radius: 5px;
-      border: none;
-      background: transparent;
-      color: var(--ink);
-      font-family: 'Crimson Pro', Georgia, serif;
-      font-size: clamp(0.72rem, 1vw, 0.85rem);
-      cursor: pointer;
-      text-align: left;
-      transition: background 0.15s ease;
-    }
-    .toc-row:hover { background: rgba(184, 132, 40, 0.16); }
-    .toc-row span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .toc-row small { color: #8c621b; font-weight: 600; flex-shrink: 0; }
-
-    .title-page-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      height: 100%;
-      gap: 10px;
-      padding: 12px;
-    }
-
     .page-footer {
       margin-top: 6px;
       display: flex;
@@ -825,9 +787,6 @@
       transform-origin: right center;
       animation: flipPrevAnim 0.52s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
     }
-
-    .flip-leaf.dragging { display: block; right: 0; transform-origin: left center; }
-    .flip-leaf.dragging-prev { display: block; left: 0; transform-origin: right center; }
 
     .flip-face {
       position: absolute;
@@ -1088,7 +1047,7 @@
         <div class="hardcover">
           <div class="cover-frame">
             <img class="cover-art" id="frontCoverImg" alt="Chronos Beyond the Ice Front Cover" />
-            <div class="scene-tag">Cover &bull; Antarctic Chronos Rift, Starjets &amp; 15 Exotic Worlds</div>
+            <div class="scene-tag">Cover &bull; Antarctic Chronos Rift, Spacejets &amp; 15 Exotic Worlds</div>
             <div class="cover-overlay">
               <div class="cover-kicker">20 Chapters &bull; 150 Illustrated Pages</div>
               <h1 class="cover-title">Chronos Beyond the Ice</h1>
@@ -1167,9 +1126,9 @@
 
   <script>
     // =========================================================
-    // 1. PROCEDURAL MULTIVERSE ART GENERATOR (152 UNIQUE SCENES)
+    // 1. REAL AI PHOTOREALISTIC ART URLS + INSTANT FALLBACK
     // =========================================================
-    const artCache = new Map();
+    const fallbackCache = new Map();
 
     function hashSeed(str) {
       let h = 2166136261 >>> 0;
@@ -1177,260 +1136,36 @@
         h ^= str.charCodeAt(i);
         h = Math.imul(h, 16777619);
       }
-      return h >>> 0;
+      return (h >>> 0) % 999999 + 1;
     }
 
-    function makeRng(seed) {
-      let s = seed >>> 0;
-      return () => {
-        s = (s * 1664525 + 1013904223) >>> 0;
-        return s / 4294967296;
-      };
-    }
-
-    function generateArtwork(key, style, palette, label) {
-      if (artCache.has(key)) return artCache.get(key);
-
+    function getFallbackArt(key, palette) {
+      if (fallbackCache.has(key)) return fallbackCache.get(key);
       const canvas = document.createElement('canvas');
-      canvas.width = 640;
-      canvas.height = 820;
+      canvas.width = 480;
+      canvas.height = 640;
       const ctx = canvas.getContext('2d');
-      const rng = makeRng(hashSeed(key));
-      const [c1, c2, c3, c4] = palette;
-
-      // Sky / Cosmic Backdrop
-      const bg = ctx.createRadialGradient(320 + (rng() - 0.5) * 140, 240, 30, 320, 410, 620);
-      bg.addColorStop(0, c2);
-      bg.addColorStop(0.55, c1);
-      bg.addColorStop(1, '#040612');
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, 640, 820);
-
-      // Stars & Nebula Dust
-      for (let i = 0; i < 140; i++) {
-        const x = rng() * 640;
-        const y = rng() * 540;
-        const r = rng() * 2.1;
-        ctx.fillStyle = i % 5 === 0 ? c3 : 'rgba(255,255,255,' + (0.25 + rng() * 0.7) + ')';
-        ctx.beginPath();
-        ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Exotic Planet Silhouette (Oblate, Ringed, Egg-shaped, Torus, Eyeball, Binary)
-      ctx.save();
-      const px = 320 + (rng() - 0.5) * 120;
-      const py = 270 + (rng() - 0.5) * 70;
-      const rx = 135 + rng() * 55;
-      const ry = style === 'oblate' ? rx * 0.68 : style === 'egg' ? rx * 1.24 : rx * (0.85 + rng() * 0.25);
-
-      const pGrad = ctx.createLinearGradient(px - rx, py - ry, px + rx, py + ry);
-      pGrad.addColorStop(0, c3);
-      pGrad.addColorStop(0.5, c2);
-      pGrad.addColorStop(1, '#080b1e');
-      ctx.fillStyle = pGrad;
+      const [c1, c2, c3] = palette;
+      const g = ctx.createRadialGradient(240, 220, 20, 240, 320, 480);
+      g.addColorStop(0, c2);
+      g.addColorStop(0.6, c1);
+      g.addColorStop(1, '#040612');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 480, 640);
+      ctx.fillStyle = c3;
+      ctx.globalAlpha = 0.25;
       ctx.beginPath();
-      ctx.ellipse(px, py, rx, ry, (rng() - 0.5) * 0.4, 0, Math.PI * 2);
+      ctx.arc(240, 260, 110, 0, Math.PI * 2);
       ctx.fill();
-
-      // Atmospheric Halo
-      ctx.strokeStyle = c4;
-      ctx.lineWidth = 3;
-      ctx.globalAlpha = 0.55;
-      ctx.stroke();
-      ctx.globalAlpha = 1;
-
-      // Planetary Rings / Wormhole Vortex
-      if (style === 'rings' || style === 'wormhole' || style === 'cover') {
-        for (let ring = 0; ring < 4; ring++) {
-          ctx.strokeStyle = ring % 2 === 0 ? c3 : c4;
-          ctx.lineWidth = 3 - ring * 0.5;
-          ctx.globalAlpha = 0.65 - ring * 0.1;
-          ctx.beginPath();
-          ctx.ellipse(px, py, rx * (1.45 + ring * 0.16), ry * 0.34, -0.25, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-        ctx.globalAlpha = 1;
-      }
-      ctx.restore();
-
-      // Doctor Strange-Style Multiverse Transformation & Species Interaction Layer
-      if (style === 'paint') {
-        // Impasto Oil-Paint Swirls & Painted Humanoid Silhouette
-        for (let s = 0; s < 55; s++) {
-          ctx.strokeStyle = [c2, c3, c4, '#fbbf24', '#f43f5e'][s % 5];
-          ctx.lineWidth = 6 + rng() * 14;
-          ctx.lineCap = 'round';
-          ctx.globalAlpha = 0.72;
-          ctx.beginPath();
-          const sx = rng() * 640;
-          const sy = 360 + rng() * 440;
-          ctx.moveTo(sx, sy);
-          ctx.bezierCurveTo(sx + 60, sy - 40, sx - 50, sy + 60, sx + 90, sy + 20);
-          ctx.stroke();
-        }
-        ctx.globalAlpha = 1;
-      } else if (style === 'cubes') {
-        // Floating 3D Voxel / Tesseract Cubes
-        for (let c = 0; c < 42; c++) {
-          const cx = 60 + rng() * 520;
-          const cy = 340 + rng() * 430;
-          const sz = 16 + rng() * 34;
-          ctx.fillStyle = c % 2 === 0 ? c3 : c4;
-          ctx.globalAlpha = 0.78;
-          ctx.fillRect(cx, cy, sz, sz);
-          ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 1.2;
-          ctx.strokeRect(cx, cy, sz, sz);
-          ctx.beginPath();
-          ctx.moveTo(cx, cy);
-          ctx.lineTo(cx + sz * 0.35, cy - sz * 0.35);
-          ctx.lineTo(cx + sz * 1.35, cy - sz * 0.35);
-          ctx.lineTo(cx + sz, cy);
-          ctx.stroke();
-        }
-        ctx.globalAlpha = 1;
-      } else if (style === 'water') {
-        // Liquid Water Tendrils & Translucent Ocean Being
-        for (let w = 0; w < 26; w++) {
-          const wx = 80 + rng() * 480;
-          const wy = 380 + rng() * 380;
-          const wr = 18 + rng() * 48;
-          const wg = ctx.createRadialGradient(wx - wr * 0.3, wy - wr * 0.3, 2, wx, wy, wr);
-          wg.addColorStop(0, '#ffffff');
-          wg.addColorStop(0.4, '#38bdf8');
-          wg.addColorStop(1, 'rgba(14, 116, 144, 0.15)');
-          ctx.fillStyle = wg;
-          ctx.beginPath();
-          ctx.arc(wx, wy, wr, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      } else if (style === 'glass') {
-        // Shattered Stained-Glass Facets
-        for (let g = 0; g < 38; g++) {
-          const gx = rng() * 640;
-          const gy = 340 + rng() * 460;
-          ctx.fillStyle = [c3, c4, '#bae6fd', '#f0abfc'][g % 4];
-          ctx.globalAlpha = 0.42;
-          ctx.beginPath();
-          ctx.moveTo(gx, gy);
-          ctx.lineTo(gx + (rng() - 0.5) * 120, gy + (rng() - 0.5) * 120);
-          ctx.lineTo(gx + (rng() - 0.5) * 120, gy + (rng() - 0.5) * 120);
-          ctx.closePath();
-          ctx.fill();
-          ctx.strokeStyle = 'rgba(255,255,255,0.75)';
-          ctx.lineWidth = 1.2;
-          ctx.stroke();
-        }
-        ctx.globalAlpha = 1;
-      } else if (style === 'wireframe') {
-        // Neon Holographic Wireframe Grid
-        ctx.strokeStyle = c3;
-        ctx.lineWidth = 1.2;
-        ctx.globalAlpha = 0.65;
-        for (let y = 440; y <= 820; y += 26) {
-          ctx.beginPath();
-          ctx.moveTo(0, y);
-          ctx.lineTo(640, y);
-          ctx.stroke();
-        }
-        for (let x = 0; x <= 640; x += 36) {
-          ctx.beginPath();
-          ctx.moveTo(320 + (x - 320) * 0.25, 440);
-          ctx.lineTo(x, 820);
-          ctx.stroke();
-        }
-        ctx.globalAlpha = 1;
-      }
-
-      // Terrain Horizon
-      const ground = ctx.createLinearGradient(0, 560, 0, 820);
-      ground.addColorStop(0, c1);
-      ground.addColorStop(1, '#040611');
-      ctx.fillStyle = ground;
-      ctx.beginPath();
-      ctx.moveTo(0, 620);
-      ctx.quadraticCurveTo(320, 550 + (rng() - 0.5) * 60, 640, 630);
-      ctx.lineTo(640, 820);
-      ctx.lineTo(0, 820);
-      ctx.closePath();
-      ctx.fill();
-
-      // Explorer & Alien Entity Silhouettes Interacting
-      function drawFigure(fx, fy, scale, color, glow) {
-        ctx.save();
-        ctx.translate(fx, fy);
-        ctx.scale(scale, scale);
-        ctx.shadowColor = glow;
-        ctx.shadowBlur = 18;
-        ctx.fillStyle = color;
-        // Head
-        ctx.beginPath();
-        ctx.arc(0, -68, 13, 0, Math.PI * 2);
-        ctx.fill();
-        // Torso
-        ctx.beginPath();
-        ctx.roundRect(-14, -52, 28, 46, 8);
-        ctx.fill();
-        // Reaching Arm
-        ctx.lineWidth = 7;
-        ctx.strokeStyle = color;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(10, -44);
-        ctx.lineTo(42, -56);
-        ctx.stroke();
-        // Legs
-        ctx.beginPath();
-        ctx.moveTo(-7, -6);
-        ctx.lineTo(-12, 36);
-        ctx.moveTo(7, -6);
-        ctx.lineTo(12, 36);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      // Human Explorer (Left) & Alien Species Entity (Right)
-      drawFigure(235, 655, 1.15, '#e2e8f0', '#38bdf8');
-      drawFigure(405, 645, 1.32, c3, c4);
-
-      // Energy Bridge between Hands
-      const beam = ctx.createLinearGradient(280, 592, 365, 575);
-      beam.addColorStop(0, '#38bdf8');
-      beam.addColorStop(0.5, '#ffffff');
-      beam.addColorStop(1, c4);
-      ctx.strokeStyle = beam;
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.moveTo(280, 592);
-      ctx.quadraticCurveTo(322, 560, 365, 575);
-      ctx.stroke();
-
-      // Spacejets on Cover / Flight Chapters
-      if (style === 'cover' || style === 'ship') {
-        for (let j = 0; j < 3; j++) {
-          const jx = 140 + j * 180;
-          const jy = 150 + (j % 2) * 75;
-          ctx.fillStyle = '#f8fafc';
-          ctx.beginPath();
-          ctx.moveTo(jx + 28, jy);
-          ctx.lineTo(jx - 18, jy - 10);
-          ctx.lineTo(jx - 10, jy);
-          ctx.lineTo(jx - 18, jy + 10);
-          ctx.closePath();
-          ctx.fill();
-          ctx.strokeStyle = '#38bdf8';
-          ctx.lineWidth = 2.5;
-          ctx.beginPath();
-          ctx.moveTo(jx - 14, jy);
-          ctx.lineTo(jx - 65, jy + 6);
-          ctx.stroke();
-        }
-      }
-
-      const url = canvas.toDataURL('image/jpeg', 0.86);
-      artCache.set(key, url);
+      const url = canvas.toDataURL('image/jpeg', 0.7);
+      fallbackCache.set(key, url);
       return url;
+    }
+
+    function getAIImageUrl(key, promptText) {
+      const seed = hashSeed(key);
+      const encoded = encodeURIComponent(promptText);
+      return `https://image.pollinations.ai/prompt/${encoded}?width=768&height=1024&seed=${seed}&model=flux&nologo=true`;
     }
 
     // =========================================================
@@ -1438,10 +1173,11 @@
     // =========================================================
     const CHAPTER_SPECS = [
       {
-        num: 1, title: "The Sub-Zero Anomaly", pages: 7, style: "wormhole",
-        palette: ["#0f172a", "#0284c7", "#38bdf8", "#fde047"],
+        num: 1, title: "The Sub-Zero Anomaly", pages: 7,
+        palette: ["#0f172a", "#0284c7", "#38bdf8"],
         planet: "Antarctica — Chronos Rift",
         species: "Temporal Light Echoes",
+        visualPrompt: "Photorealistic cinematic sci-fi film still, lone astronaut explorer in thermal expedition suit standing inside a glowing blue glacial ice cavern in Antarctica, touching a swirling cyan time-travel portal ring, floating ice crystals, volumetric god rays, IMAX 70mm",
         whisper: "Beneath three kilometers of blue glacial ice, time does not flow—it folds.",
         paragraphs: [
           "Dr. Aris Vance adjusted his thermal visor as the seismic lidar pulsed across the white expanse of Queen Maud Land. For six months, every satellite passing over Sector Nine had recorded an impossible gravitational dimple—a silent pocket where compass needles spun like frantic moths and atomic clocks lost seven seconds every hour.",
@@ -1450,10 +1186,11 @@
         ]
       },
       {
-        num: 2, title: "The Star-Forged Vessel", pages: 7, style: "ship",
-        palette: ["#1e1b4b", "#312e81", "#60a5fa", "#f59e0b"],
+        num: 2, title: "The Star-Forged Vessel", pages: 7,
+        palette: ["#1e1b4b", "#312e81", "#60a5fa"],
         planet: "Sub-Glacial Dock — The Aethelgard",
         species: "Biomechanical Flight Core",
+        visualPrompt: "Photorealistic sci-fi concept art, astronaut boarding a sleek futuristic silver-and-obsidian delta starship inside a vast bioluminescent underground hangar, glowing holographic star-charts, cinematic lighting, 8k",
         whisper: "A starship built not of rivets and steel, but of grown memory-alloy.",
         paragraphs: [
           "Beyond the cyan curtain lay no frozen rock, but an immense subterranean hangar bathed in warm amber bioluminescence. Resting on magnetic cradles was the Aethelgard—a sleek, delta-winged starship whose hull rippled like dark mercury whenever Aris took a step closer.",
@@ -1462,10 +1199,11 @@
         ]
       },
       {
-        num: 3, title: "Event Horizon & Wormhole Bridges", pages: 7, style: "wormhole",
-        palette: ["#170f2e", "#6d28d9", "#e879f9", "#38bdf8"],
+        num: 3, title: "Event Horizon & Wormhole Bridges", pages: 7,
+        palette: ["#170f2e", "#6d28d9", "#e879f9"],
         planet: "Gargantua-Minor Accretion Ring",
         species: "Gravitational Wave Navigators",
+        visualPrompt: "Photorealistic deep space vista, futuristic starjet surfing past a colossal spinning black hole with golden accretion disk and entering a colorful rainbow wormhole tunnel, Interstellar movie style, 8k",
         whisper: "To cross an Einstein-Rosen bridge, one must let go of straight lines.",
         paragraphs: [
           "The Aethelgard emerged beside a spinning supermassive black hole whose accretion disk blazed like a tilted halo of molten platinum. Gravitational lensing bent entire starfields into luminous arcs overhead while the ship surfed the edge of the photon sphere.",
@@ -1474,10 +1212,11 @@
         ]
       },
       {
-        num: 4, title: "Planet 1: WASP-12b (The Egg-Shaped Carbon World)", pages: 8, style: "egg",
-        palette: ["#271018", "#9f1239", "#fb7185", "#fcd34d"],
+        num: 4, title: "Planet 1: WASP-12b (The Egg-Shaped Carbon World)", pages: 8,
+        palette: ["#271018", "#9f1239", "#fb7185"],
         planet: "WASP-12b — Tidally Stretched Egg Planet",
         species: "Living Diamond & Graphite Sculptors",
+        visualPrompt: "Photorealistic sci-fi scene, human astronaut shaking hands with a tall humanoid alien made of sparkling faceted diamond and dark crystal on a crimson twilight cliff, huge glowing egg-shaped exoplanet in sky, volumetric lighting, 8k",
         whisper: "Stretched into an egg by its parent star, its mountains are pure crystalline diamond.",
         paragraphs: [
           "Orbiting dangerously close to a yellow dwarf star, WASP-12b was pulled by ferocious tidal gravity into the unmistakable silhouette of a glowing cosmic egg. Streams of superheated carbon spiraled off its atmosphere into the star like a golden bridge.",
@@ -1486,10 +1225,11 @@
         ]
       },
       {
-        num: 5, title: "Planet 2: Haumea-Prime (The Oblate Spinning Ellipsoid)", pages: 8, style: "oblate",
-        palette: ["#0c2438", "#0369a1", "#7dd3fc", "#f0abfc"],
+        num: 5, title: "Planet 2: Haumea-Prime (The Oblate Spinning Ellipsoid)", pages: 8,
+        palette: ["#0c2438", "#0369a1", "#7dd3fc"],
         planet: "Haumea-Prime — Fast-Spinning Flattened World",
         species: "Centrifugal Ribbon Dancers",
+        visualPrompt: "Photorealistic sci-fi art, human astronaut floating in low gravity interacting with luminous silk-ribbon alien beings on a mirror-ice plain, giant flattened ellipsoid ringed planet in starry sky, cinematic 8k",
         whisper: "Spinning once every four hours, its equator bulges like a cosmic discus.",
         paragraphs: [
           "Seen from orbit, Haumea-Prime looked like a flattened, spinning river pebble encircled by a razor-thin ring of crystalline ice. Its rapid rotation stretched the equator outward while flattening both poles into mirror-smooth glaciers.",
@@ -1498,10 +1238,11 @@
         ]
       },
       {
-        num: 6, title: "Planet 3: Chromatica-VII (The Living Oil-Paint World)", pages: 8, style: "paint",
-        palette: ["#2e1065", "#c026d3", "#fb923c", "#38bdf8"],
+        num: 6, title: "Planet 3: Chromatica-VII (The Living Oil-Paint World)", pages: 8,
+        palette: ["#2e1065", "#c026d3", "#fb923c"],
         planet: "Chromatica-VII — Swirl-Banded Rogue Planet",
         species: "Impasto Brush-Stroke Humanoids",
+        visualPrompt: "Photorealistic Doctor Strange multiverse style scene, human astronaut reaching out to a towering humanoid entity made of swirling thick wet oil paint brush strokes in cobalt blue, gold and magenta, astronaut arm transforming into colorful paint swirls, 8k",
         whisper: "Here, matter has not hardened into atoms—it remains wet, vibrant pigment.",
         paragraphs: [
           "No sun warmed Chromatica-VII; instead, its surface churned with glowing rivers of cobalt, cadmium yellow, and magenta pigment driven by internal geothermal heat. As Aris stepped down the ramp, his boots left ripples of swirling oil paint across the ground.",
@@ -1510,10 +1251,11 @@
         ]
       },
       {
-        num: 7, title: "Planet 4: Tessera-9 (The Cubic Voxel World)", pages: 8, style: "cubes",
-        palette: ["#06282d", "#0d9488", "#2dd4bf", "#fde047"],
+        num: 7, title: "Planet 4: Tessera-9 (The Cubic Voxel World)", pages: 8,
+        palette: ["#06282d", "#0d9488", "#2dd4bf"],
         planet: "Tessera-9 — Geometric Polyhedral Planet",
         species: "Floating 3D Cube Collective",
+        visualPrompt: "Photorealistic Doctor Strange multiverse style scene, human astronaut interacting with a humanoid alien assembled from floating glowing emerald and gold 3D cubes, astronaut arm dissolving into levitating geometric cubes, geometric polyhedral horizon, 8k",
         whisper: "Gravity aligns along orthogonal axes, stacking oceans and clouds into perfect cubes.",
         paragraphs: [
           "Tessera-9 defied spherical convention: tectonic crystal plates interlocked at crisp ninety-degree angles, giving the world the appearance of a floating emerald polyhedron. Cubic rainclouds drifted above terraced waterfalls that fell in sharp geometric steps.",
@@ -1522,10 +1264,11 @@
         ]
       },
       {
-        num: 8, title: "Planet 5: Kepler-22b (The Endless Liquid-Water Sphere)", pages: 8, style: "water",
-        palette: ["#042f2e", "#0284c7", "#38bdf8", "#a7f3d0"],
+        num: 8, title: "Planet 5: Kepler-22b (The Endless Liquid-Water Sphere)", pages: 8,
+        palette: ["#042f2e", "#0284c7", "#38bdf8"],
         planet: "Kepler-22b — Deep Pelagic Ocean World",
         species: "Translucent Hydro-Morph Beings",
+        visualPrompt: "Photorealistic sci-fi film still, human astronaut standing on calm glowing turquoise ocean touching hands with a graceful humanoid entity made entirely of clear rippling liquid water with golden bioluminescent sparks, astronaut hand turning into clear water, 8k",
         whisper: "Not a single continent breaks the waves—only living spires of sculpted ocean.",
         paragraphs: [
           "Kepler-22b was a sapphire pearl wrapped in a global ocean a hundred kilometers deep, illuminated from below by bioluminescent abyssal reefs. Aris hovered the Aethelgard just above the glassy swells as towering waterspouts rose to greet the hull.",
@@ -1534,10 +1277,11 @@
         ]
       },
       {
-        num: 9, title: "Planet 6: Vitrea-Lux (The Shattered Stained-Glass World)", pages: 8, style: "glass",
-        palette: ["#1e1b4b", "#4f46e5", "#c084fc", "#67e8f9"],
+        num: 9, title: "Planet 6: Vitrea-Lux (The Shattered Stained-Glass World)", pages: 8,
+        palette: ["#1e1b4b", "#4f46e5", "#c084fc"],
         planet: "Vitrea-Lux — Crystalline Silica World",
         species: "Prismatic Stained-Glass Entities",
+        visualPrompt: "Photorealistic Doctor Strange mirror dimension style, human astronaut touching hands with a luminous humanoid alien formed from floating shards of iridescent stained glass, prismatic rainbow light refractions across glass spires, 8k",
         whisper: "Every footstep rings like a cathedral bell across translucent silica plains.",
         paragraphs: [
           "Lightning storms on Vitrea-Lux had fused its desert continents into vast cathedrals of colored, translucent silica glass. Twin blue suns shone through the landscape, projecting kaleidoscopic rainbows across the valleys.",
@@ -1546,10 +1290,11 @@
         ]
       },
       {
-        num: 10, title: "Planet 7: LHS-3844b (The Tidally Locked Eyeball Planet)", pages: 7, style: "oblate",
-        palette: ["#2c0b0e", "#dc2626", "#fb923c", "#38bdf8"],
+        num: 10, title: "Planet 7: LHS-3844b (The Tidally Locked Eyeball Planet)", pages: 7,
+        palette: ["#2c0b0e", "#dc2626", "#fb923c"],
         planet: "LHS-3844b — Eyeball World",
         species: "Twilight-Zone Obsidian Walkers",
+        visualPrompt: "Photorealistic sci-fi scene, human astronaut in twilight zone between fiery lava horizon and blue glaciers meeting tall obsidian-skinned alien nomads with glowing amber eyes, giant red sun on horizon, 8k",
         whisper: "One hemisphere burns in eternal noon; the other sleeps under endless ice.",
         paragraphs: [
           "Tidally locked to its red dwarf sun, LHS-3844b resembled a giant cosmic eyeball: a molten magma pupil stared perpetually at the star, ringed by a narrow habitable iris of liquid water and a frozen white sclera on the dark side.",
@@ -1557,10 +1302,11 @@
         ]
       },
       {
-        num: 11, title: "Planet 8: Cancri-55e (The Super-Dense Diamond & Lava World)", pages: 7, style: "glass",
-        palette: ["#1c1917", "#ea580c", "#facc15", "#f43f5e"],
+        num: 11, title: "Planet 8: Cancri-55e (The Super-Dense Diamond & Lava World)", pages: 7,
+        palette: ["#1c1917", "#ea580c", "#facc15"],
         planet: "55 Cancri e — Crystalline Carbon Super-Earth",
         species: "Magma-Core Forgemasters",
+        visualPrompt: "Photorealistic sci-fi art, human astronaut in protective energy shield interacting with glowing volcanic-glass humanoid beings beside rivers of golden lava and sparkling diamond cliffs, 8k",
         whisper: "Beneath rivers of supercritical fluid, mountains glitter with pressurized gems.",
         paragraphs: [
           "Twice the width of Earth and eight times its mass, 55 Cancri e glowed with cracks of golden lava beneath a shimmering haze of supercritical carbon vapor. Lightning arced between graphite clouds like inverted silver trees.",
@@ -1568,10 +1314,11 @@
         ]
       },
       {
-        num: 12, title: "Planet 9: J1407b (The Super-Saturn Mega-Ring World)", pages: 7, style: "rings",
-        palette: ["#1e1b4b", "#7c3aed", "#38bdf8", "#fde047"],
+        num: 12, title: "Planet 9: J1407b (The Super-Saturn Mega-Ring World)", pages: 7,
+        palette: ["#1e1b4b", "#7c3aed", "#38bdf8"],
         planet: "J1407b — 200-Million-Kilometer Ring System",
         species: "Ring-Shepherd Sky-Whales & Riders",
+        visualPrompt: "Photorealistic cosmic spectacle, human astronaut flying beside giant bioluminescent sky-whales and winged alien riders inside massive concentric planetary rings filling the entire sky, 8k",
         whisper: "Thirty-seven concentric rings fill the sky from horizon to horizon.",
         paragraphs: [
           "Approaching J1407b required threading the Aethelgard through gaps carved into a ring system two hundred times wider than Saturn's. Billions of tumbling moonlets caught the starlight like a vast celestial amphitheater.",
@@ -1579,10 +1326,11 @@
         ]
       },
       {
-        num: 13, title: "Planet 10: HD-189733b (The Cobalt Glass-Rain World)", pages: 7, style: "glass",
-        palette: ["#091534", "#1d4ed8", "#60a5fa", "#e0f2fe"],
+        num: 13, title: "Planet 10: HD-189733b (The Cobalt Glass-Rain World)", pages: 7,
+        palette: ["#091534", "#1d4ed8", "#60a5fa"],
         planet: "HD 189733b — Deep Azure Silicate Giant",
         species: "Aero-Kinetic Wind Sculptors",
+        visualPrompt: "Photorealistic sci-fi scene, human astronaut on a floating sky-citadel above swirling deep cobalt blue gas giant clouds, interacting with translucent manta-like alien beings surrounded by glittering glass rain, 8k",
         whisper: "Sapphire clouds hurl sideways rain of molten glass at seven times the speed of sound.",
         paragraphs: [
           "HD 189733b glowed a hypnotic deep cobalt blue, driven by silicate particles suspended in supersonic trade winds. Above the upper cloud deck, golden light refracted through trillions of airborne crystal droplets.",
@@ -1590,10 +1338,11 @@
         ]
       },
       {
-        num: 14, title: "Planet 11: Kepler-16b (The Circumbinary Tatooine World)", pages: 7, style: "rings",
-        palette: ["#27150c", "#d97706", "#fbbf24", "#38bdf8"],
+        num: 14, title: "Planet 11: Kepler-16b (The Circumbinary Tatooine World)", pages: 7,
+        palette: ["#27150c", "#d97706", "#fbbf24"],
         planet: "Kepler-16b — Twin-Sun Gas & Ice World",
         species: "Dual-Shadow Chronometer Keepers",
+        visualPrompt: "Photorealistic sci-fi art, human astronaut standing on crystalline ice plains with twin orange and red suns setting on horizon, interacting with golden-robed alien astronomers beside brass astrolabe towers, 8k",
         whisper: "Every traveler casts two shadows—one amber, one crimson.",
         paragraphs: [
           "Orbiting a pair of dancing stars—an orange K-dwarf and a red M-dwarf—Kepler-16b experienced eclipses every few weeks as one sun passed behind the other. On its icy rings, every spire cast twin overlapping shadows.",
@@ -1601,10 +1350,11 @@
         ]
       },
       {
-        num: 15, title: "Planet 12: TrES-2b (The Coal-Black Obsidian World)", pages: 7, style: "wireframe",
-        palette: ["#09090b", "#18181b", "#ef4444", "#38bdf8"],
+        num: 15, title: "Planet 12: TrES-2b (The Coal-Black Obsidian World)", pages: 7,
+        palette: ["#09090b", "#18181b", "#ef4444"],
         planet: "TrES-2b — Pitch-Dark Light-Absorbing Planet",
         species: "Neon Wireframe Bioluminescent Beings",
+        visualPrompt: "Photorealistic Doctor Strange neon dimension style, human astronaut on pitch-black obsidian planet with crimson lava veins interacting with humanoid alien made of glowing cyan and magenta neon wireframe lines, astronaut suit glowing with neon circuit lines, 8k",
         whisper: "Darker than fresh asphalt, reflecting less than one percent of starlight.",
         paragraphs: [
           "TrES-2b swallowed almost every photon that struck its atmosphere, appearing against the stars as a velvet-black sphere veined with faint cherry-red thermal glow. Sensors relied entirely on lidar and quantum resonance.",
@@ -1612,10 +1362,11 @@
         ]
       },
       {
-        num: 16, title: "Planet 13: PSR-B1620-26b (The Methuselah Pulsar World)", pages: 7, style: "wormhole",
-        palette: ["#0f172a", "#4338ca", "#22d3ee", "#f472b6"],
+        num: 16, title: "Planet 13: PSR-B1620-26b (The Methuselah Pulsar World)", pages: 7,
+        palette: ["#0f172a", "#4338ca", "#22d3ee"],
         planet: "Methuselah — 12.7-Billion-Year-Old Ancient World",
         species: "Elder Archivists of the First Stars",
+        visualPrompt: "Photorealistic sci-fi vista, human astronaut inside an ancient glowing crystal archive temple looking at holographic galaxy memories with tall luminous crystalline elder aliens, violet pulsar beam in night sky, 8k",
         whisper: "Born near the dawn of the cosmos, sweeping beams of pulsar light across ancient oceans.",
         paragraphs: [
           "At nearly thirteen billion years old, Methuselah had witnessed the birth and death of entire galactic arms. A rapidly spinning millisecond pulsar swept twin lighthouse beams of violet radiation across its twilight sky.",
@@ -1623,10 +1374,11 @@
         ]
       },
       {
-        num: 17, title: "Planet 14: OGLE-2005-BLG-390Lb (The Cryo-Crystal Rogue)", pages: 7, style: "cubes",
-        palette: ["#082f49", "#0284c7", "#bae6fd", "#a855f7"],
+        num: 17, title: "Planet 14: OGLE-2005-BLG-390Lb (The Cryo-Crystal Rogue)", pages: 7,
+        palette: ["#082f49", "#0284c7", "#bae6fd"],
         planet: "Hoth-Prime — Sub-Zero Nitrogen Crystal World",
         species: "Superconducting Cryo-Lattice Beings",
+        visualPrompt: "Photorealistic sci-fi scene, human astronaut surrounded by levitating hexagonal ice crystals interacting with floating geometric superconducting ice-sculpture alien beings under aurora borealis, 8k",
         whisper: "At fifty degrees above absolute zero, thought travels without resistance.",
         paragraphs: [
           "Bathed in pale starlight, this frozen super-Earth sparkled with hexagonal towers of solid nitrogen and methane ice. In the ultra-cold atmosphere, magnetic fields floated crystalline boulders effortlessly above the plains.",
@@ -1634,10 +1386,11 @@
         ]
       },
       {
-        num: 18, title: "Planet 15: Kepler-1647b (The Emerald Ringed Super-Jupiter)", pages: 7, style: "rings",
-        palette: ["#052e16", "#059669", "#34d399", "#fde047"],
+        num: 18, title: "Planet 15: Kepler-1647b (The Emerald Ringed Super-Jupiter)", pages: 7,
+        palette: ["#052e16", "#059669", "#34d399"],
         planet: "Kepler-1647b — Emerald Gas Giant & Forest Moons",
         species: "Photosynthetic Canopy Symbiotes",
+        visualPrompt: "Photorealistic sci-fi art, human astronaut in bioluminescent emerald alien forest touching glowing harmonic crystal with tall luminescent green-gold sylvan alien beings, giant emerald ringed planet in sky, 8k",
         whisper: "The fifteenth and final anchor before the Antarctic gate realigns.",
         paragraphs: [
           "Kepler-1647b loomed over its lush forest moon like a giant emerald lantern banded with jade storms. Giant floating seed-pods drifted between the upper atmosphere and the moon's canopy.",
@@ -1645,10 +1398,11 @@
         ]
       },
       {
-        num: 19, title: "The Return Through the Antarctic Gate", pages: 7, style: "wormhole",
-        palette: ["#0f172a", "#0369a1", "#38bdf8", "#fbbf24"],
+        num: 19, title: "The Return Through the Antarctic Gate", pages: 7,
+        palette: ["#0f172a", "#0369a1", "#38bdf8"],
         planet: "Antarctica — Return Portal",
         species: "Automated Sky-Drones of Neo-Terra",
+        visualPrompt: "Photorealistic sci-fi film still, astronaut exiting futuristic starship inside a hyper-advanced diamond-glass Antarctic atrium, sleek holographic drones projecting glowing date 2550 AD in midair, 8k",
         whisper: "The same blue ice cavern—yet the sky above it belongs to another age.",
         paragraphs: [
           "Hurtling backward through the fifteen linked wormholes, the Aethelgard plunged into the shimmering cyan rift beneath Queen Maud Land and settled silently onto its magnetic cradles.",
@@ -1657,10 +1411,11 @@
         ]
       },
       {
-        num: 20, title: "Earth 2550 AD: The Starlight Civilization", pages: 8, style: "cover",
-        palette: ["#090d24", "#2563eb", "#38bdf8", "#fbbf24"],
+        num: 20, title: "Earth 2550 AD: The Starlight Civilization", pages: 8,
+        palette: ["#090d24", "#2563eb", "#38bdf8"],
         planet: "Neo-Terra — Earth 2550 AD",
         species: "Post-Scarcity Humanity & Star-Fleet",
+        visualPrompt: "Photorealistic futuristic Earth 2550 AD utopia, astronaut standing on crystalline terrace overlooking orbital space elevators, floating cloud cities, sleek silver spacejets flying into starry twilight sky, IMAX 70mm, 8k",
         whisper: "Five hundred years had passed—and humanity had finally reached the stars he mapped.",
         paragraphs: [
           "Emerging onto the Antarctic surface, Aris stared breathless at a restored polar Eden ringed by orbital space elevators rising like silver threads into a crystal-clear sky. Starjets glided effortlessly between floating cloud-cities powered by clean zero-point fusion.",
@@ -1668,6 +1423,14 @@
           "As Aris offered them the harmonic crystal containing the coordinates and languages of fifteen living worlds, the sky-fleet overhead ignited its cyan drives, ready for humanity's next great voyage together."
         ]
       }
+    ];
+
+    const SCENE_ANGLES = [
+      "wide establishing shot, dramatic volumetric lighting",
+      "close-up interaction portrait, glowing energy transfer",
+      "cinematic low-angle hero perspective, cosmic sky backdrop",
+      "panoramic expedition vista, atmospheric depth",
+      "intimate first-contact moment, intricate details"
     ];
 
     // Build exact 150-page array across the 20 chapters
@@ -1687,9 +1450,9 @@
         const pageNum = PAGES.length + 1;
         const isFirst = p === 0;
         const layout = isFirst ? "float-left" : LAYOUTS[(pageNum + ch.num) % LAYOUTS.length];
-        const imgKey = `ch${ch.num}_p${pageNum}`;
+        const imgKey = `chronos_ch${ch.num}_p${pageNum}`;
+        const angle = SCENE_ANGLES[p % SCENE_ANGLES.length];
 
-        // Rotate and enrich paragraphs per page so every page reads smoothly
         const p1 = ch.paragraphs[p % ch.paragraphs.length];
         const p2 = ch.paragraphs[(p + 1) % ch.paragraphs.length];
         const p3 = ch.paragraphs[(p + 2) % ch.paragraphs.length];
@@ -1707,8 +1470,8 @@
           layout,
           isFirst,
           imgKey,
-          style: ch.style,
           palette: ch.palette,
+          imgUrl: getAIImageUrl(imgKey, `${ch.visualPrompt}, ${angle}`),
           sceneTag: `Ch.${String(ch.num).padStart(2, '0')} • ${ch.planet} — ${ch.species} (Scene ${p + 1}/${ch.pages})`,
           whisper: ch.whisper,
           text: [p1, extraBridge, p2, p3]
@@ -1758,13 +1521,24 @@
     const btnPrev = document.getElementById('btnPrev');
     const btnNext = document.getElementById('btnNext');
 
-    // Populate Front & Back Cover Artwork
-    document.getElementById('frontCoverImg').src = generateArtwork(
-      'front_cover', 'cover', ['#090d26', '#1d4ed8', '#38bdf8', '#fbbf24'], 'Front Cover'
+    // Populate Front & Back Cover Real AI Artwork
+    const frontCoverImg = document.getElementById('frontCoverImg');
+    frontCoverImg.src = getAIImageUrl(
+      'chronos_front_cover_v1',
+      'Epic photorealistic sci-fi book cover illustration, lone astronaut standing before a glowing cyan time-travel portal in Antarctica, futuristic silver spacejets flying past giant ringed exoplanets and swirling nebulae, golden title framing, IMAX 70mm, ultra detailed 8k'
     );
-    document.getElementById('backCoverImg').src = generateArtwork(
-      'back_cover', 'cover', ['#140c2e', '#7e22ce', '#e879f9', '#38bdf8'], 'Back Cover'
+    frontCoverImg.onerror = () => {
+      frontCoverImg.src = getFallbackArt('front_cover', ['#090d26', '#1d4ed8', '#38bdf8']);
+    };
+
+    const backCoverImg = document.getElementById('backCoverImg');
+    backCoverImg.src = getAIImageUrl(
+      'chronos_back_cover_v1',
+      'Photorealistic sci-fi book back cover art, futuristic Earth 2550 AD skyline with orbital space elevators, sleek silver starjets soaring through aurora borealis above Antarctica, cosmic wormhole portal in starry sky, 8k'
     );
+    backCoverImg.onerror = () => {
+      backCoverImg.src = getFallbackArt('back_cover', ['#140c2e', '#7e22ce', '#e879f9']);
+    };
 
     // =========================================================
     // 4. WEB AUDIO PAPER FLIP SOUND
@@ -1793,8 +1567,20 @@
     }
 
     // =========================================================
-    // 5. PAGE RENDERING
+    // 5. PAGE RENDERING + SMART LOOKAHEAD PREFETCH
     // =========================================================
+    const prefetched = new Set();
+    function prefetchUpcoming(startIdx) {
+      for (let i = startIdx; i < Math.min(PAGES.length, startIdx + 4); i++) {
+        const p = PAGES[i];
+        if (p && !prefetched.has(p.imgKey)) {
+          prefetched.add(p.imgKey);
+          const pre = new Image();
+          pre.src = p.imgUrl;
+        }
+      }
+    }
+
     function wrapSentences(paragraphs) {
       return paragraphs.map(p => {
         const parts = p.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [p];
@@ -1804,7 +1590,7 @@
 
     function renderSinglePageHTML(pageData) {
       if (!pageData) return '';
-      const imgSrc = generateArtwork(pageData.imgKey, pageData.style, pageData.palette, pageData.sceneTag);
+      const fallbackUrl = getFallbackArt(pageData.imgKey, pageData.palette);
       const dropcapClass = pageData.isFirst ? 'dropcap' : '';
 
       if (pageData.layout === 'bleed') {
@@ -1813,7 +1599,7 @@
           <h2 class="chapter-title">${pageData.chapterTitle}</h2>
           <div class="blend-bleed-wrap">
             <div class="masked-art">
-              <img src="${imgSrc}" alt="${pageData.sceneTag}" loading="lazy" />
+              <img src="${pageData.imgUrl}" onerror="this.onerror=null;this.src='${fallbackUrl}'" alt="${pageData.sceneTag}" />
               <div class="art-shimmer"></div>
               <div class="scene-tag">${pageData.sceneTag}</div>
             </div>
@@ -1829,7 +1615,7 @@
       if (pageData.layout === 'panoramic') {
         return `
           <div class="masked-art panoramic">
-            <img src="${imgSrc}" alt="${pageData.sceneTag}" loading="lazy" />
+            <img src="${pageData.imgUrl}" onerror="this.onerror=null;this.src='${fallbackUrl}'" alt="${pageData.sceneTag}" />
             <div class="art-shimmer"></div>
             <div class="scene-tag">${pageData.sceneTag}</div>
           </div>
@@ -1850,7 +1636,7 @@
         <div class="ornament">&#10022;</div>
         <div class="prose-flow ${dropcapClass}">
           <div class="float-art ${floatSide}">
-            <img src="${imgSrc}" alt="${pageData.sceneTag}" loading="lazy" />
+            <img src="${pageData.imgUrl}" onerror="this.onerror=null;this.src='${fallbackUrl}'" alt="${pageData.sceneTag}" />
             <div class="art-shimmer"></div>
             <div class="scene-tag">${pageData.sceneTag}</div>
           </div>
@@ -1881,6 +1667,7 @@
         rightPage.innerHTML = '';
         scrubberLabel.textContent = `Page ${p.pageNum} / ${PAGES.length}`;
         progressFill.style.width = `${(p.pageNum / PAGES.length) * 100}%`;
+        prefetchUpcoming(currentSpread + 1);
       } else {
         const leftIdx = currentSpread * 2;
         const rightIdx = leftIdx + 1;
@@ -1890,6 +1677,7 @@
         const pEnd = Math.min(rightIdx + 1, PAGES.length);
         scrubberLabel.textContent = `Pages ${pStart}–${pEnd} / ${PAGES.length}`;
         progressFill.style.width = `${(pEnd / PAGES.length) * 100}%`;
+        prefetchUpcoming(rightIdx + 1);
       }
 
       btnPrev.disabled = currentSpread === 0;
@@ -2017,9 +1805,7 @@
 
     spreadEl.addEventListener('click', (e) => {
       const sent = e.target.closest('.read-sent');
-      if (sent) {
-        startReadAloud(sent);
-      }
+      if (sent) startReadAloud(sent);
     });
 
     // =========================================================
@@ -2065,7 +1851,6 @@
       if (bookContainer.classList.contains('visible')) renderSpread();
     }
 
-    // Default to 1-Page on narrow mobile screens (< 640px) while keeping 2-Page toggleable
     if (window.innerWidth <= 640) {
       toggleViewMode(true);
     }
@@ -2234,4 +2019,3 @@
   </script>
 </body>
 </html>
-
