@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +7,7 @@
   <title>Chronos Beyond the Ice — 20-Chapter Illustrated Multiverse eBook</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --paper-light: #fbf6eb;
@@ -48,7 +49,7 @@
       flex-direction: column;
       height: 100dvh;
       width: 100%;
-      padding: 10px 16px 12px;
+      padding: 10px 14px 12px;
       gap: 8px;
     }
 
@@ -61,11 +62,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      max-width: 1180px;
+      max-width: 1280px;
       width: 100%;
       margin: 0 auto;
       padding: 7px 14px;
-      background: linear-gradient(135deg, rgba(16, 24, 58, 0.68) 0%, rgba(8, 13, 34, 0.84) 100%);
+      background: linear-gradient(135deg, rgba(16, 24, 58, 0.72) 0%, rgba(8, 13, 34, 0.88) 100%);
       backdrop-filter: blur(20px) saturate(180%);
       -webkit-backdrop-filter: blur(20px) saturate(180%);
       border: 1px solid rgba(255, 255, 255, 0.22);
@@ -104,7 +105,7 @@
       align-items: center;
       gap: 8px;
       font-family: 'Cinzel', Georgia, serif;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       color: #f6e7c1;
@@ -112,6 +113,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      flex-shrink: 0;
     }
 
     .brand-dot {
@@ -126,9 +128,12 @@
     .toolbar-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 0;
     }
+    .toolbar-actions::-webkit-scrollbar { display: none; }
 
     /* Futuristic Glossy Liquid-Glass Buttons */
     .btn {
@@ -136,9 +141,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      height: 31px;
-      padding: 0 12px;
+      gap: 5px;
+      height: 30px;
+      padding: 0 10px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-top-color: rgba(255, 255, 255, 0.42);
@@ -149,13 +154,14 @@
         inset 0 1px 1px rgba(255, 255, 255, 0.32),
         0 3px 10px rgba(0, 0, 0, 0.28);
       color: #f1f5f9;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
       cursor: pointer;
       overflow: hidden;
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .btn::before {
@@ -182,13 +188,11 @@
     }
 
     .btn:hover:not(:disabled)::after { left: 165%; }
-
     .btn:hover:not(:disabled) {
-      transform: translateY(-1.5px) scale(1.02);
+      transform: translateY(-1px) scale(1.02);
       border-color: rgba(255, 255, 255, 0.48);
       box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 6px 16px rgba(0, 0, 0, 0.38);
     }
-
     .btn:active:not(:disabled) { transform: translateY(0) scale(0.98); }
     .btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
@@ -200,61 +204,94 @@
       box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.65), 0 0 18px rgba(56, 189, 248, 0.55);
     }
 
+    /* Solar Gold — Front Cover */
     #btnFrontCover.active {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.65) 0%, rgba(217, 119, 6, 0.85) 100%);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.68) 0%, rgba(217, 119, 6, 0.88) 100%);
       border-color: #fde68a;
       color: #fffbeb;
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.7), 0 0 20px rgba(245, 158, 11, 0.6);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.72), 0 0 20px rgba(245, 158, 11, 0.62);
     }
 
+    /* Royal Magenta-Violet — Back Cover */
     #btnBackCover.active {
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.65) 0%, rgba(126, 34, 206, 0.85) 100%);
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.68) 0%, rgba(126, 34, 206, 0.88) 100%);
       border-color: #e9d5ff;
       color: #faf5ff;
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.7), 0 0 20px rgba(168, 85, 247, 0.6);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.72), 0 0 20px rgba(168, 85, 247, 0.62);
     }
 
+    /* Electric Cyan — View Mode */
     #btnViewMode.active {
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.62) 0%, rgba(14, 116, 144, 0.84) 100%);
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.65) 0%, rgba(14, 116, 144, 0.86) 100%);
       border-color: #a5f3fc;
       color: #ecfeff;
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.7), 0 0 20px rgba(6, 182, 212, 0.58);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.72), 0 0 20px rgba(6, 182, 212, 0.6);
     }
 
+    /* Emerald Mint — Full Screen */
     #btnFullscreen.active {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.62) 0%, rgba(4, 120, 87, 0.84) 100%);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.65) 0%, rgba(4, 120, 87, 0.86) 100%);
       border-color: #a7f3d0;
       color: #ecfdf5;
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.7), 0 0 20px rgba(16, 185, 129, 0.58);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.72), 0 0 20px rgba(16, 185, 129, 0.6);
     }
 
+    /* Sunset Coral-Rose — 20 Chapters */
     #btnChapters.active {
-      background: linear-gradient(135deg, rgba(244, 63, 94, 0.65) 0%, rgba(190, 18, 60, 0.85) 100%);
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.68) 0%, rgba(190, 18, 60, 0.88) 100%);
       border-color: #fecdd3;
       color: #fff1f2;
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.7), 0 0 20px rgba(244, 63, 94, 0.6);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.72), 0 0 20px rgba(244, 63, 94, 0.62);
     }
 
+    /* Pulsing Plasma Pink — Read Aloud */
     #btnRead.active {
-      background: linear-gradient(135deg, rgba(236, 72, 153, 0.72) 0%, rgba(192, 38, 211, 0.88) 100%);
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.74) 0%, rgba(192, 38, 211, 0.9) 100%);
       border-color: #fbcfe8;
       color: #ffffff;
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.75), 0 0 22px rgba(236, 72, 153, 0.72);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.75), 0 0 22px rgba(236, 72, 153, 0.75);
       animation: plasmaPulse 1.8s ease-in-out infinite alternate;
     }
 
+    /* Turquoise Teal — Sound */
     #btnSound.active {
-      background: linear-gradient(135deg, rgba(20, 184, 166, 0.6) 0%, rgba(15, 118, 110, 0.82) 100%);
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.62) 0%, rgba(15, 118, 110, 0.84) 100%);
       border-color: #99f6e4;
       color: #f0fdfa;
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.7), 0 0 18px rgba(20, 184, 166, 0.55);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.72), 0 0 18px rgba(20, 184, 166, 0.58);
     }
 
+    /* Indigo-Cyan — Paper Theme */
     #btnTheme.active {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.65) 0%, rgba(67, 56, 202, 0.85) 100%);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.68) 0%, rgba(67, 56, 202, 0.88) 100%);
       border-color: #c7d2fe;
       color: #eef2ff;
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.7), 0 0 20px rgba(99, 102, 241, 0.6);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.72), 0 0 20px rgba(99, 102, 241, 0.62);
+    }
+
+    /* Prism Glow — Gen AI Art */
+    #btnGenAI {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.36) 0%, rgba(168, 85, 247, 0.46) 100%);
+      border-color: rgba(165, 180, 252, 0.62);
+      color: #e0e7ff;
+    }
+    #btnGenAI.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.78) 0%, rgba(168, 85, 247, 0.9) 100%);
+      border-color: #ffffff;
+      color: #ffffff;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.8), 0 0 24px rgba(168, 85, 247, 0.78);
+    }
+
+    /* Emerald Gold — Export GitHub */
+    #btnExportGitHub {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.44) 0%, rgba(217, 119, 6, 0.52) 100%);
+      border-color: rgba(253, 230, 138, 0.65);
+      color: #fefce8;
+    }
+    #btnExportGitHub:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.7) 0%, rgba(217, 119, 6, 0.78) 100%);
+      border-color: #fde68a;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.75), 0 0 20px rgba(16, 185, 129, 0.55);
     }
 
     @keyframes plasmaPulse {
@@ -353,7 +390,6 @@
       background: linear-gradient(90deg, rgba(0,0,0,0.6), rgba(255,255,255,0.12), rgba(0,0,0,0.4));
       z-index: 3;
     }
-
     .hardcover.back-cover-style::before { left: auto; right: 13px; }
 
     .cover-frame {
@@ -366,7 +402,7 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      background: #0c1026;
+      background: radial-gradient(circle at 50% 35%, #172554 0%, #060919 100%);
     }
 
     .cover-art {
@@ -375,9 +411,9 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 6s ease, opacity 0.4s ease;
+      transition: transform 6s ease, opacity 0.45s ease;
     }
-
+    .cover-art.pending { opacity: 0; }
     .cover-wrapper:hover .cover-art { transform: scale(1.04); }
 
     .cover-overlay {
@@ -438,36 +474,74 @@
       flex-wrap: wrap;
     }
 
-    /* Scene Tag Pill on Illustrations */
+    /* Scene Tag Pill + Live AI Status Badge */
     .scene-tag {
       position: absolute;
       left: 8px;
       bottom: 8px;
       right: 8px;
       z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(10, 15, 36, 0.74);
+      background: rgba(10, 15, 36, 0.78);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #e0f2fe;
       font-family: 'Inter', sans-serif;
-      font-size: 0.64rem;
+      font-size: 0.62rem;
       font-weight: 500;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
+      pointer-events: none;
+    }
+    .scene-tag-text {
       overflow: hidden;
       text-overflow: ellipsis;
-      pointer-events: none;
+      white-space: nowrap;
+    }
+    .ai-badge {
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.56rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(56, 189, 248, 0.25);
+      color: #7dd3fc;
+      flex-shrink: 0;
+    }
+    .ai-badge.ready {
+      background: rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
     }
 
     .cover-frame > .scene-tag {
       top: 10px;
       bottom: auto;
       left: 10px;
-      right: auto;
-      max-width: calc(100% - 20px);
+      right: 10px;
+    }
+
+    /* Cosmic Shimmer Placeholder while AI Image Renders */
+    .art-shimmer {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, rgba(15, 23, 42, 0.4) 20%, rgba(56, 189, 248, 0.28) 50%, rgba(168, 85, 247, 0.28) 65%, rgba(15, 23, 42, 0.4) 85%);
+      background-size: 200% 100%;
+      animation: cosmicSweep 1.8s linear infinite;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .art-shimmer.done {
+      animation: none;
+      opacity: 0;
+    }
+    @keyframes cosmicSweep {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
     }
 
     /* =========================================
@@ -586,7 +660,6 @@
       border-left-color: #38bdf8;
     }
     body.theme-midnight .page-footer { color: #94a3b8; border-top-color: rgba(255, 255, 255, 0.1); }
-    body.theme-midnight .toc-row { color: #e2e8f0; }
 
     .page-left { border-right: 1px solid rgba(120, 95, 65, 0.14); }
     .page-right { border-left: 1px solid rgba(120, 95, 65, 0.14); }
@@ -607,7 +680,7 @@
       min-height: 0;
       border-radius: 12px;
       overflow: hidden;
-      background: #0b1026;
+      background: radial-gradient(circle at 50% 40%, #1e1b4b 0%, #070a1c 100%);
       box-shadow: 0 8px 22px rgba(15, 20, 44, 0.25);
     }
 
@@ -617,8 +690,11 @@
       height: 100%;
       object-fit: cover;
       will-change: transform;
+      transition: opacity 0.45s ease;
       animation: movingArtwork 14s ease-in-out infinite alternate;
     }
+    .masked-art img.pending,
+    .float-art img.pending { opacity: 0; }
 
     .masked-art.panoramic {
       flex: 0 0 46%;
@@ -634,7 +710,7 @@
       margin: 2px 14px 8px 0;
       border-radius: 14px;
       overflow: hidden;
-      background: #0b1026;
+      background: radial-gradient(circle at 50% 40%, #1e1b4b 0%, #070a1c 100%);
       border: 1.5px solid rgba(184, 132, 40, 0.45);
       box-shadow: 0 8px 20px rgba(24, 18, 10, 0.22);
       shape-outside: margin-box;
@@ -648,13 +724,6 @@
     @keyframes movingArtwork {
       0%   { transform: scale(1.01) translate3d(0px, 0px, 0); }
       100% { transform: scale(1.06) translate3d(-4px, -4px, 0); }
-    }
-
-    .art-shimmer {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(120deg, transparent 30%, rgba(56, 189, 248, 0.16) 50%, transparent 70%);
-      pointer-events: none;
     }
 
     /* Read-Aloud Sentence Highlighting */
@@ -892,6 +961,50 @@
       text-align: right;
     }
 
+    /* Floating AI Studio Progress Pill */
+    .studio-pill {
+      position: fixed;
+      bottom: 62px;
+      right: 18px;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(12, 18, 44, 0.92);
+      border: 1px solid rgba(168, 85, 247, 0.6);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      font-size: 0.75rem;
+      color: #f3e8ff;
+    }
+    .studio-pill.visible { display: flex; }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 64px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 80;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     /* Chapters Modal */
     .modal-backdrop {
       position: fixed;
@@ -970,19 +1083,11 @@
        ========================================= */
     @media (max-width: 768px) {
       .app-shell { padding: 6px 6px 8px; gap: 6px; }
-      .toolbar {
-        padding: 5px 8px;
-        gap: 5px;
-        overflow-x: auto;
-        scrollbar-width: none;
-        justify-content: flex-start;
-      }
-      .toolbar::-webkit-scrollbar { display: none; }
+      .toolbar { padding: 5px 8px; gap: 5px; justify-content: flex-start; }
       .brand { display: none; }
-      .btn { height: 30px; padding: 0 9px; font-size: 0.72rem; flex-shrink: 0; }
+      .btn { height: 30px; padding: 0 9px; font-size: 0.71rem; }
       .cover-wrapper { height: calc(100dvh - 58px); max-width: 94vw; }
 
-      /* Mobile 2-Page Book Spread */
       .book-container { width: 98vw; height: min(82dvh, 540px); }
       .book-container.single-mode { width: 95vw; height: calc(100dvh - 58px); }
       .book-cover-back { padding: 6px; border-radius: 10px; gap: 6px; }
@@ -1000,9 +1105,8 @@
       .float-art { width: 46%; margin: 2px 8px 4px 0; border-radius: 8px; }
       .float-art.right-float { margin: 2px 0 4px 8px; }
       .masked-art.panoramic { margin: -10px -9px 6px -9px; flex: 0 0 40%; }
-      .scene-tag { font-size: 0.55rem; padding: 2px 6px; left: 4px; right: 4px; bottom: 4px; }
+      .scene-tag { font-size: 0.54rem; padding: 2px 6px; left: 4px; right: 4px; bottom: 4px; }
 
-      /* Mobile 1-Page Mode */
       .book-container.single-mode .page { padding: 16px 14px; }
       .book-container.single-mode .chapter-tag { font-size: 0.68rem; }
       .book-container.single-mode .chapter-title { font-size: 1.15rem; }
@@ -1029,6 +1133,8 @@
         <button class="btn active" id="btnViewMode" title="Switch between 2-Page Book View and 1-Page View">View: 2-Page</button>
         <button class="btn" id="btnFullscreen" title="Toggle Full Screen">&#x26F6; Full Screen</button>
         <button class="btn" id="btnChapters">20 Chapters</button>
+        <button class="btn" id="btnGenAI" title="Generate Photorealistic AI Artwork (4x Parallel)">&#x2728; Gen AI Art</button>
+        <button class="btn" id="btnExportGitHub" title="Download Standalone index.html with Baked AI Images for GitHub">&#x2B07; Export GitHub</button>
         <button class="btn" id="btnRead">
           <span>Read Aloud</span>
           <span class="eq-bars"><span></span><span></span><span></span></span>
@@ -1046,8 +1152,12 @@
       <div class="cover-wrapper" id="frontCoverWrapper" title="Click to open book">
         <div class="hardcover">
           <div class="cover-frame">
-            <img class="cover-art" id="frontCoverImg" alt="Chronos Beyond the Ice Front Cover" />
-            <div class="scene-tag">Cover &bull; Antarctic Chronos Rift, Spacejets &amp; 15 Exotic Worlds</div>
+            <img class="cover-art pending" id="frontCoverImg" alt="Chronos Beyond the Ice Front Cover" />
+            <div class="art-shimmer" id="frontShimmer"></div>
+            <div class="scene-tag">
+              <span class="scene-tag-text">Cover &bull; Antarctic Chronos Rift, Spacejets &amp; 15 Exotic Worlds</span>
+              <span class="ai-badge" id="frontBadge">Generating...</span>
+            </div>
             <div class="cover-overlay">
               <div class="cover-kicker">20 Chapters &bull; 150 Illustrated Pages</div>
               <h1 class="cover-title">Chronos Beyond the Ice</h1>
@@ -1062,8 +1172,12 @@
       <div class="cover-wrapper hidden" id="backCoverWrapper">
         <div class="hardcover back-cover-style">
           <div class="cover-frame">
-            <img class="cover-art" id="backCoverImg" alt="Chronos Beyond the Ice Back Cover" />
-            <div class="scene-tag">Back Cover &bull; Return to Neo-Terra 2550 AD Sky-Fleet</div>
+            <img class="cover-art pending" id="backCoverImg" alt="Chronos Beyond the Ice Back Cover" />
+            <div class="art-shimmer" id="backShimmer"></div>
+            <div class="scene-tag">
+              <span class="scene-tag-text">Back Cover &bull; Return to Neo-Terra 2550 AD Sky-Fleet</span>
+              <span class="ai-badge" id="backBadge">Generating...</span>
+            </div>
             <div class="cover-overlay">
               <div class="cover-kicker">End of Odyssey</div>
               <h2 class="cover-title" style="font-size: 1.32rem;">Fifteen Worlds, One Timeline</h2>
@@ -1113,6 +1227,15 @@
     </main>
   </div>
 
+  <!-- Floating AI Studio Progress Pill -->
+  <div class="studio-pill" id="studioPill">
+    <span id="studioStatusText">&#x2728; AI Art Studio: 0 / 152 Ready</span>
+    <button class="btn" id="btnPauseAI" style="height:24px; padding:0 8px;">Pause</button>
+  </div>
+
+  <!-- Toast Banner -->
+  <div class="toast" id="toast"></div>
+
   <!-- 20 Chapters Modal -->
   <div class="modal-backdrop" id="chaptersModal">
     <div class="modal-card">
@@ -1126,55 +1249,159 @@
 
   <script>
     // =========================================================
-    // 1. REAL AI PHOTOREALISTIC ART URLS + INSTANT FALLBACK
+    // 1. EMBEDDED BAKED IMAGES PLACEHOLDER (POPULATED ON EXPORT)
     // =========================================================
-    const fallbackCache = new Map();
-
-    function hashSeed(str) {
-      let h = 2166136261 >>> 0;
-      for (let i = 0; i < str.length; i++) {
-        h ^= str.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return (h >>> 0) % 999999 + 1;
-    }
-
-    function getFallbackArt(key, palette) {
-      if (fallbackCache.has(key)) return fallbackCache.get(key);
-      const canvas = document.createElement('canvas');
-      canvas.width = 480;
-      canvas.height = 640;
-      const ctx = canvas.getContext('2d');
-      const [c1, c2, c3] = palette;
-      const g = ctx.createRadialGradient(240, 220, 20, 240, 320, 480);
-      g.addColorStop(0, c2);
-      g.addColorStop(0.6, c1);
-      g.addColorStop(1, '#040612');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, 480, 640);
-      ctx.fillStyle = c3;
-      ctx.globalAlpha = 0.25;
-      ctx.beginPath();
-      ctx.arc(240, 260, 110, 0, Math.PI * 2);
-      ctx.fill();
-      const url = canvas.toDataURL('image/jpeg', 0.7);
-      fallbackCache.set(key, url);
-      return url;
-    }
-
-    function getAIImageUrl(key, promptText) {
-      const seed = hashSeed(key);
-      const encoded = encodeURIComponent(promptText);
-      return `https://image.pollinations.ai/prompt/${encoded}?width=768&height=1024&seed=${seed}&model=flux&nologo=true`;
-    }
+    const BAKED_IMAGES = {};
 
     // =========================================================
-    // 2. 20 CHAPTERS / 150 PAGES STORY DATA (15 EXOTIC PLANETS)
+    // 2. INDEXEDDB PERSISTENT CACHE + WEBP COMPRESSION
+    // =========================================================
+    const DB_NAME = 'ChronosArtStudioDB';
+    const STORE_NAME = 'images';
+    const memoryArtCache = new Map(Object.entries(BAKED_IMAGES));
+    const inFlightRequests = new Map();
+    let dbInstance = null;
+
+    function openArtDB() {
+      return new Promise((resolve) => {
+        if (dbInstance) return resolve(dbInstance);
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        req.onsuccess = (e) => {
+          dbInstance = e.target.result;
+          resolve(dbInstance);
+        };
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    async function loadAllFromDB() {
+      const db = await openArtDB();
+      if (!db) return;
+      return new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.openCursor();
+        req.onsuccess = (e) => {
+          const cursor = e.target.result;
+          if (cursor) {
+            if (!memoryArtCache.has(cursor.key)) {
+              memoryArtCache.set(cursor.key, cursor.value);
+            }
+            cursor.continue();
+          } else {
+            resolve();
+          }
+        };
+        req.onerror = () => resolve();
+      });
+    }
+
+    async function saveToDB(key, dataUrl) {
+      memoryArtCache.set(key, dataUrl);
+      const db = await openArtDB();
+      if (!db) return;
+      try {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(dataUrl, key);
+      } catch (e) {}
+    }
+
+    function compressToWebP(dataUrl) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 768;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const c = document.createElement('canvas');
+          c.width = w;
+          c.height = h;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const webp = c.toDataURL('image/webp', 0.82);
+          resolve(webp.startsWith('data:image/webp') ? webp : c.toDataURL('image/jpeg', 0.82));
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
+    // =========================================================
+    // 3. REAL PHOTOREALISTIC GEMINI AI IMAGE GENERATOR
+    // =========================================================
+    async function generateGeminiImage(key, promptText) {
+      if (memoryArtCache.has(key)) return memoryArtCache.get(key);
+      if (inFlightRequests.has(key)) return inFlightRequests.get(key);
+
+      const promise = (async () => {
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`;
+        const payload = {
+          contents: [{ role: 'user', parts: [{ text: promptText }] }],
+          generationConfig: {
+            responseModalities: ['IMAGE'],
+            imageConfig: { aspectRatio: "3:4" }
+          }
+        };
+
+        let delay = 1000;
+        for (let attempt = 0; attempt < 4; attempt++) {
+          try {
+            const response = await fetch(apiUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const result = await response.json();
+            const part = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+            if (part && part.inlineData && part.inlineData.data) {
+              const rawUrl = `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}`;
+              const compressed = await compressToWebP(rawUrl);
+              await saveToDB(key, compressed);
+              inFlightRequests.delete(key);
+              updateStudioCount();
+              return compressed;
+            }
+            throw new Error('No inlineData');
+          } catch (err) {
+            if (attempt === 3) {
+              inFlightRequests.delete(key);
+              return null;
+            }
+            await new Promise(r => setTimeout(r, delay));
+            delay *= 2;
+          }
+        }
+        inFlightRequests.delete(key);
+        return null;
+      })();
+
+      inFlightRequests.set(key, promise);
+      return promise;
+    }
+
+    // =========================================================
+    // 4. 20 CHAPTERS / 150 PAGES STORY DATA (15 EXOTIC PLANETS)
     // =========================================================
     const CHAPTER_SPECS = [
       {
         num: 1, title: "The Sub-Zero Anomaly", pages: 7,
-        palette: ["#0f172a", "#0284c7", "#38bdf8"],
         planet: "Antarctica — Chronos Rift",
         species: "Temporal Light Echoes",
         visualPrompt: "Photorealistic cinematic sci-fi film still, lone astronaut explorer in thermal expedition suit standing inside a glowing blue glacial ice cavern in Antarctica, touching a swirling cyan time-travel portal ring, floating ice crystals, volumetric god rays, IMAX 70mm",
@@ -1187,7 +1414,6 @@
       },
       {
         num: 2, title: "The Star-Forged Vessel", pages: 7,
-        palette: ["#1e1b4b", "#312e81", "#60a5fa"],
         planet: "Sub-Glacial Dock — The Aethelgard",
         species: "Biomechanical Flight Core",
         visualPrompt: "Photorealistic sci-fi concept art, astronaut boarding a sleek futuristic silver-and-obsidian delta starship inside a vast bioluminescent underground hangar, glowing holographic star-charts, cinematic lighting, 8k",
@@ -1200,7 +1426,6 @@
       },
       {
         num: 3, title: "Event Horizon & Wormhole Bridges", pages: 7,
-        palette: ["#170f2e", "#6d28d9", "#e879f9"],
         planet: "Gargantua-Minor Accretion Ring",
         species: "Gravitational Wave Navigators",
         visualPrompt: "Photorealistic deep space vista, futuristic starjet surfing past a colossal spinning black hole with golden accretion disk and entering a colorful rainbow wormhole tunnel, Interstellar movie style, 8k",
@@ -1213,7 +1438,6 @@
       },
       {
         num: 4, title: "Planet 1: WASP-12b (The Egg-Shaped Carbon World)", pages: 8,
-        palette: ["#271018", "#9f1239", "#fb7185"],
         planet: "WASP-12b — Tidally Stretched Egg Planet",
         species: "Living Diamond & Graphite Sculptors",
         visualPrompt: "Photorealistic sci-fi scene, human astronaut shaking hands with a tall humanoid alien made of sparkling faceted diamond and dark crystal on a crimson twilight cliff, huge glowing egg-shaped exoplanet in sky, volumetric lighting, 8k",
@@ -1226,7 +1450,6 @@
       },
       {
         num: 5, title: "Planet 2: Haumea-Prime (The Oblate Spinning Ellipsoid)", pages: 8,
-        palette: ["#0c2438", "#0369a1", "#7dd3fc"],
         planet: "Haumea-Prime — Fast-Spinning Flattened World",
         species: "Centrifugal Ribbon Dancers",
         visualPrompt: "Photorealistic sci-fi art, human astronaut floating in low gravity interacting with luminous silk-ribbon alien beings on a mirror-ice plain, giant flattened ellipsoid ringed planet in starry sky, cinematic 8k",
@@ -1239,7 +1462,6 @@
       },
       {
         num: 6, title: "Planet 3: Chromatica-VII (The Living Oil-Paint World)", pages: 8,
-        palette: ["#2e1065", "#c026d3", "#fb923c"],
         planet: "Chromatica-VII — Swirl-Banded Rogue Planet",
         species: "Impasto Brush-Stroke Humanoids",
         visualPrompt: "Photorealistic Doctor Strange multiverse style scene, human astronaut reaching out to a towering humanoid entity made of swirling thick wet oil paint brush strokes in cobalt blue, gold and magenta, astronaut arm transforming into colorful paint swirls, 8k",
@@ -1252,7 +1474,6 @@
       },
       {
         num: 7, title: "Planet 4: Tessera-9 (The Cubic Voxel World)", pages: 8,
-        palette: ["#06282d", "#0d9488", "#2dd4bf"],
         planet: "Tessera-9 — Geometric Polyhedral Planet",
         species: "Floating 3D Cube Collective",
         visualPrompt: "Photorealistic Doctor Strange multiverse style scene, human astronaut interacting with a humanoid alien assembled from floating glowing emerald and gold 3D cubes, astronaut arm dissolving into levitating geometric cubes, geometric polyhedral horizon, 8k",
@@ -1265,7 +1486,6 @@
       },
       {
         num: 8, title: "Planet 5: Kepler-22b (The Endless Liquid-Water Sphere)", pages: 8,
-        palette: ["#042f2e", "#0284c7", "#38bdf8"],
         planet: "Kepler-22b — Deep Pelagic Ocean World",
         species: "Translucent Hydro-Morph Beings",
         visualPrompt: "Photorealistic sci-fi film still, human astronaut standing on calm glowing turquoise ocean touching hands with a graceful humanoid entity made entirely of clear rippling liquid water with golden bioluminescent sparks, astronaut hand turning into clear water, 8k",
@@ -1278,7 +1498,6 @@
       },
       {
         num: 9, title: "Planet 6: Vitrea-Lux (The Shattered Stained-Glass World)", pages: 8,
-        palette: ["#1e1b4b", "#4f46e5", "#c084fc"],
         planet: "Vitrea-Lux — Crystalline Silica World",
         species: "Prismatic Stained-Glass Entities",
         visualPrompt: "Photorealistic Doctor Strange mirror dimension style, human astronaut touching hands with a luminous humanoid alien formed from floating shards of iridescent stained glass, prismatic rainbow light refractions across glass spires, 8k",
@@ -1291,7 +1510,6 @@
       },
       {
         num: 10, title: "Planet 7: LHS-3844b (The Tidally Locked Eyeball Planet)", pages: 7,
-        palette: ["#2c0b0e", "#dc2626", "#fb923c"],
         planet: "LHS-3844b — Eyeball World",
         species: "Twilight-Zone Obsidian Walkers",
         visualPrompt: "Photorealistic sci-fi scene, human astronaut in twilight zone between fiery lava horizon and blue glaciers meeting tall obsidian-skinned alien nomads with glowing amber eyes, giant red sun on horizon, 8k",
@@ -1303,7 +1521,6 @@
       },
       {
         num: 11, title: "Planet 8: Cancri-55e (The Super-Dense Diamond & Lava World)", pages: 7,
-        palette: ["#1c1917", "#ea580c", "#facc15"],
         planet: "55 Cancri e — Crystalline Carbon Super-Earth",
         species: "Magma-Core Forgemasters",
         visualPrompt: "Photorealistic sci-fi art, human astronaut in protective energy shield interacting with glowing volcanic-glass humanoid beings beside rivers of golden lava and sparkling diamond cliffs, 8k",
@@ -1315,7 +1532,6 @@
       },
       {
         num: 12, title: "Planet 9: J1407b (The Super-Saturn Mega-Ring World)", pages: 7,
-        palette: ["#1e1b4b", "#7c3aed", "#38bdf8"],
         planet: "J1407b — 200-Million-Kilometer Ring System",
         species: "Ring-Shepherd Sky-Whales & Riders",
         visualPrompt: "Photorealistic cosmic spectacle, human astronaut flying beside giant bioluminescent sky-whales and winged alien riders inside massive concentric planetary rings filling the entire sky, 8k",
@@ -1327,7 +1543,6 @@
       },
       {
         num: 13, title: "Planet 10: HD-189733b (The Cobalt Glass-Rain World)", pages: 7,
-        palette: ["#091534", "#1d4ed8", "#60a5fa"],
         planet: "HD 189733b — Deep Azure Silicate Giant",
         species: "Aero-Kinetic Wind Sculptors",
         visualPrompt: "Photorealistic sci-fi scene, human astronaut on a floating sky-citadel above swirling deep cobalt blue gas giant clouds, interacting with translucent manta-like alien beings surrounded by glittering glass rain, 8k",
@@ -1339,7 +1554,6 @@
       },
       {
         num: 14, title: "Planet 11: Kepler-16b (The Circumbinary Tatooine World)", pages: 7,
-        palette: ["#27150c", "#d97706", "#fbbf24"],
         planet: "Kepler-16b — Twin-Sun Gas & Ice World",
         species: "Dual-Shadow Chronometer Keepers",
         visualPrompt: "Photorealistic sci-fi art, human astronaut standing on crystalline ice plains with twin orange and red suns setting on horizon, interacting with golden-robed alien astronomers beside brass astrolabe towers, 8k",
@@ -1351,7 +1565,6 @@
       },
       {
         num: 15, title: "Planet 12: TrES-2b (The Coal-Black Obsidian World)", pages: 7,
-        palette: ["#09090b", "#18181b", "#ef4444"],
         planet: "TrES-2b — Pitch-Dark Light-Absorbing Planet",
         species: "Neon Wireframe Bioluminescent Beings",
         visualPrompt: "Photorealistic Doctor Strange neon dimension style, human astronaut on pitch-black obsidian planet with crimson lava veins interacting with humanoid alien made of glowing cyan and magenta neon wireframe lines, astronaut suit glowing with neon circuit lines, 8k",
@@ -1363,7 +1576,6 @@
       },
       {
         num: 16, title: "Planet 13: PSR-B1620-26b (The Methuselah Pulsar World)", pages: 7,
-        palette: ["#0f172a", "#4338ca", "#22d3ee"],
         planet: "Methuselah — 12.7-Billion-Year-Old Ancient World",
         species: "Elder Archivists of the First Stars",
         visualPrompt: "Photorealistic sci-fi vista, human astronaut inside an ancient glowing crystal archive temple looking at holographic galaxy memories with tall luminous crystalline elder aliens, violet pulsar beam in night sky, 8k",
@@ -1375,7 +1587,6 @@
       },
       {
         num: 17, title: "Planet 14: OGLE-2005-BLG-390Lb (The Cryo-Crystal Rogue)", pages: 7,
-        palette: ["#082f49", "#0284c7", "#bae6fd"],
         planet: "Hoth-Prime — Sub-Zero Nitrogen Crystal World",
         species: "Superconducting Cryo-Lattice Beings",
         visualPrompt: "Photorealistic sci-fi scene, human astronaut surrounded by levitating hexagonal ice crystals interacting with floating geometric superconducting ice-sculpture alien beings under aurora borealis, 8k",
@@ -1387,7 +1598,6 @@
       },
       {
         num: 18, title: "Planet 15: Kepler-1647b (The Emerald Ringed Super-Jupiter)", pages: 7,
-        palette: ["#052e16", "#059669", "#34d399"],
         planet: "Kepler-1647b — Emerald Gas Giant & Forest Moons",
         species: "Photosynthetic Canopy Symbiotes",
         visualPrompt: "Photorealistic sci-fi art, human astronaut in bioluminescent emerald alien forest touching glowing harmonic crystal with tall luminescent green-gold sylvan alien beings, giant emerald ringed planet in sky, 8k",
@@ -1399,7 +1609,6 @@
       },
       {
         num: 19, title: "The Return Through the Antarctic Gate", pages: 7,
-        palette: ["#0f172a", "#0369a1", "#38bdf8"],
         planet: "Antarctica — Return Portal",
         species: "Automated Sky-Drones of Neo-Terra",
         visualPrompt: "Photorealistic sci-fi film still, astronaut exiting futuristic starship inside a hyper-advanced diamond-glass Antarctic atrium, sleek holographic drones projecting glowing date 2550 AD in midair, 8k",
@@ -1412,7 +1621,6 @@
       },
       {
         num: 20, title: "Earth 2550 AD: The Starlight Civilization", pages: 8,
-        palette: ["#090d24", "#2563eb", "#38bdf8"],
         planet: "Neo-Terra — Earth 2550 AD",
         species: "Post-Scarcity Humanity & Star-Fleet",
         visualPrompt: "Photorealistic futuristic Earth 2550 AD utopia, astronaut standing on crystalline terrace overlooking orbital space elevators, floating cloud cities, sleek silver spacejets flying into starry twilight sky, IMAX 70mm, 8k",
@@ -1433,6 +1641,17 @@
       "intimate first-contact moment, intricate details"
     ];
 
+    const COVER_ITEMS = [
+      {
+        key: 'front_cover',
+        prompt: 'Epic photorealistic sci-fi book cover illustration, lone astronaut standing before a glowing cyan time-travel portal in Antarctica, futuristic silver spacejets flying past giant ringed exoplanets and swirling nebulae, golden celestial framing, IMAX 70mm, ultra detailed 8k'
+      },
+      {
+        key: 'back_cover',
+        prompt: 'Photorealistic sci-fi book back cover art, futuristic Earth 2550 AD skyline with orbital space elevators, sleek silver starjets soaring through aurora borealis above Antarctica, cosmic wormhole portal in starry sky, 8k'
+      }
+    ];
+
     // Build exact 150-page array across the 20 chapters
     const PAGES = [];
     const CHAPTER_STARTS = [];
@@ -1450,7 +1669,7 @@
         const pageNum = PAGES.length + 1;
         const isFirst = p === 0;
         const layout = isFirst ? "float-left" : LAYOUTS[(pageNum + ch.num) % LAYOUTS.length];
-        const imgKey = `chronos_ch${ch.num}_p${pageNum}`;
+        const imgKey = `ch${ch.num}_p${pageNum}`;
         const angle = SCENE_ANGLES[p % SCENE_ANGLES.length];
 
         const p1 = ch.paragraphs[p % ch.paragraphs.length];
@@ -1470,8 +1689,7 @@
           layout,
           isFirst,
           imgKey,
-          palette: ch.palette,
-          imgUrl: getAIImageUrl(imgKey, `${ch.visualPrompt}, ${angle}`),
+          prompt: `${ch.visualPrompt}, ${angle}`,
           sceneTag: `Ch.${String(ch.num).padStart(2, '0')} • ${ch.planet} — ${ch.species} (Scene ${p + 1}/${ch.pages})`,
           whisper: ch.whisper,
           text: [p1, extraBridge, p2, p3]
@@ -1480,7 +1698,7 @@
     });
 
     // =========================================================
-    // 3. STATE & DOM REFERENCES
+    // 5. STATE & DOM REFERENCES
     // =========================================================
     let currentSpread = Number(localStorage.getItem('chronos_spread') || 0);
     let isSingleMode = false;
@@ -1513,6 +1731,8 @@
     const btnViewMode = document.getElementById('btnViewMode');
     const btnFullscreen = document.getElementById('btnFullscreen');
     const btnChapters = document.getElementById('btnChapters');
+    const btnGenAI = document.getElementById('btnGenAI');
+    const btnExportGitHub = document.getElementById('btnExportGitHub');
     const btnRead = document.getElementById('btnRead');
     const btnSound = document.getElementById('btnSound');
     const btnTheme = document.getElementById('btnTheme');
@@ -1520,28 +1740,192 @@
     const btnFontUp = document.getElementById('btnFontUp');
     const btnPrev = document.getElementById('btnPrev');
     const btnNext = document.getElementById('btnNext');
+    const studioPill = document.getElementById('studioPill');
+    const studioStatusText = document.getElementById('studioStatusText');
+    const btnPauseAI = document.getElementById('btnPauseAI');
+    const toastEl = document.getElementById('toast');
 
-    // Populate Front & Back Cover Real AI Artwork
-    const frontCoverImg = document.getElementById('frontCoverImg');
-    frontCoverImg.src = getAIImageUrl(
-      'chronos_front_cover_v1',
-      'Epic photorealistic sci-fi book cover illustration, lone astronaut standing before a glowing cyan time-travel portal in Antarctica, futuristic silver spacejets flying past giant ringed exoplanets and swirling nebulae, golden title framing, IMAX 70mm, ultra detailed 8k'
-    );
-    frontCoverImg.onerror = () => {
-      frontCoverImg.src = getFallbackArt('front_cover', ['#090d26', '#1d4ed8', '#38bdf8']);
-    };
+    function showToast(msg, ms = 3200) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastEl._t);
+      toastEl._t = setTimeout(() => toastEl.classList.remove('show'), ms);
+    }
 
-    const backCoverImg = document.getElementById('backCoverImg');
-    backCoverImg.src = getAIImageUrl(
-      'chronos_back_cover_v1',
-      'Photorealistic sci-fi book back cover art, futuristic Earth 2550 AD skyline with orbital space elevators, sleek silver starjets soaring through aurora borealis above Antarctica, cosmic wormhole portal in starry sky, 8k'
-    );
-    backCoverImg.onerror = () => {
-      backCoverImg.src = getFallbackArt('back_cover', ['#140c2e', '#7e22ce', '#e879f9']);
-    };
+    function updateStudioCount() {
+      const count = memoryArtCache.size;
+      studioStatusText.textContent = `✨ AI Art Studio: ${count} / 152 Ready`;
+      btnGenAI.textContent = count > 0 ? `✨ AI Art (${count}/152)` : '✨ Gen AI Art';
+    }
 
     // =========================================================
-    // 4. WEB AUDIO PAPER FLIP SOUND
+    // 6. COVER HYDRATION & 4X PARALLEL BATCH STUDIO
+    // =========================================================
+    async function hydrateCovers() {
+      const fImg = document.getElementById('frontCoverImg');
+      const fShim = document.getElementById('frontShimmer');
+      const fBadge = document.getElementById('frontBadge');
+
+      const bImg = document.getElementById('backCoverImg');
+      const bShim = document.getElementById('backShimmer');
+      const bBadge = document.getElementById('backBadge');
+
+      generateGeminiImage(COVER_ITEMS[0].key, COVER_ITEMS[0].prompt).then(url => {
+        if (url) {
+          fImg.src = url;
+          fImg.classList.remove('pending');
+          fShim.classList.add('done');
+          fBadge.textContent = 'AI HD';
+          fBadge.classList.add('ready');
+        }
+      });
+
+      generateGeminiImage(COVER_ITEMS[1].key, COVER_ITEMS[1].prompt).then(url => {
+        if (url) {
+          bImg.src = url;
+          bImg.classList.remove('pending');
+          bShim.classList.add('done');
+          bBadge.textContent = 'AI HD';
+          bBadge.classList.add('ready');
+        }
+      });
+    }
+
+    let batchRunning = false;
+    async function runBatchGenerator() {
+      if (batchRunning) {
+        batchRunning = false;
+        btnGenAI.classList.remove('active');
+        btnPauseAI.textContent = 'Resume';
+        showToast('AI Art generation paused.');
+        return;
+      }
+
+      batchRunning = true;
+      btnGenAI.classList.add('active');
+      studioPill.classList.add('visible');
+      btnPauseAI.textContent = 'Pause';
+      showToast('Generating photorealistic AI artwork (4 parallel workers)...');
+
+      const queue = [
+        ...COVER_ITEMS,
+        ...PAGES.map(p => ({ key: p.imgKey, prompt: p.prompt }))
+      ].filter(item => !memoryArtCache.has(item.key));
+
+      let cursor = 0;
+      const WORKERS = 4;
+
+      async function worker() {
+        while (batchRunning && cursor < queue.length) {
+          const item = queue[cursor++];
+          if (!item || memoryArtCache.has(item.key)) continue;
+          const url = await generateGeminiImage(item.key, item.prompt);
+          if (url) {
+            const liveImg = document.querySelector(`img[data-art-key="${item.key}"]`);
+            if (liveImg) {
+              liveImg.src = url;
+              liveImg.classList.remove('pending');
+              const wrap = liveImg.parentElement;
+              const shim = wrap?.querySelector('.art-shimmer');
+              const badge = wrap?.querySelector('.ai-badge');
+              if (shim) shim.classList.add('done');
+              if (badge) {
+                badge.textContent = 'AI HD';
+                badge.classList.add('ready');
+              }
+            }
+            if (item.key === 'front_cover') {
+              document.getElementById('frontCoverImg').src = url;
+              document.getElementById('frontCoverImg').classList.remove('pending');
+              document.getElementById('frontShimmer').classList.add('done');
+              document.getElementById('frontBadge').textContent = 'AI HD';
+              document.getElementById('frontBadge').classList.add('ready');
+            }
+            if (item.key === 'back_cover') {
+              document.getElementById('backCoverImg').src = url;
+              document.getElementById('backCoverImg').classList.remove('pending');
+              document.getElementById('backShimmer').classList.add('done');
+              document.getElementById('backBadge').textContent = 'AI HD';
+              document.getElementById('backBadge').classList.add('ready');
+            }
+          }
+        }
+      }
+
+      await Promise.all(Array.from({ length: WORKERS }, () => worker()));
+
+      if (batchRunning) {
+        batchRunning = false;
+        btnGenAI.classList.remove('active');
+        studioPill.classList.remove('visible');
+        showToast(`All ${memoryArtCache.size} photorealistic AI images ready! Click Export GitHub to download.`);
+      }
+    }
+
+    btnGenAI.addEventListener('click', runBatchGenerator);
+    btnPauseAI.addEventListener('click', runBatchGenerator);
+
+    // =========================================================
+    // 7. ONE-CLICK EXPORT GITHUB (BAKES ALL IMAGES INTO INDEX.HTML)
+    // =========================================================
+    btnExportGitHub.addEventListener('click', async () => {
+      await loadAllFromDB();
+      const count = memoryArtCache.size;
+      if (count === 0) {
+        showToast('Click "Gen AI Art" first so images are baked into your GitHub file!', 4000);
+        return;
+      }
+
+      showToast(`Baking ${count} photorealistic AI images into index.html...`, 3500);
+
+      const bakedObj = {};
+      memoryArtCache.forEach((val, key) => {
+        bakedObj[key] = val;
+      });
+
+      const docClone = document.documentElement.cloneNode(true);
+      docClone.querySelectorAll('img[data-art-key]').forEach(img => {
+        img.removeAttribute('src');
+        img.classList.add('pending');
+      });
+
+      let htmlSource = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      const serializedMap = JSON.stringify(bakedObj);
+      htmlSource = htmlSource.replace(
+        /const BAKED_IMAGES = \{[\s\S]*?\};/,
+        `const BAKED_IMAGES = ${serializedMap};`
+      );
+
+      // 1. Copy to clipboard automatically (works even inside mobile WebView)
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = htmlSource;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) {}
+
+      // 2. Trigger file download to Downloads/index.html
+      try {
+        const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' });
+        const dlUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = dlUrl;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(dlUrl), 4000);
+      } catch (e) {}
+
+      showToast(`Saved to Downloads/index.html AND copied ${count}-image code to clipboard!`, 5000);
+    });
+
+    // =========================================================
+    // 8. WEB AUDIO PAPER FLIP SOUND
     // =========================================================
     let audioCtx = null;
     function playFlipSound() {
@@ -1567,16 +1951,33 @@
     }
 
     // =========================================================
-    // 5. PAGE RENDERING + SMART LOOKAHEAD PREFETCH
+    // 9. PAGE RENDERING + SMART LOOKAHEAD PREFETCH
     // =========================================================
-    const prefetched = new Set();
+    function requestPageArtwork(pageData) {
+      if (!pageData) return;
+      generateGeminiImage(pageData.imgKey, pageData.prompt).then(url => {
+        if (!url) return;
+        const imgEl = document.querySelector(`img[data-art-key="${pageData.imgKey}"]`);
+        if (imgEl) {
+          imgEl.src = url;
+          imgEl.classList.remove('pending');
+          const wrap = imgEl.parentElement;
+          const shim = wrap?.querySelector('.art-shimmer');
+          const badge = wrap?.querySelector('.ai-badge');
+          if (shim) shim.classList.add('done');
+          if (badge) {
+            badge.textContent = 'AI HD';
+            badge.classList.add('ready');
+          }
+        }
+      });
+    }
+
     function prefetchUpcoming(startIdx) {
-      for (let i = startIdx; i < Math.min(PAGES.length, startIdx + 4); i++) {
+      for (let i = startIdx; i < Math.min(PAGES.length, startIdx + 3); i++) {
         const p = PAGES[i];
-        if (p && !prefetched.has(p.imgKey)) {
-          prefetched.add(p.imgKey);
-          const pre = new Image();
-          pre.src = p.imgUrl;
+        if (p && !memoryArtCache.has(p.imgKey)) {
+          generateGeminiImage(p.imgKey, p.prompt);
         }
       }
     }
@@ -1588,9 +1989,28 @@
       }).join('');
     }
 
+    function renderArtworkBox(pageData, boxClass) {
+      const cachedUrl = memoryArtCache.get(pageData.imgKey);
+      const imgClass = cachedUrl ? '' : 'pending';
+      const srcAttr = cachedUrl ? `src="${cachedUrl}"` : '';
+      const shimClass = cachedUrl ? 'art-shimmer done' : 'art-shimmer';
+      const badgeClass = cachedUrl ? 'ai-badge ready' : 'ai-badge';
+      const badgeText = cachedUrl ? 'AI HD' : 'Rendering...';
+
+      return `
+        <div class="${boxClass}">
+          <img data-art-key="${pageData.imgKey}" class="${imgClass}" ${srcAttr} alt="${pageData.sceneTag}" />
+          <div class="${shimClass}"></div>
+          <div class="scene-tag">
+            <span class="scene-tag-text">${pageData.sceneTag}</span>
+            <span class="${badgeClass}">${badgeText}</span>
+          </div>
+        </div>
+      `;
+    }
+
     function renderSinglePageHTML(pageData) {
       if (!pageData) return '';
-      const fallbackUrl = getFallbackArt(pageData.imgKey, pageData.palette);
       const dropcapClass = pageData.isFirst ? 'dropcap' : '';
 
       if (pageData.layout === 'bleed') {
@@ -1598,11 +2018,7 @@
           <div class="chapter-tag">Chapter ${pageData.chapterNum} &bull; ${pageData.species}</div>
           <h2 class="chapter-title">${pageData.chapterTitle}</h2>
           <div class="blend-bleed-wrap">
-            <div class="masked-art">
-              <img src="${pageData.imgUrl}" onerror="this.onerror=null;this.src='${fallbackUrl}'" alt="${pageData.sceneTag}" />
-              <div class="art-shimmer"></div>
-              <div class="scene-tag">${pageData.sceneTag}</div>
-            </div>
+            ${renderArtworkBox(pageData, 'masked-art')}
             <div class="whisper-quote">&ldquo;${pageData.whisper}&rdquo;</div>
           </div>
           <div class="page-footer">
@@ -1614,11 +2030,7 @@
 
       if (pageData.layout === 'panoramic') {
         return `
-          <div class="masked-art panoramic">
-            <img src="${pageData.imgUrl}" onerror="this.onerror=null;this.src='${fallbackUrl}'" alt="${pageData.sceneTag}" />
-            <div class="art-shimmer"></div>
-            <div class="scene-tag">${pageData.sceneTag}</div>
-          </div>
+          ${renderArtworkBox(pageData, 'masked-art panoramic')}
           <div class="chapter-tag">Chapter ${pageData.chapterNum} &bull; ${pageData.planet}</div>
           <h2 class="chapter-title">${pageData.chapterTitle}</h2>
           <div class="prose-flow ${dropcapClass}">${wrapSentences(pageData.text)}</div>
@@ -1629,17 +2041,13 @@
         `;
       }
 
-      const floatSide = pageData.layout === 'float-right' ? 'right-float' : '';
+      const floatSide = pageData.layout === 'float-right' ? 'float-art right-float' : 'float-art';
       return `
         <div class="chapter-tag">Chapter ${pageData.chapterNum} &bull; ${pageData.planet}</div>
         <h2 class="chapter-title">${pageData.chapterTitle}</h2>
         <div class="ornament">&#10022;</div>
         <div class="prose-flow ${dropcapClass}">
-          <div class="float-art ${floatSide}">
-            <img src="${pageData.imgUrl}" onerror="this.onerror=null;this.src='${fallbackUrl}'" alt="${pageData.sceneTag}" />
-            <div class="art-shimmer"></div>
-            <div class="scene-tag">${pageData.sceneTag}</div>
-          </div>
+          ${renderArtworkBox(pageData, floatSide)}
           ${wrapSentences(pageData.text)}
         </div>
         <div class="page-footer">
@@ -1667,6 +2075,7 @@
         rightPage.innerHTML = '';
         scrubberLabel.textContent = `Page ${p.pageNum} / ${PAGES.length}`;
         progressFill.style.width = `${(p.pageNum / PAGES.length) * 100}%`;
+        requestPageArtwork(p);
         prefetchUpcoming(currentSpread + 1);
       } else {
         const leftIdx = currentSpread * 2;
@@ -1677,6 +2086,8 @@
         const pEnd = Math.min(rightIdx + 1, PAGES.length);
         scrubberLabel.textContent = `Pages ${pStart}–${pEnd} / ${PAGES.length}`;
         progressFill.style.width = `${(pEnd / PAGES.length) * 100}%`;
+        requestPageArtwork(PAGES[leftIdx]);
+        requestPageArtwork(PAGES[rightIdx]);
         prefetchUpcoming(rightIdx + 1);
       }
 
@@ -1686,7 +2097,7 @@
     }
 
     // =========================================================
-    // 6. VIEW NAVIGATION & 3D PAGE FLIP
+    // 10. VIEW NAVIGATION & 3D PAGE FLIP
     // =========================================================
     function showFrontCover() {
       stopReadAloud();
@@ -1752,7 +2163,7 @@
     }
 
     // =========================================================
-    // 7. READ ALOUD (WEB SPEECH API)
+    // 11. READ ALOUD (WEB SPEECH API)
     // =========================================================
     function stopReadAloud() {
       isReading = false;
@@ -1809,7 +2220,7 @@
     });
 
     // =========================================================
-    // 8. FULL SCREEN & RESPONSIVE PC / MOBILE VIEW MODE
+    // 12. FULL SCREEN & RESPONSIVE PC / MOBILE VIEW MODE
     // =========================================================
     function updateFullscreenUI() {
       const isNative = !!(document.fullscreenElement || document.webkitFullscreenElement);
@@ -1856,7 +2267,7 @@
     }
 
     // =========================================================
-    // 9. CHAPTERS MODAL, CONTROLS & KEYBOARD / TOUCH GESTURES
+    // 13. CHAPTERS MODAL, CONTROLS & KEYBOARD / TOUCH GESTURES
     // =========================================================
     const chaptersModal = document.getElementById('chaptersModal');
     const chapterList = document.getElementById('chapterList');
@@ -1957,7 +2368,6 @@
       renderSpread();
     });
 
-    // Touch Swipe Support
     let touchStartX = 0;
     spreadEl.addEventListener('touchstart', (e) => {
       touchStartX = e.changedTouches[0].clientX;
@@ -1970,7 +2380,6 @@
       }
     }, { passive: true });
 
-    // Keyboard Arrows
     document.addEventListener('keydown', (e) => {
       if (!bookContainer.classList.contains('visible')) return;
       if (e.key === 'ArrowRight') turnPage(1);
@@ -1978,7 +2387,7 @@
     });
 
     // =========================================================
-    // 10. 60FPS AMBIENT STARFIELD CANVAS
+    // 14. 60FPS AMBIENT STARFIELD CANVAS & BOOTSTRAP
     // =========================================================
     const starCanvas = document.getElementById('starfield');
     const sCtx = starCanvas.getContext('2d');
@@ -1998,24 +2407,4 @@
       }));
     }
 
-    function animateStars() {
-      if (!document.hidden) {
-        sCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-        for (const st of stars) {
-          st.a += st.da;
-          if (st.a <= 0.15 || st.a >= 1) st.da *= -1;
-          sCtx.fillStyle = `rgba(224, 242, 254, ${st.a.toFixed(2)})`;
-          sCtx.beginPath();
-          sCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-          sCtx.fill();
-        }
-      }
-      requestAnimationFrame(animateStars);
-    }
-
-    window.addEventListener('resize', resizeStars);
-    resizeStars();
-    animateStars();
-  </script>
-</body>
-</html>
+    function animateSta
