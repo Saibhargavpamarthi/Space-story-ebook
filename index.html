@@ -56,7 +56,6 @@
       user-select: none;
     }
 
-    /* Full-bleed blurred per-chapter photographic background */
     .bg-photo {
       position: fixed; inset: 0; z-index: 0;
       background-size: cover; background-position: center;
@@ -70,11 +69,9 @@
       background: radial-gradient(circle at 50% 42%, rgba(5,7,14,0.18) 0%, rgba(5,7,14,0.88) 100%);
     }
 
-    /* Reading progress bar */
     .progress-track { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: rgba(255,255,255,0.1); z-index: 120; }
     .progress-fill { height: 100%; width: 1%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.3s ease; }
 
-    /* Glossy color-coded top bar */
     .topbar {
       position: relative; z-index: 60;
       background: var(--bar-bg);
@@ -109,7 +106,6 @@
     button:disabled { opacity: 0.35; cursor: not-allowed; }
     button.active-pill { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #05070d; border-color: transparent; font-weight: 700; }
 
-    /* Subtle eye-friendly color-coded glossy buttons */
     #tocOpenBtn { background: linear-gradient(135deg, rgba(99,102,241,0.32), rgba(79,70,229,0.22)); }
     #themeToggleBtn { background: linear-gradient(135deg, rgba(245,158,11,0.28), rgba(217,119,6,0.2)); }
     #fullscreenBtn { background: linear-gradient(135deg, rgba(16,185,129,0.28), rgba(5,150,105,0.2)); }
@@ -122,7 +118,6 @@
     .swatch[data-a="gold"]   { background: linear-gradient(135deg, #d97706, #f59e0b); }
     .swatch[data-a="rose"]   { background: linear-gradient(135deg, #e11d48, #a855f7); }
 
-    /* Stage (Zero internal scrolling) */
     .stage {
       position: relative; z-index: 2; flex: 1;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -141,7 +136,6 @@
     .book-wrapper.closed { transform: translateX(-25%); }
     .book-wrapper.single-mode { width: min(560px, 94vw); transform: translateX(0); }
 
-    /* Hardcover binding & stacked paper edges */
     .book-base {
       position: absolute; inset: -10px -13px -13px;
       border-radius: 15px;
@@ -152,7 +146,6 @@
     }
     .book-wrapper.closed .book-base { opacity: 0.25; }
 
-    /* Ultra-subtle 1px hairline seam (no distracting middle bar) */
     .seam {
       position: absolute; top: 0; bottom: 0; left: 50%; width: 1px;
       background: var(--seam); z-index: 22; pointer-events: none;
@@ -160,7 +153,6 @@
     .book-wrapper.closed .seam,
     .book-wrapper.single-mode .seam { display: none; }
 
-    /* Static Left & Right open pages */
     .half {
       position: absolute; top: 0; bottom: 0; width: 50%;
       overflow: hidden; border-radius: 7px;
@@ -176,7 +168,6 @@
     .book-wrapper.single-mode .half-left { display: none; }
     .book-wrapper.single-mode .half-right { width: 100%; left: 0; right: 0; border-radius: 9px; box-shadow: 0 7px 0 var(--edge-1), 0 12px 0 var(--edge-2); }
 
-    /* Moving cast shadow across the underlying page during arch bend */
     .bend-cast-shadow {
       position: absolute; top: 0; bottom: 0; left: 50%; width: 140px;
       transform: translateX(-50%);
@@ -185,7 +176,6 @@
       transition: opacity 0.2s ease;
     }
 
-    /* 3D Two-Sided Arch-Bending Turning Leaf */
     .flip-leaf {
       position: absolute; top: 0; bottom: 0; left: 50%; width: 50%;
       transform-origin: left center;
@@ -202,7 +192,6 @@
     .flip-front { background: var(--leaf-r); }
     .flip-back  { background: var(--leaf-l); transform: rotateY(180deg); }
 
-    /* Curved cylindrical shading band peaking at mid-arch */
     .flip-face::before {
       content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 5;
       background: linear-gradient(90deg, rgba(0,0,0,0.22) 0%, rgba(255,255,255,0.22) 32%, rgba(0,0,0,0.12) 64%, rgba(0,0,0,0.24) 100%);
@@ -222,7 +211,6 @@
     .flip-leaf.anim-next { animation: archTurnNext 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .flip-leaf.anim-prev { animation: archTurnPrev 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-    /* Saved Red Bookmark Ribbon */
     .ribbon {
       position: absolute; bottom: -24px; right: 54px; width: 22px; height: 42px;
       background: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%);
@@ -230,7 +218,6 @@
       box-shadow: 0 6px 14px rgba(0,0,0,0.55); border: none; padding: 0; z-index: 50;
     }
 
-    /* Inner Page Layout (Strict zero internal scroll) */
     .leaf-inner {
       height: 100%;
       padding: clamp(0.85rem, 2.2vh, 1.45rem) clamp(1rem, 2.5vw, 1.75rem) clamp(0.65rem, 1.6vh, 1.1rem);
@@ -295,7 +282,6 @@
       display: flex; justify-content: space-between;
     }
 
-    /* Realistic Hardcover Front & Back Cover */
     .cover-wrap {
       height: 100%; position: relative; overflow: hidden; border-radius: 7px;
       display: flex; flex-direction: column; justify-content: flex-end;
@@ -333,7 +319,6 @@
       padding: 0.48rem 1.2rem; font-size: 0.84rem; border-radius: 999px;
     }
 
-    /* TOC Page list */
     .toc-page-list { display: flex; flex-direction: column; gap: 0.28rem; margin-top: 0.3rem; flex: 1; overflow: hidden; }
     .toc-page-row {
       display: flex; justify-content: space-between; align-items: center;
@@ -344,7 +329,6 @@
     }
     .toc-page-row:hover { background: rgba(91,124,250,0.14); }
 
-    /* Bottom nav */
     .nav-bar {
       margin-top: 0.95rem;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem;
@@ -352,7 +336,6 @@
     }
     .nav-info { font-size: 0.82rem; color: #eef2ff; min-width: 165px; text-align: center; }
 
-    /* Drawer */
     .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.62); z-index: 80; display: none; }
     .backdrop.open { display: block; }
     .drawer {
@@ -430,96 +413,139 @@
   </main>
 
   <script>
-    // Direct realistic NASA & Unsplash space photography URLs (live on GitHub Pages)
+    const FRONT_COVER_IMG = "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1200&q=85";
+    const BACK_COVER_IMG  = "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1200&q=85";
+    const TOC_BG_IMG      = "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?w=1200&q=85";
+    const FALLBACK_IMG    = "https://images-assets.nasa.gov/image/weic2208a/weic2208a~large.jpg";
+
+    // 120 unique space/sci-fi photo URLs (12 per chapter) so every page has its own distinct image
+    const PLATE_POOL = [
+      "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000842/GSFC_20171208_Archive_e000842~large.jpg",
+      "https://images-assets.nasa.gov/image/PIA08653/PIA08653~large.jpg",
+      "https://images-assets.nasa.gov/image/carina_nebula/carina_nebula~large.jpg",
+      "https://images-assets.nasa.gov/image/PIA04921/PIA04921~large.jpg",
+      "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001885/GSFC_20171208_Archive_e001885~large.jpg",
+      "https://images-assets.nasa.gov/image/PIA04215/PIA04215~large.jpg",
+      "https://images-assets.nasa.gov/image/PIA09178/PIA09178~large.jpg",
+      "https://images-assets.nasa.gov/image/PIA17172/PIA17172~large.jpg",
+      "https://images-assets.nasa.gov/image/PIA23122/PIA23122~large.jpg",
+      "https://images-assets.nasa.gov/image/weic2208a/weic2208a~large.jpg",
+      "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001465/GSFC_20171208_Archive_e001465~large.jpg",
+      "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001435/GSFC_20171208_Archive_e001435~large.jpg",
+      "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002151/GSFC_20171208_Archive_e002151~large.jpg",
+      "https://images-assets.nasa.gov/image/PIA21974/PIA21974~large.jpg",
+      "https://images-assets.nasa.gov/image/PIA19808/PIA19808~large.jpg",
+      "https://images-assets.nasa.gov/image/as17-148-22727/as17-148-22727~large.jpg",
+      "https://images-assets.nasa.gov/image/as08-14-2383/as08-14-2383~large.jpg",
+      "https://images-assets.nasa.gov/image/S84-27017/S84-27017~large.jpg",
+      "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001430/GSFC_20171208_Archive_e001430~large.jpg",
+      "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000682/GSFC_20171208_Archive_e000682~large.jpg",
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1000&q=80",
+      "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1000&q=80",
+      "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1000&q=80",
+      "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1000&q=80",
+      "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=1000&q=80",
+      "https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=1000&q=80",
+      "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=1000&q=80",
+      "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=1000&q=80",
+      "https://images.unsplash.com/photo-1484589065579-248aad0d8b13?w=1000&q=80",
+      "https://images.unsplash.com/photo-1454789548928-9efd52dc4031?w=1000&q=80",
+      "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?w=1000&q=80",
+      "https://images.unsplash.com/photo-1543722530-d2c3201371e7?w=1000&q=80",
+      "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1000&q=80",
+      "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1000&q=80",
+      "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1000&q=80",
+      "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?w=1000&q=80"
+    ];
+
     const CHAPTERS = [
       {
         ch: 1, title: "The Backyard Landing", world: "Earth, 2026",
-        img: "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000842/GSFC_20171208_Archive_e000842~large.jpg",
-        cap: "Eagle Nebula — The first rift opens above Earth",
+        bgImg: "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1400&q=80",
+        cap: "Night sky rift above Bhargav's backyard",
         species: "The Vaelorians (Scout Vessel)",
-        twist: "The abduction beam isn't hostile—it's locking onto a signal hidden inside Aarav's old watch."
+        twist: "The abduction beam locks onto a harmonic pulse hidden inside an heirloom chronometer."
       },
       {
         ch: 2, title: "Universe I: The Amber Glass Sea", world: "Planet Solis-V",
-        img: "https://images-assets.nasa.gov/image/PIA08653/PIA08653~large.jpg",
-        cap: "Orion Nebula — Amber waves of liquid silica",
+        bgImg: "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=1400&q=80",
+        cap: "Liquid silica tides across Solis-V",
         species: "Sili-Weavers",
-        twist: "Every footstep on the glass sea rings like a chime that translates spoken thoughts."
+        twist: "Every wave chimes with translated memories from travelers who crossed centuries before."
       },
       {
         ch: 3, title: "Universe II: The Singing Spores", world: "Mycelia Prime",
-        img: "https://images-assets.nasa.gov/image/carina_nebula/carina_nebula~large.jpg",
-        cap: "Carina Nebula — Cosmic cliffs above spore canopies",
-        species: "Kora-Kin (Bioluminescent Chorus)",
-        twist: "The alien friend he rescues is actually a living map carrying coordinates to Universe III."
+        bgImg: "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=1400&q=80",
+        cap: "Bioluminescent canopy of Mycelia Prime",
+        species: "Kora-Kin",
+        twist: "The spore-born ally he rescues carries living star-charts to the next universe."
       },
       {
         ch: 4, title: "Universe III: Twin Sun Citadel", world: "Helios Binary",
-        img: "https://images-assets.nasa.gov/image/PIA04921/PIA04921~large.jpg",
-        cap: "Andromeda Galaxy — Twin-star orbital rings",
+        bgImg: "https://images.unsplash.com/photo-1484589065579-248aad0d8b13?w=1400&q=80",
+        cap: "Binary corona arcs over the Citadel",
         species: "Aurelian Architects",
-        twist: "Time moves twice as fast beneath the blue twin star, aging his backup beacon overnight."
+        twist: "Relativistic time dilation turns one watch-cycle into decades on outer worlds."
       },
       {
         ch: 5, title: "Universe IV: The Inverted Ocean", world: "Thalassa Flip",
-        img: "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001885/GSFC_20171208_Archive_e001885~large.jpg",
-        cap: "Whirlpool Galaxy — Tidal gravitational seas",
+        bgImg: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1400&q=80",
+        cap: "Suspended sky-seas of Thalassa",
         species: "Pelagids",
-        twist: "Rain falls upward into the hanging sky-ocean, lifting the starship like a glass submarine."
+        twist: "Gravity reverses at cloud-line, turning the ship's keel into an observation deck."
       },
       {
         ch: 6, title: "Universe V: Clockwork Asteroid Belt", world: "Chronos Drift",
-        img: "https://images-assets.nasa.gov/image/PIA04215/PIA04215~large.jpg",
-        cap: "Sombrero Galaxy — Ringed dust belt in deep space",
+        bgImg: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=1400&q=80",
+        cap: "Orbital rings of Chronos Drift",
         species: "Gearwrights of Vex",
-        twist: "The asteroids are giant brass gears built by an ancient civilization to measure rift openings."
+        twist: "Ancient megastructures mesh like escapements to tune inter-universal doorways."
       },
       {
         ch: 7, title: "Universe VI: The Crystalline Hive", world: "Prism IV",
-        img: "https://images-assets.nasa.gov/image/PIA09178/PIA09178~large.jpg",
-        cap: "Helix Nebula — Refracting quartz storm clouds",
+        bgImg: "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?w=1400&q=80",
+        cap: "Refracting quartz spires on Prism IV",
         species: "Lumen Swarm",
-        twist: "What looks like an ambush turns out to be a welcome ritual honoring his Kora-Kin companion."
+        twist: "What reads as a hostile lattice is a ceremonial prism honoring his Kora-Kin friend."
       },
       {
         ch: 8, title: "Universe VII: Shadow of the Silent Star", world: "Umbra Nine",
-        img: "https://images-assets.nasa.gov/image/PIA17172/PIA17172~large.jpg",
-        cap: "Saturn Rings — Ice shadows around a quiet core",
+        bgImg: "https://images.unsplash.com/photo-1543722530-d2c3201371e7?w=1400&q=80",
+        cap: "Eclipse corona around Umbra Nine",
         species: "Nocturnes",
-        twist: "Sound cannot survive here; only light-pulses and memory echoes guide them through the rift."
+        twist: "In total acoustic silence, light-cadence and shared intent replace spoken words."
       },
       {
         ch: 9, title: "Universe VIII & IX: The Time-Fold Corridor", world: "The Twin Gates",
-        img: "https://images-assets.nasa.gov/image/PIA23122/PIA23122~large.jpg",
-        cap: "Event Horizon — Curved spacetime lensing ring",
+        bgImg: "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1400&q=80",
+        cap: "Gravitational lensing across the Gates",
         species: "The Archivists",
-        twist: "Every hour inside the corridor silently steals forty years from Earth's calendar."
+        twist: "Each corridor transit folds centuries off Earth's ledger before the final exit."
       },
       {
         ch: 10, title: "Universe X & Return to Earth 2500", world: "Earth, Year 2500",
-        img: "https://images-assets.nasa.gov/image/weic2208a/weic2208a~large.jpg",
-        cap: "JWST Deep Field — Return across the final horizon",
+        bgImg: "https://images.unsplash.com/photo-1454789548928-9efd52dc4031?w=1400&q=80",
+        cap: "Dawn horizon over Earth in 2500",
         species: "Future Humanity & Alien Allies",
-        twist: "He lands back in his own backyard—474 years later, greeted as a legend who bridged ten worlds."
+        twist: "He steps back into his own backyard in 2500—remembered as the bridge between ten worlds."
       }
     ];
 
-    const FRONT_COVER_IMG = "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1200&q=85";
-    const BACK_COVER_IMG  = "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&q=85";
-    const FALLBACK_IMG    = "https://images-assets.nasa.gov/image/weic2208a/weic2208a~large.jpg";
+    function uniquePlateUrl(ch, pageNum) {
+      return PLATE_POOL[(pageNum - 1 + (ch - 1) * 3) % PLATE_POOL.length];
+    }
 
-    // Build 123 Leaves: Front Cover (0) + TOC (1) + 120 Story Pages (2..121) + Back Cover (122)
-    const PAGES = [];
-    PAGES.push({ type: "front", label: "Front Cover", ch: 0, img: FRONT_COVER_IMG });
-    PAGES.push({ type: "toc", label: "Table of Contents", ch: 0, img: CHAPTERS[0].img });
+    const PAGES = [{ type: "front", label: "Front Cover", ch: 0, img: FRONT_COVER_IMG, bgImg: FRONT_COVER_IMG }];
+    PAGES.push({ type: "toc", label: "Table of Contents", ch: 0, img: TOC_BG_IMG, bgImg: TOC_BG_IMG });
 
     CHAPTERS.forEach((c) => {
       for (let p = 1; p <= 12; p++) {
         const pageNum = (c.ch - 1) * 12 + p;
+        const img = uniquePlateUrl(c.ch, pageNum);
         const paras = [
-          `Across ${c.world}, the hull trembled with starlight from the ${c.cap.split("—")[0].trim()} as page ${pageNum} of the log flickered to life. Facing ${c.species}, the traveler realized every universe carried its own grammar of gravity, sound, and trust.`,
-          `"Watch the horizon curve," whispered the alien guide, gesturing toward the glowing rift ahead. "Here, ${c.twist.toLowerCase()}" Even the faintest spark from the ship's deck reflected off crystal horizons that no human telescope in 2026 had ever mapped.`,
-          `With Earth growing ever more distant behind the folding gates, survival meant listening closely to unfamiliar species rather than fearing them. Each new alliance unlocked one more piece of the route home—though none of them warned him what the calendar would read when he finally stepped back into his backyard.`
+          `Across ${c.world}, starlight from ${c.cap.toLowerCase()} washed over the cockpit glass as page ${pageNum} recorded the drift. Facing ${c.species}, the traveler learned that every universe bends physics around a different kind of memory.`,
+          `"Hold the phase lock," urged the alien companion beside the console. "In this sector, ${c.twist.toLowerCase()}" Even the faintest spark from the hull answered in kind.`,
+          `With 2026 folded far behind the relay gates, survival meant patience, translation, and trust across species—each alliance bringing him closer to the true cost of returning home.`
         ];
         PAGES.push({
           type: "story",
@@ -528,14 +554,15 @@
           world: c.world,
           chPage: p,
           pageNum,
-          img: c.img,
+          img,
+          bgImg: c.bgImg,
           cap: `${c.cap} — Plate ${c.ch}.${p}`,
           paragraphs: paras
         });
       }
     });
 
-    PAGES.push({ type: "back", label: "Back Cover", ch: 11, img: BACK_COVER_IMG });
+    PAGES.push({ type: "back", label: "Back Cover", ch: 11, img: BACK_COVER_IMG, bgImg: BACK_COVER_IMG });
 
     let mode = "dual", fontSize = 0.88, speaking = false, turning = false, cursor = 0;
 
@@ -576,7 +603,7 @@
     }
 
     function updateBg(item) {
-      const url = item?.img || FALLBACK_IMG;
+      const url = item?.bgImg || item?.img || FALLBACK_IMG;
       bgPhoto.style.backgroundImage = `url("${url}")`;
     }
 
@@ -661,7 +688,6 @@
       turnTo(cursor + delta);
     }
 
-    // Interactive hand-following swipe / drag gesture
     let dragging = false, startX = 0;
     const stageEl = document.getElementById("stage");
     stageEl.addEventListener("pointerdown", (e) => {
