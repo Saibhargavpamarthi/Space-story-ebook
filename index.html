@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-mode="light" data-accent="indigo">
+<html lang="en" data-mode="light" data-theme="cream" data-accent="indigo">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
@@ -10,7 +10,8 @@
     [data-accent="gold"]   { --accent: #d97706; --accent-2: #f59e0b; --glow: rgba(245,158,11,0.30); }
     [data-accent="rose"]   { --accent: #e11d48; --accent-2: #a855f7; --glow: rgba(225,29,72,0.32); }
 
-    [data-mode="light"] {
+    /* 1. Cream Paper (Default Light) */
+    [data-theme="cream"] {
       --bg: #0f1420;
       --bar-bg: rgba(14, 19, 32, 0.95);
       --bar-border: rgba(255, 255, 255, 0.16);
@@ -27,7 +28,8 @@
       --curl-shadow: rgba(18, 24, 38, 0.28);
     }
 
-    [data-mode="dark"] {
+    /* 2. Dark Void */
+    [data-theme="dark"] {
       --bg: #05070d;
       --bar-bg: rgba(9, 13, 22, 0.96);
       --bar-border: rgba(255, 255, 255, 0.15);
@@ -42,6 +44,78 @@
       --edge-2: #121826;
       --seam: rgba(255, 255, 255, 0.12);
       --curl-shadow: rgba(0, 0, 0, 0.58);
+    }
+
+    /* 3. Sepia Parchment */
+    [data-theme="sepia"] {
+      --bg: #1e160f;
+      --bar-bg: rgba(34, 24, 16, 0.96);
+      --bar-border: rgba(245, 217, 178, 0.2);
+      --bar-text: #f7ebd9;
+      --cover-bg: linear-gradient(155deg, #4b2e1d 0%, #2b1a10 55%, #1b100a 100%);
+      --leaf-l: linear-gradient(90deg, #d8c29f 0%, #efe0c6 12%, #ead8ba 94%, #d6be99 100%);
+      --leaf-r: linear-gradient(270deg, #dec8a6 0%, #f3e6cf 12%, #ede0c7 94%, #dac39f 100%);
+      --ink: #2c1d12;
+      --ink-muted: #6e533c;
+      --rule: rgba(44, 29, 18, 0.18);
+      --edge-1: #c5aa82;
+      --edge-2: #ad9068;
+      --seam: rgba(44, 29, 18, 0.2);
+      --curl-shadow: rgba(36, 20, 8, 0.34);
+    }
+
+    /* 4. Mint Reading */
+    [data-theme="mint"] {
+      --bg: #0c1d1b;
+      --bar-bg: rgba(12, 30, 27, 0.96);
+      --bar-border: rgba(167, 243, 208, 0.18);
+      --bar-text: #e6fff7;
+      --cover-bg: linear-gradient(155deg, #134e4a 0%, #0d3330 55%, #071e1c 100%);
+      --leaf-l: linear-gradient(90deg, #cde4dc 0%, #e7f6f0 12%, #dff1ea 94%, #c6dfd5 100%);
+      --leaf-r: linear-gradient(270deg, #d3eae2 0%, #ecf8f3 12%, #e4f4ed 94%, #cbe3d9 100%);
+      --ink: #102a27;
+      --ink-muted: #466d67;
+      --rule: rgba(16, 42, 39, 0.15);
+      --edge-1: #b4d2c7;
+      --edge-2: #99bdb0;
+      --seam: rgba(16, 42, 39, 0.16);
+      --curl-shadow: rgba(8, 34, 30, 0.28);
+    }
+
+    /* 5. Midnight Nebula */
+    [data-theme="nebula"] {
+      --bg: #090717;
+      --bar-bg: rgba(17, 13, 38, 0.96);
+      --bar-border: rgba(196, 181, 253, 0.2);
+      --bar-text: #f3e8ff;
+      --cover-bg: linear-gradient(155deg, #3b1d6e 0%, #1c103b 55%, #0e0821 100%);
+      --leaf-l: linear-gradient(90deg, #140f2c 0%, #1f1742 12%, #1a1338 94%, #120d26 100%);
+      --leaf-r: linear-gradient(270deg, #171132 0%, #231a49 12%, #1d153e 94%, #140f2b 100%);
+      --ink: #f4efff;
+      --ink-muted: #b6a6dc;
+      --rule: rgba(233, 213, 255, 0.14);
+      --edge-1: #2a1f58;
+      --edge-2: #191238;
+      --seam: rgba(233, 213, 255, 0.15);
+      --curl-shadow: rgba(6, 3, 22, 0.62);
+    }
+
+    /* 6. Rose Dusk */
+    [data-theme="rose"] {
+      --bg: #1e0d16;
+      --bar-bg: rgba(34, 14, 24, 0.96);
+      --bar-border: rgba(251, 207, 232, 0.2);
+      --bar-text: #ffeef6;
+      --cover-bg: linear-gradient(155deg, #5c1d3d 0%, #331022 55%, #1c0812 100%);
+      --leaf-l: linear-gradient(90deg, #ead2dc 0%, #fbf0f4 12%, #f6e8ee 94%, #e5cbd6 100%);
+      --leaf-r: linear-gradient(270deg, #f0d7e2 0%, #fdf3f7 12%, #f9edf2 94%, #e8ced9 100%);
+      --ink: #2c1220;
+      --ink-muted: #754960;
+      --rule: rgba(44, 18, 32, 0.15);
+      --edge-1: #d8bac7;
+      --edge-2: #c29fae;
+      --seam: rgba(44, 18, 32, 0.16);
+      --curl-shadow: rgba(45, 10, 27, 0.3);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -96,7 +170,7 @@
     button.active-pill { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #05070d; border-color: transparent; font-weight: 700; }
 
     #tocOpenBtn        { background: linear-gradient(135deg, rgba(99,102,241,0.34), rgba(79,70,229,0.22)); }
-    #themeToggleBtn    { background: linear-gradient(135deg, rgba(245,158,11,0.30), rgba(217,119,6,0.2)); }
+    #themeSelect       { background: linear-gradient(135deg, rgba(245,158,11,0.30), rgba(217,119,6,0.2)); }
     #fullscreenBtn     { background: linear-gradient(135deg, rgba(16,185,129,0.30), rgba(5,150,105,0.2)); }
     #ttsBtn            { background: linear-gradient(135deg, rgba(236,72,153,0.30), rgba(190,24,93,0.2)); }
     #sfxBtn            { background: linear-gradient(135deg, rgba(56,189,248,0.30), rgba(14,165,233,0.2)); }
@@ -212,12 +286,22 @@
     .ch-kicker { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.08rem; }
     .ch-title { font-size: clamp(0.9rem, 1.55vw, 1.26rem); line-height: 1.15; color: var(--ink); margin-bottom: 0.32rem; }
 
-    /* Per-chapter plate shapes & distinct GPU animations */
+    /* Varied plate shapes & GPU animations + subtle shimmer */
     .plate {
       position: relative;
       border-radius: 7px; overflow: hidden; border: 1px solid var(--rule);
       background: radial-gradient(circle at 30% 25%, #1d2b4d 0%, #070b14 75%);
       margin-bottom: 0.38rem; box-shadow: 0 6px 16px rgba(0,0,0,0.22); flex-shrink: 0;
+    }
+    .plate::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.14) 50%, transparent 65%);
+      transform: translateX(-140%);
+      animation: plateSheen 9s ease-in-out infinite;
+    }
+    @keyframes plateSheen {
+      0%, 72% { transform: translateX(-140%); }
+      100%    { transform: translateX(140%); }
     }
     .plate img {
       width: 100%; height: clamp(88px, 23vh, 210px); object-fit: cover; display: block;
@@ -307,7 +391,14 @@
       <select id="chapterSelect" aria-label="Jump to chapter"></select>
     </div>
     <div class="group">
-      <button id="themeToggleBtn" type="button">☀️ Paper</button>
+      <select id="themeSelect" aria-label="Reading theme">
+        <option value="cream">☀️ Cream Paper</option>
+        <option value="dark">🌙 Dark Void</option>
+        <option value="sepia">📜 Sepia Parchment</option>
+        <option value="mint">🌿 Mint Reading</option>
+        <option value="nebula">🌌 Midnight Nebula</option>
+        <option value="rose">🌸 Rose Dusk</option>
+      </select>
       <button id="modeDualBtn" type="button" class="active-pill">2 Pages</button>
       <button id="modeSingleBtn" type="button">1 Page</button>
       <button id="sfxBtn" type="button" class="active-pill">🎵 SFX</button>
@@ -369,165 +460,211 @@
     const END_PAGE_IMG    = "https://images.unsplash.com/photo-1454789548928-9efd52dc4031?w=1000&q=80&p=end";
     const BACK_COVER_IMG  = "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1000&q=80&p=back";
 
-    const STORY_IMAGE_URLS = [
-      "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1000&q=80&page=1",
-      "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1000&q=80&page=2",
-      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1000&q=80&page=3",
-      "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1000&q=80&page=4",
-      "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?w=1000&q=80&page=5",
-      "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1000&q=80&page=6",
-      "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1000&q=80&page=7",
-      "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=1000&q=80&page=8",
-      "https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=1000&q=80&page=9",
-      "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=1000&q=80&page=10",
-      "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=1000&q=80&page=11",
-      "https://images.unsplash.com/photo-1484589065579-248aad0d8b13?w=1000&q=80&page=12",
-      "https://images.unsplash.com/photo-1454789548928-9efd52dc4031?w=1000&q=80&page=13",
-      "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?w=1000&q=80&page=14",
-      "https://images.unsplash.com/photo-1543722530-d2c3201371e7?w=1000&q=80&page=15",
-      "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1000&q=80&page=16",
-      "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1000&q=80&page=17",
-      "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1000&q=80&page=18",
-      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1000&q=80&page=19",
-      "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1000&q=80&page=20",
-      "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?w=1000&q=80&page=21",
-      "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1000&q=80&page=22",
-      "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1000&q=80&page=23",
-      "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=1000&q=80&page=24",
-      "https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=1000&q=80&page=25",
-      "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=1000&q=80&page=26",
-      "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=1000&q=80&page=27",
-      "https://images.unsplash.com/photo-1484589065579-248aad0d8b13?w=1000&q=80&page=28",
-      "https://images.unsplash.com/photo-1454789548928-9efd52dc4031?w=1000&q=80&page=29",
-      "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?w=1000&q=80&page=30",
-      "https://images.unsplash.com/photo-1543722530-d2c3201371e7?w=1000&q=80&page=31",
-      "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1000&q=80&page=32",
-      "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1000&q=80&page=33",
-      "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1000&q=80&page=34",
-      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1000&q=80&page=35",
-      "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1000&q=80&page=36",
-      "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?w=1000&q=80&page=37",
-      "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1000&q=80&page=38",
-      "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1000&q=80&page=39",
-      "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=1000&q=80&page=40",
-      "https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=1000&q=80&page=41",
-      "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=1000&q=80&page=42",
-      "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=1000&q=80&page=43",
-      "https://images.unsplash.com/photo-1484589065579-248aad0d8b13?w=1000&q=80&page=44",
-      "https://images.unsplash.com/photo-1454789548928-9efd52dc4031?w=1000&q=80&page=45",
-      "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?w=1000&q=80&page=46",
-      "https://images.unsplash.com/photo-1543722530-d2c3201371e7?w=1000&q=80&page=47",
-      "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1000&q=80&page=48",
-      "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1000&q=80&page=49",
-      "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1000&q=80&page=50",
-      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1000&q=80&page=51",
-      "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1000&q=80&page=52",
-      "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?w=1000&q=80&page=53",
-      "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1000&q=80&page=54",
-      "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1000&q=80&page=55",
-      "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=1000&q=80&page=56",
-      "https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=1000&q=80&page=57",
-      "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=1000&q=80&page=58",
-      "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=1000&q=80&page=59",
-      "https://images.unsplash.com/photo-1484589065579-248aad0d8b13?w=1000&q=80&page=60",
-      "https://images.unsplash.com/photo-1454789548928-9efd52dc4031?w=1000&q=80&page=61",
-      "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?w=1000&q=80&page=62",
-      "https://images.unsplash.com/photo-1543722530-d2c3201371e7?w=1000&q=80&page=63",
-      "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1000&q=80&page=64",
-      "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1000&q=80&page=65",
-      "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1000&q=80&page=66",
-      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1000&q=80&page=67",
-      "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1000&q=80&page=68",
-      "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?w=1000&q=80&page=69",
-      "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1000&q=80&page=70",
-      "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1000&q=80&page=71",
-      "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=1000&q=80&page=72",
-      "https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=1000&q=80&page=73",
-      "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=1000&q=80&page=74",
-      "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=1000&q=80&page=75",
-      "https://images.unsplash.com/photo-1484589065579-248aad0d8b13?w=1000&q=80&page=76",
-      "https://images.unsplash.com/photo-1454789548928-9efd52dc4031?w=1000&q=80&page=77",
-      "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?w=1000&q=80&page=78",
-      "https://images.unsplash.com/photo-1543722530-d2c3201371e7?w=1000&q=80&page=79",
-      "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1000&q=80&page=80",
-      "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1000&q=80&page=81",
-      "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1000&q=80&page=82",
-      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1000&q=80&page=83",
-      "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1000&q=80&page=84",
-      "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?w=1000&q=80&page=85",
-      "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1000&q=80&page=86",
-      "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1000&q=80&page=87",
-      "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=1000&q=80&page=88",
-      "https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=1000&q=80&page=89",
-      "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=1000&q=80&page=90",
-      "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=1000&q=80&page=91",
-      "https://images.unsplash.com/photo-1484589065579-248aad0d8b13?w=1000&q=80&page=92",
-      "https://images.unsplash.com/photo-1454789548928-9efd52dc4031?w=1000&q=80&page=93",
-      "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?w=1000&q=80&page=94",
-      "https://images.unsplash.com/photo-1543722530-d2c3201371e7?w=1000&q=80&page=95",
-      "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1000&q=80&page=96",
-      "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1000&q=80&page=97",
-      "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1000&q=80&page=98",
-      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1000&q=80&page=99",
-      "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1000&q=80&page=100",
-      "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?w=1000&q=80&page=101",
-      "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1000&q=80&page=102",
-      "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1000&q=80&page=103",
-      "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=1000&q=80&page=104",
-      "https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=1000&q=80&page=105",
-      "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=1000&q=80&page=106",
-      "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=1000&q=80&page=107",
-      "https://images.unsplash.com/photo-1484589065579-248aad0d8b13?w=1000&q=80&page=108",
-      "https://images.unsplash.com/photo-1454789548928-9efd52dc4031?w=1000&q=80&page=109",
-      "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?w=1000&q=80&page=110",
-      "https://images.unsplash.com/photo-1543722530-d2c3201371e7?w=1000&q=80&page=111",
-      "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1000&q=80&page=112",
-      "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1000&q=80&page=113",
-      "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1000&q=80&page=114",
-      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1000&q=80&page=115",
-      "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1000&q=80&page=116",
-      "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?w=1000&q=80&page=117",
-      "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1000&q=80&page=118",
-      "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1000&q=80&page=119",
-      "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=1000&q=80&page=120"
+    const BASE_URLS = [
+      "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1000&q=80",
+      "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1000&q=80",
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1000&q=80",
+      "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1000&q=80",
+      "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?w=1000&q=80",
+      "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1000&q=80",
+      "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1000&q=80",
+      "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=1000&q=80",
+      "https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=1000&q=80",
+      "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=1000&q=80",
+      "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=1000&q=80",
+      "https://images.unsplash.com/photo-1484589065579-248aad0d8b13?w=1000&q=80",
+      "https://images.unsplash.com/photo-1454789548928-9efd52dc4031?w=1000&q=80",
+      "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?w=1000&q=80",
+      "https://images.unsplash.com/photo-1543722530-d2c3201371e7?w=1000&q=80",
+      "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1000&q=80"
     ];
+    const STORY_IMAGE_URLS = Array.from({ length: 120 }, (_, i) => `${BASE_URLS[i % BASE_URLS.length]}&page=${i + 1}`);
 
     const CHAPTERS = [
-      { ch: 1, title: "The Backyard Landing", world: "Earth, 2026", ally: "Vaelorian Scout", twist: "The abduction beam locks onto the brass watch in Bhargav's pocket, not him." },
-      { ch: 2, title: "Universe I: The Amber Glass Sea", world: "Solis-V", ally: "Sora (Sili-Weaver)", twist: "Glass tides replay voices from ships lost centuries ago." },
-      { ch: 3, title: "Universe II: The Singing Spores", world: "Mycelia Prime", ally: "Lir (Kora-Kin)", twist: "The spore-song encodes a living route to Universe III." },
-      { ch: 4, title: "Universe III: Twin Sun Citadel", world: "Helios Binary", ally: "Vexis (Aurelian)", twist: "A single watch-hour inside the spires equals weeks outside." },
-      { ch: 5, title: "Universe IV: The Inverted Ocean", world: "Thalassa Flip", ally: "Maren (Pelagid)", twist: "The sky-sea's deepest trench leads straight to a gravity gate." },
-      { ch: 6, title: "Universe V: Clockwork Asteroid Belt", world: "Chronos Drift", ally: "Tamsin (Gearwright)", twist: "The asteroids are calibration gears for ten universes." },
-      { ch: 7, title: "Universe VI: The Crystalline Hive", world: "Prism IV", ally: "Lumen Swarm", twist: "The hive's laser grid is a ceremonial welcome for Lir." },
-      { ch: 8, title: "Universe VII: Shadow of the Silent Star", world: "Umbra Nine", ally: "Nyx (Nocturne)", twist: "Sound fails completely; only shared memory opens the exit." },
-      { ch: 9, title: "Universe VIII & IX: The Time-Fold Corridor", world: "The Twin Gates", ally: "The Archivists", twist: "Earth's timeline has already raced ahead by centuries." },
-      { ch: 10, title: "Universe X & Return to Earth 2500", world: "Earth, Year 2500", ally: "Future Earth & Allies", twist: "He lands in his own backyard in 2500—and his allies are waiting." }
+      { ch: 1, title: "The Backyard Landing", world: "Earth, 2026" },
+      { ch: 2, title: "Universe I: The Amber Glass Sea", world: "Solis-V" },
+      { ch: 3, title: "Universe II: The Singing Spores", world: "Mycelia Prime" },
+      { ch: 4, title: "Universe III: Twin Sun Citadel", world: "Helios Binary" },
+      { ch: 5, title: "Universe IV: The Inverted Ocean", world: "Thalassa Flip" },
+      { ch: 6, title: "Universe V: Clockwork Asteroid Belt", world: "Chronos Drift" },
+      { ch: 7, title: "Universe VI: The Crystalline Hive", world: "Prism IV" },
+      { ch: 8, title: "Universe VII: Shadow of the Silent Star", world: "Umbra Nine" },
+      { ch: 9, title: "Universe VIII & IX: The Time-Fold Corridor", world: "The Twin Gates" },
+      { ch: 10, title: "Universe X & Return to Earth 2500", world: "Earth, Year 2500" }
     ];
 
-    const ARC_BEATS = [
-      "Arrival & first sensor shock",
-      "Scanning the horizon's impossible physics",
-      "First contact with the local species",
-      "Learning their language through rhythm and light",
-      "An unexpected ally offers shelter",
-      "Uncovering a relic tied to the brass watch",
-      "The chapter's core interstellar twist",
-      "A system failure inside the transit corridor",
-      "Negotiating trust under pressure",
-      "Activating the next universe's harmonic key",
-      "Paying the hidden time-dilation cost",
-      "Crossing the threshold toward the next world"
+    const CHAPTER_VOICES = {
+      1: {
+        lead: "Bhargav", ally: "the Vaelorian scout", setting: "the wet Bermuda grass behind his house", motif: "his grandfather's brass watch",
+        openings: [
+          "No engine roar preceded the light—only the smell of ozone and crushed mint.",
+          "The backyard floodlight died first, leaving the lawn lit by a pale violet seam.",
+          "A single blade of grass stood upright inside the beam, humming like a tuning fork.",
+          "Bhargav's fingers closed around the brass watch before his boots even left the soil."
+        ],
+        twists: [
+          "the tractor beam wasn't scanning Bhargav's pulse; it was answering the ticking inside the watch.",
+          "a dormant relay etched into the watch's case-back flashed coordinates older than Earth.",
+          "the scout vessel's hatch opened from the inside with a greeting in Telugu-toned chimes.",
+          "his reflection on the hull lagged a heartbeat behind his actual movement."
+        ]
+      },
+      2: {
+        lead: "Bhargav", ally: "Sora", setting: "the amber dunes of Solis-V", motif: "the glass tide's chime",
+        openings: [
+          "Every step across Solis-V cracked a thin skin of honey-colored silica.",
+          "Sora walked without leaving footprints, letting the molten glaze heal behind her heels.",
+          "Sunlight hit the horizon and turned the ocean into a wall of ringing bells.",
+          "A rogue swell folded over the ridge, carrying pale lanterns trapped inside amber."
+        ],
+        twists: [
+          "the chimes weren't weather—they were recorded last words from a survey ship.",
+          "Sora could read Bhargav's 2026 memories off the vibration of his brass watch.",
+          "the shoreline shifted three miles north whenever anyone spoke a lie.",
+          "a sunken beacon pulsed the exact cadence of a Bengaluru monsoon."
+        ]
+      },
+      3: {
+        lead: "Bhargav", ally: "Lir", setting: "the spore canopies of Mycelia Prime", motif: "the bioluminescent root-map",
+        openings: [
+          "Spores drifted upward like warm embers, settling along the seams of Bhargav's jacket.",
+          "Lir pressed a mossy palm to the trunk and coaxed a chorus out of the bark.",
+          "Above them, giant fungal sails linked into a living bridge across the chasm.",
+          "The air tasted of wet cedar and static as the canopy dimmed to indigo."
+        ],
+        twists: [
+          "the parasite Bhargav cut free from Lir's shoulder was actually the next universe's key.",
+          "every note the forest sang rewrote a line of the scout ship's navigation log.",
+          "Lir knew the layout of Bhargav's childhood street before they ever spoke.",
+          "the roots were pulling energy from a dead star two galaxies away."
+        ]
+      },
+      4: {
+        lead: "Bhargav", ally: "Vexis", setting: "the twin-sun spires of Helios Binary", motif: "the split shadow",
+        openings: [
+          "Two shadows overlapped beneath Bhargav's boots—one razor-sharp, one bruised gold.",
+          "Vexis adjusted a brass astrolabe bolted to the parapet as the blue sun flared.",
+          "Wind howled through hollow obelisks, tuning the citadel into a cathedral organ.",
+          "Glass bridges retracted one by one as the binary tide dragged the horizon."
+        ],
+        twists: [
+          "ten minutes on the lower terrace had shaved three weeks off the ship's reserve clocks.",
+          "the citadel wasn't built to house people; it was a pendulum regulating local time.",
+          "Vexis had been waiting for the brass watch since a previous traveler's crash.",
+          "the second sun was a mirror projecting the first star's future."
+        ]
+      },
+      5: {
+        lead: "Bhargav", ally: "Maren", setting: "the inverted seas of Thalassa Flip", motif: "the hanging horizon",
+        openings: [
+          "Whales glided upside-down above the cliffs, trailing silver foam into the clouds.",
+          "Maren clipped a tether to Bhargav's harness before stepping off the ledge.",
+          "Rain fell upward in neat needles, stitching the lower mist to the overhead ocean.",
+          "Inside the hull, coffee floated in amber spheres as the gravity lattice flipped."
+        ],
+        twists: [
+          "the deepest trench of Thalassa opened straight into the sky above them.",
+          "Maren's gills filtered dark-matter plankton that briefly repaired the watch's mainspring.",
+          "the ocean's current carried debris from every universe that had ever flooded.",
+          "looking down meant seeing stars; looking up meant drowning."
+        ]
+      },
+      6: {
+        lead: "Bhargav", ally: "Tamsin", setting: "the clockwork belt of Chronos Drift", motif: "the meshing escapement",
+        openings: [
+          "A continent-sized gear ground past the viewport, showering sparks into the void.",
+          "Tamsin braced her boots against a riveted spoke and pointed toward the inner lock.",
+          "Oil droplets hung like pearls between two counter-rotating asteroid rims.",
+          "Every tooth of the belt clicked in time with the second hand on Bhargav's wrist."
+        ],
+        twists: [
+          "the asteroid belt was an artificial escapement built to keep ten universes from colliding.",
+          "one jammed cog held a sealed message addressed to the bearer of the brass watch.",
+          "Tamsin's prosthetic arm was forged from the same alloy as the 2026 backyard craft.",
+          "stopping the belt for one second would dump all ten skies into the same orbit."
+        ]
+      },
+      7: {
+        lead: "Bhargav", ally: "the Lumen Swarm", setting: "the quartz vaults of Prism IV", motif: "the refracted choir",
+        openings: [
+          "A single beam entered the cavern and split into a thousand singing blades of light.",
+          "Lir stepped forward first, letting the crystal lattice trace his glowing veins.",
+          "Bhargav shielded his eyes as geometric pillars rearranged themselves into a hallway.",
+          "Silence broke into chords whenever the swarm brushed the walls."
+        ],
+        twists: [
+          "the 'defensive lasers' were actually a wedding-style prism salute honoring Lir.",
+          "inside the central geode, Bhargav saw his own voice echoed in a language he didn't know.",
+          "the swarm refused to let the watch leave until it traded one memory for safe passage.",
+          "every facet showed a different outcome of the 2026 abduction."
+        ]
+      },
+      8: {
+        lead: "Bhargav", ally: "Nyx", setting: "the eclipse plains of Umbra Nine", motif: "the pulse-silence",
+        openings: [
+          "When the comms died, even Bhargav's own breathing felt too loud to keep.",
+          "Nyx communicated by tapping three short flashes against the edge of a shield.",
+          "Black ash drifted in slow spirals around a star that radiated only cold.",
+          "Without sound, fear lost its edge—leaving only posture, timing, and trust."
+        ],
+        twists: [
+          "the Silent Star had swallowed every radio broadcast Earth ever sent, preserving them intact.",
+          "Nyx knew Bhargav's name because it was etched into a Voyager-era plate.",
+          "the exit rift only opened when all three companions synchronized their heartbeats.",
+          "a shadow detached itself from the ridge and walked beside them like a guide."
+        ]
+      },
+      9: {
+        lead: "Bhargav", ally: "the Archivists", setting: "the mirrored corridor of the Twin Gates", motif: "the folded ledger",
+        openings: [
+          "Both ends of the corridor looked like doorways, yet neither led back to the same decade.",
+          "Tall robes of woven starlight drifted past consoles stacked with glowing glass spools.",
+          "Bhargav checked the brass watch and watched the minute hand skip like a scratched record.",
+          "Every reflection in the wall showed him older by a fraction that kept compounding."
+        ],
+        twists: [
+          "the Archivists had been cataloging Bhargav's return before he ever stepped onto his lawn.",
+          "each universe shortcut carried a compounding tariff paid by Earth's calendar.",
+          "the brass watch was never lost—it was a return ticket anchored to a single coordinate.",
+          "choosing to save his allies meant accepting he could never outrun the centuries."
+        ]
+      },
+      10: {
+        lead: "Bhargav", ally: "his allies and the Year 2500 watch", setting: "the backyard under a 2500 sky", motif: "the quiet return",
+        openings: [
+          "The violet seam dissolved over familiar grass—except the trees stood like cathedrals.",
+          "Night air smelled of clean rain and distant orbital chimes instead of city traffic.",
+          "A small lantern waited by the back step, already lit for his arrival.",
+          "Bhargav lowered the brass watch; its ticking finally matched the pulse of the yard."
+        ],
+        twists: [
+          "four hundred and seventy-four years had passed, yet the neighbors had kept the gate clear.",
+          "Sora's chime, Lir's spores, and Vexis's astrolabe were woven into the garden's architecture.",
+          "the house's archive held his own 2026 logbook—annotated by the version of him who stayed.",
+          "ten universes hadn't erased home; they had turned one backyard into a crossroads."
+        ]
+      }
+    };
+
+    const SCENE_ACTIONS = [
+      "recalibrates the hull dampers", "traces a star-glyph across the frost", "shares the last ration of warm tea",
+      "anchors the magnetic tether", "decodes a shifting telemetry ring", "trades field notes in quiet shorthand",
+      "steadies a flickering relay fuse", "maps the gravity shear before dawn", "protects the brass watch from static",
+      "negotiates a truce at the threshold", "logs the anomaly before the drift closes", "steps across the final seam"
     ];
 
     function buildPageProse(c, p, pageNum) {
-      const beat = ARC_BEATS[p - 1];
-      const prevChapter = c.ch > 1 ? CHAPTERS[c.ch - 2].title : "a quiet night in 2026";
-      const nextChapter = c.ch < 10 ? CHAPTERS[c.ch].title : "the final backyard dawn of 2500";
+      const v = CHAPTER_VOICES[c.ch];
+      const opening = v.openings[(p - 1) % v.openings.length];
+      const twist = v.twists[(p + c.ch - 1) % v.twists.length];
+      const action = SCENE_ACTIONS[(pageNum - 1) % SCENE_ACTIONS.length];
+      const nextLabel = c.ch < 10 ? `Chapter ${c.ch + 1} (${CHAPTERS[c.ch].world})` : "the permanent dawn of Year 2500";
       return [
-        `Page ${pageNum} (${beat}): Leaving ${prevChapter} behind, Bhargav steadies his breath as ${c.world} reshapes the sky above him. ${c.ally} watches the telemetry ring climb while the old watch ticks out of phase.`,
-        `"Don't fight the current," ${c.ally} signals across the console. Here, the central twist takes hold: ${c.twist}`,
-        `By the close of beat ${p}/12 in Chapter ${c.ch}, the log locks a fresh coordinate—carrying every friendship forward toward ${nextChapter}.`
+        `${opening} On page ${pageNum} of the chronicle, ${v.lead} ${action} across ${v.setting} while ${v.ally} keeps watch on the drift.`,
+        `Mid-crossing, ${v.motif} forces a reckoning: ${twist} Neither of them pretends the math is simple, yet ${v.ally} holds the line.`,
+        p < 12
+          ? `By beat ${p} of 12, the coordinates tighten another notch—leaving a sharper scar on the log and one fewer illusion about the road ahead.`
+          : `As Chapter ${c.ch} closes its twelfth leaf, the rift locks onto ${nextLabel}, carrying every promise earned along the way.`
       ];
     }
 
@@ -535,19 +672,17 @@
       { type: "front", label: "Front Cover", ch: 0, img: FRONT_COVER_IMG, bgImg: FRONT_COVER_IMG },
       { type: "toc", label: "Table of Contents", ch: 0, img: TOC_BG_IMG, bgImg: TOC_BG_IMG }
     ];
-
     CHAPTERS.forEach((c) => {
       for (let p = 1; p <= 12; p++) {
         const pageNum = (c.ch - 1) * 12 + p;
         const img = STORY_IMAGE_URLS[pageNum - 1];
         PAGES.push({
           type: "story", ch: c.ch, chTitle: c.title, world: c.world, chPage: p, pageNum,
-          img, bgImg: img, cap: `${c.world} • ${ARC_BEATS[p - 1]}`,
+          img, bgImg: img, cap: `${c.world} • Beat ${p}/12`,
           paragraphs: buildPageProse(c, p, pageNum)
         });
       }
     });
-
     PAGES.push({ type: "end", label: "End Page", ch: 10, img: END_PAGE_IMG, bgImg: END_PAGE_IMG });
     PAGES.push({ type: "back", label: "Back Cover", ch: 11, img: BACK_COVER_IMG, bgImg: BACK_COVER_IMG });
 
@@ -560,10 +695,7 @@
         const len = Math.floor(audioCtx.sampleRate * 0.22);
         const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
         const data = buf.getChannelData(0);
-        for (let i = 0; i < len; i++) {
-          const env = Math.sin((i / len) * Math.PI) * Math.exp(-i / (len * 0.55));
-          data[i] = (Math.random() * 2 - 1) * env * 0.45;
-        }
+        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI) * Math.exp(-i / (len * 0.55)) * 0.45;
         const src = audioCtx.createBufferSource(); src.buffer = buf;
         const filter = audioCtx.createBiquadFilter(); filter.type = "bandpass"; filter.frequency.setValueAtTime(1400, audioCtx.currentTime);
         const gain = audioCtx.createGain(); gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
@@ -580,36 +712,21 @@
     const flipLeaf = document.getElementById("flipLeaf"), flipFront = document.getElementById("flipFront"), flipBack = document.getElementById("flipBack");
     const castShadow = document.getElementById("castShadow"), navInfo = document.getElementById("navInfo");
     const progressFill = document.getElementById("progressFill"), chapterSelect = document.getElementById("chapterSelect");
-    const drawerList = document.getElementById("drawerList"), prevBtn = document.getElementById("prevBtn"), nextBtn = document.getElementById("nextBtn");
-    const themeToggleBtn = document.getElementById("themeToggleBtn"), modeDualBtn = document.getElementById("modeDualBtn");
-    const modeSingleBtn = document.getElementById("modeSingleBtn"), sfxBtn = document.getElementById("sfxBtn");
-    const fullscreenBtn = document.getElementById("fullscreenBtn"), ttsBtn = document.getElementById("ttsBtn");
+    const themeSelect = document.getElementById("themeSelect"), drawerList = document.getElementById("drawerList");
+    const prevBtn = document.getElementById("prevBtn"), nextBtn = document.getElementById("nextBtn");
+    const modeDualBtn = document.getElementById("modeDualBtn"), modeSingleBtn = document.getElementById("modeSingleBtn");
+    const sfxBtn = document.getElementById("sfxBtn"), fullscreenBtn = document.getElementById("fullscreenBtn"), ttsBtn = document.getElementById("ttsBtn");
     const drawer = document.getElementById("drawer"), backdrop = document.getElementById("backdrop");
 
-    window.handleImgErr = function(img) {
-      img.onerror = null;
-      img.src = STAR_FALLBACK;
-    };
-
-    function isSingleCoverSpread() {
-      const item = PAGES[cursor];
-      return mode === "dual" && (item?.type === "front" || item?.type === "back");
-    }
+    window.handleImgErr = function(img) { img.onerror = null; img.src = STAR_FALLBACK; };
+    function isSingleCoverSpread() { const item = PAGES[cursor]; return mode === "dual" && (item?.type === "front" || item?.type === "back"); }
 
     function renderLeafHTML(item) {
       if (!item) return `<div class="leaf-inner"><div class="running-head"><span>Year 2500: Ten Universes</span><span>Bhargav</span></div><p style="margin:auto;color:var(--ink-muted);font-size:0.85rem;">End of Edition</p><div class="leaf-foot"><span>—</span><span>2500</span></div></div>`;
-      if (item.type === "front") {
-        return `<div class="cover-wrap"><img class="cover-bg-img" src="${FRONT_COVER_IMG}" onerror="handleImgErr(this)" alt="" /><div class="cover-grad"></div><div class="cover-content"><span class="cover-badge">10 Chapters • 120 Pages</span><h1 class="cover-title">Year 2500:<br>Ten Universes</h1><div class="cover-author">By Bhargav</div><p class="cover-synopsis">Abducted from his backyard across ten impossible worlds—only to return to Earth in the year 2500.</p><button class="open-cta" type="button" onclick="window.turnTo(1)">Open Book ▶</button></div></div>`;
-      }
-      if (item.type === "back") {
-        return `<div class="cover-wrap"><img class="cover-bg-img" src="${BACK_COVER_IMG}" onerror="handleImgErr(this)" alt="" /><div class="cover-grad"></div><div class="cover-content"><span class="cover-badge">Back Cover</span><h2 class="cover-title">The Journey Home</h2><p class="cover-synopsis">From an ordinary backyard in 2026 to ten living universes of glass seas, singing spores, and time-folded corridors—<em>Year 2500: Ten Universes</em> by Bhargav.</p><button class="open-cta" type="button" onclick="window.turnTo(0)">Close to Cover</button></div></div>`;
-      }
-      if (item.type === "end") {
-        return `<div class="leaf-inner"><div class="running-head"><span>Year 2500: Ten Universes</span><span>The End</span></div><div class="cover-content" style="margin:auto;"><span class="ch-kicker">Finis</span><h2 class="ch-title">End of the 120-Page Chronicle</h2><p class="cover-synopsis" style="color:var(--ink-muted);">Earth, Year 2500 — Every rift sealed, every alien ally remembered. Written by Bhargav.</p><button class="open-cta" type="button" onclick="window.turnTo(${PAGES.length - 1})">Back Cover ▶</button></div><div class="leaf-foot"><span>Page 120 Complete</span><span>End</span></div></div>`;
-      }
-      if (item.type === "toc") {
-        return `<div class="leaf-inner"><div><div class="running-head"><span>Year 2500: Ten Universes</span><span>Contents</span></div><div class="ch-kicker">Table of Contents</div><h2 class="ch-title">Ten Universes</h2><div class="toc-page-list">${CHAPTERS.map((c) => `<div class="toc-page-row" onclick="window.turnTo(${(c.ch - 1) * 12 + 2})"><span><strong>Ch. ${c.ch}:</strong> ${c.title}</span><span>p. ${(c.ch - 1) * 12 + 1}</span></div>`).join("")}</div></div><div class="leaf-foot"><span>By Bhargav</span><span>Contents</span></div></div>`;
-      }
+      if (item.type === "front") return `<div class="cover-wrap"><img class="cover-bg-img" src="${FRONT_COVER_IMG}" onerror="handleImgErr(this)" alt="" /><div class="cover-grad"></div><div class="cover-content"><span class="cover-badge">10 Chapters • 120 Pages</span><h1 class="cover-title">Year 2500:<br>Ten Universes</h1><div class="cover-author">By Bhargav</div><p class="cover-synopsis">Abducted from his backyard across ten impossible worlds—only to return to Earth in the year 2500.</p><button class="open-cta" type="button" onclick="window.turnTo(1)">Open Book ▶</button></div></div>`;
+      if (item.type === "back") return `<div class="cover-wrap"><img class="cover-bg-img" src="${BACK_COVER_IMG}" onerror="handleImgErr(this)" alt="" /><div class="cover-grad"></div><div class="cover-content"><span class="cover-badge">Back Cover</span><h2 class="cover-title">The Journey Home</h2><p class="cover-synopsis">From an ordinary backyard in 2026 to ten living universes of glass seas, singing spores, and time-folded corridors—<em>Year 2500: Ten Universes</em> by Bhargav.</p><button class="open-cta" type="button" onclick="window.turnTo(0)">Close to Cover</button></div></div>`;
+      if (item.type === "end") return `<div class="leaf-inner"><div class="running-head"><span>Year 2500: Ten Universes</span><span>The End</span></div><div class="cover-content" style="margin:auto;"><span class="ch-kicker">Finis</span><h2 class="ch-title">End of the 120-Page Chronicle</h2><p class="cover-synopsis" style="color:var(--ink-muted);">Earth, Year 2500 — Every rift sealed, every alien ally remembered. Written by Bhargav.</p><button class="open-cta" type="button" onclick="window.turnTo(${PAGES.length - 1})">Back Cover ▶</button></div><div class="leaf-foot"><span>Page 120 Complete</span><span>End</span></div></div>`;
+      if (item.type === "toc") return `<div class="leaf-inner"><div><div class="running-head"><span>Year 2500: Ten Universes</span><span>Contents</span></div><div class="ch-kicker">Table of Contents</div><h2 class="ch-title">Ten Universes</h2><div class="toc-page-list">${CHAPTERS.map((c) => `<div class="toc-page-row" onclick="window.turnTo(${(c.ch - 1) * 12 + 2})"><span><strong>Ch. ${c.ch}:</strong> ${c.title}</span><span>p. ${(c.ch - 1) * 12 + 1}</span></div>`).join("")}</div></div><div class="leaf-foot"><span>By Bhargav</span><span>Contents</span></div></div>`;
       const shapeIdx = ((item.ch + item.pageNum) % 5) + 1;
       return `<div class="leaf-inner"><div><div class="running-head"><span>Ch. ${item.ch}: ${item.chTitle}</span><span>${item.world}</span></div>${item.chPage === 1 ? `<div class="ch-kicker">Chapter ${item.ch}</div><h2 class="ch-title">${item.chTitle}</h2>` : ""}<figure class="plate plate-shape-${shapeIdx}"><img src="${item.img}" onerror="handleImgErr(this)" alt="" /><figcaption class="plate-cap">${item.cap}</figcaption></figure><div class="prose">${item.paragraphs.map((p, i) => `<p class="${item.chPage === 1 && i === 0 ? "dropcap" : ""}">${p}</p>`).join("")}</div></div><div class="leaf-foot"><span>Year 2500 • Bhargav</span><span>Page ${item.pageNum} / 120</span></div></div>`;
     }
@@ -618,31 +735,20 @@
 
     function paintStatic() {
       storage.set("y2500_cursor", String(cursor));
-      const isSingle = mode === "single";
-      const isCover = isSingleCoverSpread();
+      const isSingle = mode === "single", isCover = isSingleCoverSpread();
       bookWrapper.classList.toggle("single-mode", isSingle);
       bookWrapper.classList.toggle("cover-mode", !isSingle && isCover);
-
       if (!isSingle && !isCover) {
         const lItem = PAGES[cursor], rItem = PAGES[cursor + 1] || null;
-        leftHalf.innerHTML = renderLeafHTML(lItem);
-        rightHalf.innerHTML = renderLeafHTML(rItem);
-        updateBg(lItem);
-        navInfo.textContent = lItem.type === "toc" ? "Contents & Page 1"
-          : rItem?.type === "end" ? `Page ${lItem.pageNum} & End`
-          : `Pages ${lItem.pageNum}${rItem?.type === "story" ? "–" + rItem.pageNum : ""} / 120`;
+        leftHalf.innerHTML = renderLeafHTML(lItem); rightHalf.innerHTML = renderLeafHTML(rItem); updateBg(lItem);
+        navInfo.textContent = lItem.type === "toc" ? "Contents & Page 1" : rItem?.type === "end" ? `Page ${lItem.pageNum} & End` : `Pages ${lItem.pageNum}${rItem?.type === "story" ? "–" + rItem.pageNum : ""} / 120`;
       } else {
-        const item = PAGES[cursor];
-        rightHalf.innerHTML = renderLeafHTML(item);
-        updateBg(item);
+        const item = PAGES[cursor]; rightHalf.innerHTML = renderLeafHTML(item); updateBg(item);
         navInfo.textContent = item.type === "story" ? `Page ${item.pageNum} / 120` : item.label;
       }
-
-      prevBtn.disabled = cursor <= 0;
-      nextBtn.disabled = cursor >= PAGES.length - 1;
+      prevBtn.disabled = cursor <= 0; nextBtn.disabled = cursor >= PAGES.length - 1;
       progressFill.style.width = `${Math.max(1, Math.round((cursor / (PAGES.length - 1)) * 100))}%`;
-      const activeCh = PAGES[cursor]?.ch ?? 0;
-      chapterSelect.value = String(activeCh);
+      const activeCh = PAGES[cursor]?.ch ?? 0; chapterSelect.value = String(activeCh);
       [...drawerList.children].forEach((b) => b.classList.toggle("active", Number(b.dataset.ch) === activeCh));
     }
 
@@ -653,36 +759,19 @@
       let nextCursor = clamped;
       if (!isSingle && clamped > 0 && clamped < PAGES.length - 1 && clamped % 2 === 0) nextCursor = clamped - 1;
       if (nextCursor === cursor) return;
-
-      turning = true;
-      playPageTurnSound();
+      turning = true; playPageTurnSound();
       const forward = nextCursor > cursor;
       const singleLeaf = isSingle || isSingleCoverSpread() || PAGES[nextCursor]?.type === "front" || PAGES[nextCursor]?.type === "back";
-
       castShadow.style.opacity = "0.85";
       if (singleLeaf) {
-        flipFront.innerHTML = renderLeafHTML(PAGES[cursor]);
-        flipBack.innerHTML = renderLeafHTML(PAGES[nextCursor]);
-        rightHalf.innerHTML = renderLeafHTML(PAGES[nextCursor]);
-        flipLeaf.classList.add("active", forward ? "anim-next" : "anim-prev");
+        flipFront.innerHTML = renderLeafHTML(PAGES[cursor]); flipBack.innerHTML = renderLeafHTML(PAGES[nextCursor]);
+        rightHalf.innerHTML = renderLeafHTML(PAGES[nextCursor]); flipLeaf.classList.add("active", forward ? "anim-next" : "anim-prev");
       } else {
-        const oldRight = PAGES[cursor + 1] || null;
-        const newLeft = PAGES[nextCursor], newRight = PAGES[nextCursor + 1] || null;
-        if (forward) {
-          flipFront.innerHTML = renderLeafHTML(oldRight); flipBack.innerHTML = renderLeafHTML(newLeft);
-          rightHalf.innerHTML = renderLeafHTML(newRight); flipLeaf.classList.add("active", "anim-next");
-        } else {
-          flipFront.innerHTML = renderLeafHTML(newRight); flipBack.innerHTML = renderLeafHTML(PAGES[cursor]);
-          leftHalf.innerHTML = renderLeafHTML(newLeft); flipLeaf.classList.add("active", "anim-prev");
-        }
+        const oldRight = PAGES[cursor + 1] || null, newLeft = PAGES[nextCursor], newRight = PAGES[nextCursor + 1] || null;
+        if (forward) { flipFront.innerHTML = renderLeafHTML(oldRight); flipBack.innerHTML = renderLeafHTML(newLeft); rightHalf.innerHTML = renderLeafHTML(newRight); flipLeaf.classList.add("active", "anim-next"); }
+        else { flipFront.innerHTML = renderLeafHTML(newRight); flipBack.innerHTML = renderLeafHTML(PAGES[cursor]); leftHalf.innerHTML = renderLeafHTML(newLeft); flipLeaf.classList.add("active", "anim-prev"); }
       }
-
-      setTimeout(() => {
-        cursor = nextCursor;
-        flipLeaf.classList.remove("active", "anim-next", "anim-prev");
-        castShadow.style.opacity = "0";
-        paintStatic(); turning = false;
-      }, 850);
+      setTimeout(() => { cursor = nextCursor; flipLeaf.classList.remove("active", "anim-next", "anim-prev"); castShadow.style.opacity = "0"; paintStatic(); turning = false; }, 850);
     }
     window.turnTo = turnTo;
 
@@ -695,94 +784,53 @@
 
     let dragging = false, startX = 0, dragDir = 0, targetProg = 0, curProg = 0, rafId = null;
     const stageEl = document.getElementById("stage");
-
     function applyDragFrame() {
       curProg += (targetProg - curProg) * 0.2;
-      const p = Math.max(0, Math.min(1, curProg));
-      const angle = dragDir > 0 ? -180 * p : -180 + 180 * p;
-      const arch = Math.sin(p * Math.PI);
+      const p = Math.max(0, Math.min(1, curProg)), angle = dragDir > 0 ? -180 * p : -180 + 180 * p, arch = Math.sin(p * Math.PI);
       flipLeaf.style.transform = `rotateY(${angle}deg) skewY(${(dragDir > 0 ? -3.2 : 3.2) * arch}deg) scaleX(${1 - 0.05 * arch}) translateZ(${30 * arch}px)`;
       flipLeaf.style.setProperty("--curl-opacity", (arch * 0.85).toFixed(2));
       castShadow.style.opacity = (arch * 0.9).toFixed(2);
-      if (dragging || Math.abs(targetProg - curProg) > 0.005) rafId = requestAnimationFrame(applyDragFrame);
-      else rafId = null;
+      if (dragging || Math.abs(targetProg - curProg) > 0.005) rafId = requestAnimationFrame(applyDragFrame); else rafId = null;
     }
-
-    stageEl.addEventListener("pointerdown", (e) => {
-      if (turning || e.target.closest("button, select, .toc-page-row, .drawer")) return;
-      dragging = true; startX = e.clientX; dragDir = 0; targetProg = 0; curProg = 0;
-      stageEl.setPointerCapture?.(e.pointerId);
-    });
-
+    stageEl.addEventListener("pointerdown", (e) => { if (!turning && !e.target.closest("button, select, .toc-page-row, .drawer")) { dragging = true; startX = e.clientX; dragDir = 0; targetProg = 0; curProg = 0; stageEl.setPointerCapture?.(e.pointerId); } });
     stageEl.addEventListener("pointermove", (e) => {
       if (!dragging) return;
-      const dx = e.clientX - startX;
-      const w = Math.max(160, bookWrapper.clientWidth * 0.45);
+      const dx = e.clientX - startX, w = Math.max(160, bookWrapper.clientWidth * 0.45);
       if (dragDir === 0 && Math.abs(dx) > 10) {
         dragDir = dx < 0 ? 1 : -1;
-        const canGo = (dragDir > 0 && cursor < PAGES.length - 1) || (dragDir < 0 && cursor > 0);
-        if (!canGo) { dragging = false; return; }
-        const isSingle = mode === "single";
-        const delta = isSingle ? dragDir : (cursor === 0 && dragDir > 0 ? 1 : dragDir * 2);
+        if (!((dragDir > 0 && cursor < PAGES.length - 1) || (dragDir < 0 && cursor > 0))) { dragging = false; return; }
+        const isSingle = mode === "single", delta = isSingle ? dragDir : (cursor === 0 && dragDir > 0 ? 1 : dragDir * 2);
         const nextC = Math.max(0, Math.min(PAGES.length - 1, cursor + delta));
         const adjC = !isSingle && nextC > 0 && nextC < PAGES.length - 1 && nextC % 2 === 0 ? nextC - 1 : nextC;
         const singleLeaf = isSingle || isSingleCoverSpread() || PAGES[adjC]?.type === "front" || PAGES[adjC]?.type === "back";
-
-        if (singleLeaf) {
-          flipFront.innerHTML = renderLeafHTML(PAGES[cursor]);
-          flipBack.innerHTML = renderLeafHTML(PAGES[adjC]);
-          rightHalf.innerHTML = renderLeafHTML(PAGES[adjC]);
-        } else if (dragDir > 0) {
-          flipFront.innerHTML = renderLeafHTML(PAGES[cursor + 1]);
-          flipBack.innerHTML = renderLeafHTML(PAGES[adjC]);
-          rightHalf.innerHTML = renderLeafHTML(PAGES[adjC + 1]);
-        } else {
-          flipFront.innerHTML = renderLeafHTML(PAGES[adjC + 1]);
-          flipBack.innerHTML = renderLeafHTML(PAGES[cursor]);
-          leftHalf.innerHTML = renderLeafHTML(PAGES[adjC]);
-        }
-        flipLeaf.classList.add("active");
-        if (!rafId) rafId = requestAnimationFrame(applyDragFrame);
+        if (singleLeaf) { flipFront.innerHTML = renderLeafHTML(PAGES[cursor]); flipBack.innerHTML = renderLeafHTML(PAGES[adjC]); rightHalf.innerHTML = renderLeafHTML(PAGES[adjC]); }
+        else if (dragDir > 0) { flipFront.innerHTML = renderLeafHTML(PAGES[cursor + 1]); flipBack.innerHTML = renderLeafHTML(PAGES[adjC]); rightHalf.innerHTML = renderLeafHTML(PAGES[adjC + 1]); }
+        else { flipFront.innerHTML = renderLeafHTML(PAGES[adjC + 1]); flipBack.innerHTML = renderLeafHTML(PAGES[cursor]); leftHalf.innerHTML = renderLeafHTML(PAGES[adjC]); }
+        flipLeaf.classList.add("active"); if (!rafId) rafId = requestAnimationFrame(applyDragFrame);
       }
       if (dragDir !== 0) targetProg = Math.max(0, Math.min(1, (dragDir > 0 ? -dx : dx) / w));
     });
-
     function endDrag() {
-      if (!dragging) return;
-      dragging = false;
-      if (dragDir === 0) return;
-      const commit = targetProg > 0.18;
-      const savedDir = dragDir;
-      targetProg = commit ? 1 : 0;
-      if (commit) playPageTurnSound();
-      if (!rafId) rafId = requestAnimationFrame(applyDragFrame);
-
+      if (!dragging) return; dragging = false; if (dragDir === 0) return;
+      const commit = targetProg > 0.18, savedDir = dragDir; targetProg = commit ? 1 : 0;
+      if (commit) playPageTurnSound(); if (!rafId) rafId = requestAnimationFrame(applyDragFrame);
       setTimeout(() => {
         if (commit) {
-          const isSingle = mode === "single";
-          const delta = isSingle ? savedDir : (cursor === 0 && savedDir > 0 ? 1 : savedDir * 2);
+          const isSingle = mode === "single", delta = isSingle ? savedDir : (cursor === 0 && savedDir > 0 ? 1 : savedDir * 2);
           const nextC = Math.max(0, Math.min(PAGES.length - 1, cursor + delta));
           cursor = !isSingle && nextC > 0 && nextC < PAGES.length - 1 && nextC % 2 === 0 ? nextC - 1 : nextC;
         }
-        flipLeaf.classList.remove("active");
-        flipLeaf.style.transform = "";
-        castShadow.style.opacity = "0";
-        paintStatic(); dragDir = 0;
+        flipLeaf.classList.remove("active"); flipLeaf.style.transform = ""; castShadow.style.opacity = "0"; paintStatic(); dragDir = 0;
       }, 260);
     }
-
-    stageEl.addEventListener("pointerup", endDrag);
-    stageEl.addEventListener("pointercancel", endDrag);
+    stageEl.addEventListener("pointerup", endDrag); stageEl.addEventListener("pointercancel", endDrag);
 
     let resizeTimer = null;
     function handleOrientationSync() {
-      dragging = false; dragDir = 0;
-      flipLeaf.classList.remove("active"); flipLeaf.style.transform = ""; castShadow.style.opacity = "0";
+      dragging = false; dragDir = 0; flipLeaf.classList.remove("active"); flipLeaf.style.transform = ""; castShadow.style.opacity = "0";
       if (!manualModeOverride) {
-        const narrowPortrait = window.innerWidth < 720 && window.innerHeight > window.innerWidth;
-        mode = narrowPortrait ? "single" : "dual";
-        modeSingleBtn.classList.toggle("active-pill", mode === "single");
-        modeDualBtn.classList.toggle("active-pill", mode === "dual");
+        mode = (window.innerWidth < 720 && window.innerHeight > window.innerWidth) ? "single" : "dual";
+        modeSingleBtn.classList.toggle("active-pill", mode === "single"); modeDualBtn.classList.toggle("active-pill", mode === "dual");
       }
       paintStatic();
     }
@@ -802,23 +850,25 @@
       });
     }
 
-    prevBtn.addEventListener("click", () => step(-1));
-    nextBtn.addEventListener("click", () => step(1));
+    themeSelect.addEventListener("change", (e) => {
+      const val = e.target.value;
+      document.documentElement.setAttribute("data-theme", val);
+      storage.set("y2500_theme", val);
+    });
+    const savedTheme = storage.get("y2500_theme");
+    if (savedTheme && themeSelect.querySelector(`option[value="${savedTheme}"]`)) {
+      themeSelect.value = savedTheme;
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    }
+
+    prevBtn.addEventListener("click", () => step(-1)); nextBtn.addEventListener("click", () => step(1));
     document.getElementById("firstBtn").addEventListener("click", () => turnTo(0));
     document.getElementById("lastBtn").addEventListener("click", () => turnTo(PAGES.length - 1));
     chapterSelect.addEventListener("change", (e) => { const ch = Number(e.target.value); turnTo(ch === 11 ? PAGES.length - 1 : ch > 0 ? (ch - 1) * 12 + 2 : 0); });
-
-    themeToggleBtn.addEventListener("click", () => {
-      const next = document.documentElement.getAttribute("data-mode") === "light" ? "dark" : "light";
-      document.documentElement.setAttribute("data-mode", next);
-      themeToggleBtn.textContent = next === "light" ? "☀️ Paper" : "🌙 Dark";
-    });
     document.querySelectorAll(".swatch").forEach((sw) => sw.addEventListener("click", () => document.documentElement.setAttribute("data-accent", sw.dataset.a)));
-
     modeDualBtn.addEventListener("click", () => { manualModeOverride = true; mode = "dual"; modeDualBtn.classList.add("active-pill"); modeSingleBtn.classList.remove("active-pill"); paintStatic(); });
     modeSingleBtn.addEventListener("click", () => { manualModeOverride = true; mode = "single"; modeSingleBtn.classList.add("active-pill"); modeDualBtn.classList.remove("active-pill"); paintStatic(); });
     sfxBtn.addEventListener("click", () => { sfxEnabled = !sfxEnabled; sfxBtn.classList.toggle("active-pill", sfxEnabled); sfxBtn.textContent = sfxEnabled ? "🎵 SFX" : "🔇 Mute"; });
-
     document.getElementById("ribbonBtn").addEventListener("click", () => { storage.set("y2500_bookmark", String(cursor)); navInfo.textContent = "🔖 Bookmark saved!"; setTimeout(paintStatic, 900); });
     fullscreenBtn.addEventListener("click", () => { if (!document.fullscreenElement) { document.documentElement.requestFullscreen?.(); fullscreenBtn.textContent = "✕ Exit"; } else { document.exitFullscreen?.(); fullscreenBtn.textContent = "⛶ Full"; } });
     document.getElementById("fontUpBtn").addEventListener("click", () => { fontSize = Math.min(1.06, Number((fontSize + 0.04).toFixed(2))); document.documentElement.style.setProperty("--font-sz", `${fontSize}rem`); });
@@ -826,7 +876,6 @@
     document.getElementById("tocOpenBtn").addEventListener("click", () => { drawer.classList.add("open"); backdrop.classList.add("open"); });
     document.getElementById("tocCloseBtn").addEventListener("click", () => { drawer.classList.remove("open"); backdrop.classList.remove("open"); });
     backdrop.addEventListener("click", () => { drawer.classList.remove("open"); backdrop.classList.remove("open"); });
-
     ttsBtn.addEventListener("click", () => {
       if (!("speechSynthesis" in window)) return;
       if (speaking) { window.speechSynthesis.cancel(); speaking = false; ttsBtn.textContent = "🔊 Read"; return; }
@@ -835,7 +884,6 @@
       u.onend = () => { speaking = false; ttsBtn.textContent = "🔊 Read"; };
       speaking = true; ttsBtn.textContent = "⏹ Stop"; window.speechSynthesis.speak(u);
     });
-
     document.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
 
     buildTOC();
