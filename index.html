@@ -9,84 +9,85 @@
       --bg: #05070d;
       --accent: #7c9cff;
       --accent-2: #a970ff;
-      --glow: rgba(124, 156, 255, 0.34);
-      --glass: rgba(14, 20, 36, 0.72);
-      --glass-border: rgba(145, 175, 255, 0.24);
-      --leaf-l: linear-gradient(135deg, #131a2e 0%, #0b0f1c 100%);
-      --leaf-r: linear-gradient(225deg, #151d33 0%, #0c1120 100%);
+      --glow: rgba(124, 156, 255, 0.36);
+      --glass: rgba(10, 14, 26, 0.72);
+      --glass-border: rgba(145, 175, 255, 0.25);
+      --leaf-l: rgba(12, 16, 30, 0.80);
+      --leaf-r: rgba(14, 19, 34, 0.82);
       --text: #eef2ff;
-      --muted: #98a6cc;
+      --muted: #a6b4d4;
     }
     [data-theme="cyan"] {
       --bg: #030a0d;
       --accent: #22d3ee;
       --accent-2: #34d399;
-      --glow: rgba(34, 211, 238, 0.34);
-      --glass: rgba(9, 25, 33, 0.72);
-      --glass-border: rgba(34, 211, 238, 0.26);
-      --leaf-l: linear-gradient(135deg, #0c222c 0%, #07141b 100%);
-      --leaf-r: linear-gradient(225deg, #0e2631 0%, #08171f 100%);
+      --glow: rgba(34, 211, 238, 0.36);
+      --glass: rgba(7, 20, 27, 0.72);
+      --glass-border: rgba(34, 211, 238, 0.28);
+      --leaf-l: rgba(8, 22, 30, 0.80);
+      --leaf-r: rgba(10, 26, 34, 0.82);
       --text: #e6fbff;
-      --muted: #88bcc8;
+      --muted: #98cad6;
     }
     [data-theme="gold"] {
       --bg: #0c0804;
       --accent: #fbbf24;
       --accent-2: #f97316;
-      --glow: rgba(251, 191, 36, 0.30);
-      --glass: rgba(32, 21, 10, 0.72);
-      --glass-border: rgba(251, 191, 36, 0.26);
-      --leaf-l: linear-gradient(135deg, #24180c 0%, #140d06 100%);
-      --leaf-r: linear-gradient(225deg, #291b0e 0%, #170f07 100%);
+      --glow: rgba(251, 191, 36, 0.32);
+      --glass: rgba(26, 17, 8, 0.74);
+      --glass-border: rgba(251, 191, 36, 0.28);
+      --leaf-l: rgba(24, 16, 8, 0.82);
+      --leaf-r: rgba(28, 18, 9, 0.84);
       --text: #fff7e6;
-      --muted: #cbb288;
+      --muted: #d6bc92;
     }
     [data-theme="rose"] {
       --bg: #0d050b;
       --accent: #f472b6;
       --accent-2: #c084fc;
-      --glow: rgba(244, 114, 182, 0.34);
-      --glass: rgba(32, 12, 26, 0.72);
-      --glass-border: rgba(244, 114, 182, 0.26);
-      --leaf-l: linear-gradient(135deg, #241020 0%, #140912 100%);
-      --leaf-r: linear-gradient(225deg, #291224 0%, #170a14 100%);
+      --glow: rgba(244, 114, 182, 0.36);
+      --glass: rgba(26, 10, 22, 0.74);
+      --glass-border: rgba(244, 114, 182, 0.28);
+      --leaf-l: rgba(24, 10, 20, 0.82);
+      --leaf-r: rgba(28, 12, 24, 0.84);
       --text: #fff0f7;
-      --muted: #cba0b8;
+      --muted: #d4a6be;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 12% 18%, var(--glow) 0%, transparent 40%),
-        radial-gradient(circle at 88% 82%, rgba(169, 112, 255, 0.2) 0%, transparent 42%),
-        var(--bg);
+      background-color: var(--bg);
       color: var(--text);
       font-family: "Georgia", "Palatino Linotype", serif;
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
+      position: relative;
     }
 
-    body::before {
-      content: "";
+    /* Fullscreen Chapter Background Image Layer */
+    .chapter-bg {
       position: fixed;
       inset: 0;
-      pointer-events: none;
-      background-image:
-        radial-gradient(1px 1px at 25px 35px, #fff, transparent),
-        radial-gradient(1.5px 1.5px at 110px 150px, #dbeafe, transparent),
-        radial-gradient(1px 1px at 210px 70px, #fff, transparent),
-        radial-gradient(1.2px 1.2px at 310px 220px, #e0e7ff, transparent);
-      background-size: 400px 300px;
-      opacity: 0.42;
-      animation: starDrift 65s linear infinite;
       z-index: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: blur(8px) saturate(125%) brightness(0.42);
+      transform: scale(1.06);
+      transition: background-image 0.55s ease, opacity 0.45s ease;
+      pointer-events: none;
     }
-    @keyframes starDrift {
-      from { transform: translateY(0); }
-      to { transform: translateY(-300px); }
+
+    .chapter-bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 50% 40%, rgba(5, 7, 13, 0.25) 0%, rgba(5, 7, 13, 0.86) 100%);
+      pointer-events: none;
     }
 
     /* Progress Bar */
@@ -105,8 +106,8 @@
     .topbar {
       position: sticky; top: 0; z-index: 60;
       background: var(--glass);
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      backdrop-filter: blur(22px) saturate(170%);
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
       border-bottom: 1px solid var(--glass-border);
       padding: 0.6rem 1rem;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
@@ -123,7 +124,7 @@
     }
 
     button, select {
-      background: rgba(255,255,255,0.07);
+      background: rgba(255,255,255,0.08);
       color: var(--text);
       border: 1px solid var(--glass-border);
       border-radius: 8px;
@@ -134,7 +135,7 @@
     }
     button:hover:not(:disabled), select:hover {
       border-color: var(--accent);
-      background: rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.16);
       box-shadow: 0 0 12px var(--glow);
     }
     button:disabled { opacity: 0.35; cursor: not-allowed; }
@@ -145,7 +146,7 @@
 
     .swatch {
       width: 20px; height: 20px; border-radius: 50%; padding: 0;
-      border: 2px solid rgba(255,255,255,0.35);
+      border: 2px solid rgba(255,255,255,0.4);
     }
     .swatch[data-t="indigo"] { background: linear-gradient(135deg,#7c9cff,#a970ff); }
     .swatch[data-t="cyan"] { background: linear-gradient(135deg,#22d3ee,#34d399); }
@@ -165,15 +166,15 @@
       max-width: 1120px;
       padding: 10px;
       border-radius: 22px;
-      background: linear-gradient(160deg, #272d3c 0%, #0e1118 50%, #202634 100%);
-      border: 1px solid rgba(255,255,255,0.16);
+      background: linear-gradient(160deg, rgba(255,255,255,0.16) 0%, rgba(10,13,20,0.7) 50%, rgba(255,255,255,0.1) 100%);
+      border: 1px solid rgba(255,255,255,0.22);
       box-shadow:
-        0 35px 80px rgba(0,0,0,0.82),
+        0 32px 80px rgba(0,0,0,0.78),
         0 0 42px var(--glow),
-        inset 0 1px 0 rgba(255,255,255,0.22);
+        inset 0 1px 0 rgba(255,255,255,0.24);
       transition: max-width 0.3s ease;
     }
-    .device-shell.single-mode { max-width: 600px; }
+    .device-shell.single-mode { max-width: 610px; }
 
     .duo-book {
       position: relative;
@@ -182,26 +183,28 @@
       min-height: 620px;
       border-radius: 15px;
       overflow: hidden;
-      background: #070a12;
+      background: rgba(6, 9, 16, 0.45);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
       transform-style: preserve-3d;
       transition: transform 0.38s cubic-bezier(.22,.61,.36,1), opacity 0.25s ease;
     }
     .duo-book.single-mode { grid-template-columns: 1fr; }
 
-    /* Apple-style Duo Folding Hinge */
+    /* Center Duo Hinge */
     .duo-book::after {
       content: "";
       position: absolute;
       top: 0; bottom: 0; left: 50%;
-      width: 30px;
+      width: 28px;
       transform: translateX(-50%);
       background: linear-gradient(
         90deg,
-        rgba(0,0,0,0.58) 0%,
-        rgba(255,255,255,0.06) 22%,
-        rgba(0,0,0,0.72) 48%,
-        rgba(255,255,255,0.18) 51%,
-        rgba(0,0,0,0.58) 78%,
+        rgba(0,0,0,0.52) 0%,
+        rgba(255,255,255,0.08) 28%,
+        rgba(0,0,0,0.72) 50%,
+        rgba(255,255,255,0.14) 53%,
+        rgba(0,0,0,0.52) 78%,
         rgba(0,0,0,0.0) 100%
       );
       pointer-events: none;
@@ -210,31 +213,30 @@
     .duo-book.single-mode::after { display: none; }
 
     .duo-book.fold-next .leaf-right {
-      transform: rotateY(-18deg);
+      transform: rotateY(-16deg);
       transform-origin: left center;
-      filter: brightness(0.84);
+      filter: brightness(0.86);
     }
     .duo-book.fold-prev .leaf-left {
-      transform: rotateY(18deg);
+      transform: rotateY(16deg);
       transform-origin: right center;
-      filter: brightness(0.84);
+      filter: brightness(0.86);
     }
 
     .leaf {
-      padding: 1.85rem 2.1rem;
+      padding: 1.9rem 2.15rem;
       display: flex; flex-direction: column; justify-content: space-between;
       position: relative;
-      transition: transform 0.35s cubic-bezier(.22,.61,.36,1), filter 0.35s ease;
+      transition: transform 0.34s cubic-bezier(.22,.61,.36,1), filter 0.34s ease;
       transform-style: preserve-3d;
     }
     .leaf-left { background: var(--leaf-l); }
     .leaf-right { background: var(--leaf-r); }
 
-    /* Glossy screen reflection */
     .leaf::before {
       content: "";
       position: absolute; inset: 0;
-      background: linear-gradient(125deg, rgba(255,255,255,0.07) 0%, transparent 38%);
+      background: linear-gradient(125deg, rgba(255,255,255,0.08) 0%, transparent 40%);
       pointer-events: none;
     }
 
@@ -242,7 +244,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
       color: var(--muted);
-      border-bottom: 1px solid rgba(255,255,255,0.1);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
       padding-bottom: 0.4rem; margin-bottom: 1rem;
       display: flex; justify-content: space-between; gap: 0.5rem;
     }
@@ -263,7 +265,7 @@
       border-radius: 10px; overflow: hidden;
       border: 1px solid var(--glass-border);
       background: #060910;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.55);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.58);
       margin-bottom: 0.9rem;
     }
     .plate img {
@@ -272,13 +274,13 @@
     .plate-cap {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 0.72rem; color: var(--muted);
-      padding: 0.4rem 0.65rem; background: rgba(0,0,0,0.55);
+      padding: 0.42rem 0.68rem; background: rgba(0,0,0,0.62);
     }
 
     .log-chip {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.74rem; color: var(--accent);
-      background: rgba(0,0,0,0.35);
+      background: rgba(0,0,0,0.38);
       border-left: 3px solid var(--accent);
       padding: 0.45rem 0.75rem; border-radius: 0 7px 7px 0;
       margin-bottom: 0.9rem;
@@ -286,7 +288,7 @@
 
     .prose p {
       font-size: var(--font-sz, 1rem);
-      line-height: 1.76;
+      line-height: 1.78;
       margin-bottom: 0.9rem;
       color: var(--text);
     }
@@ -299,7 +301,7 @@
     .leaf-foot {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 0.75rem; color: var(--muted);
-      border-top: 1px solid rgba(255,255,255,0.09);
+      border-top: 1px solid rgba(255,255,255,0.1);
       padding-top: 0.45rem; margin-top: 0.85rem;
       display: flex; justify-content: space-between;
     }
@@ -315,7 +317,7 @@
       box-shadow: 0 18px 40px rgba(0,0,0,0.65), 0 0 28px var(--glow);
     }
     .cover-title {
-      font-size: 2.2rem; line-height: 1.15;
+      font-size: 2.15rem; line-height: 1.15;
       background: linear-gradient(90deg, #fff, var(--accent), var(--accent-2));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
@@ -330,7 +332,7 @@
       gap: 0.65rem;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    .nav-info { font-size: 0.84rem; color: var(--muted); min-width: 145px; text-align: center; }
+    .nav-info { font-size: 0.85rem; color: #e2e8f5; min-width: 155px; text-align: center; text-shadow: 0 1px 6px rgba(0,0,0,0.8); }
 
     /* Drawer */
     .backdrop {
@@ -342,7 +344,7 @@
       position: fixed; top: 0; left: 0; bottom: 0;
       width: min(350px, 88vw);
       background: rgba(10, 14, 24, 0.95);
-      backdrop-filter: blur(20px);
+      backdrop-filter: blur(22px);
       border-right: 1px solid var(--glass-border);
       z-index: 90; transform: translateX(-100%);
       transition: transform 0.24s ease;
@@ -360,7 +362,7 @@
     }
     .toc-btn { text-align: left; display: flex; flex-direction: column; gap: 0.1rem; padding: 0.55rem 0.7rem; }
     .toc-btn small { color: var(--muted); font-size: 0.72rem; }
-    .toc-btn.active { border-color: var(--accent); background: rgba(255,255,255,0.1); }
+    .toc-btn.active { border-color: var(--accent); background: rgba(255,255,255,0.12); }
 
     @media (max-width: 820px) {
       .duo-book { grid-template-columns: 1fr; min-height: auto; }
@@ -372,26 +374,30 @@
 </head>
 <body>
 
+  <!-- Dynamic Chapter Background -->
+  <div class="chapter-bg" id="chapterBg"></div>
+  <div class="chapter-bg-overlay"></div>
+
   <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 
   <header class="topbar">
     <div class="group">
-      <button id="tocOpenBtn">☰ Contents</button>
+      <button id="tocOpenBtn" type="button">☰ Chapters</button>
       <span class="brand">The Starlight Stowaway</span>
       <select id="chapterSelect" aria-label="Jump to section"></select>
     </div>
 
     <div class="group">
-      <button id="modeDualBtn" class="active-pill">2-Page</button>
-      <button id="modeSingleBtn">1-Page</button>
-      <button id="fullscreenBtn">⛶ Fullscreen</button>
-      <button id="fontDownBtn" title="Smaller text">A−</button>
-      <button id="fontUpBtn" title="Larger text">A+</button>
-      <button id="ttsBtn">🔊 Read</button>
-      <button class="swatch" data-t="indigo" title="Nebula Indigo"></button>
-      <button class="swatch" data-t="cyan" title="Cyber Cyan"></button>
-      <button class="swatch" data-t="gold" title="Solar Gold"></button>
-      <button class="swatch" data-t="rose" title="Supernova Rose"></button>
+      <button id="modeDualBtn" type="button" class="active-pill">2-Page</button>
+      <button id="modeSingleBtn" type="button">1-Page</button>
+      <button id="fullscreenBtn" type="button">⛶ Fullscreen</button>
+      <button id="fontDownBtn" type="button" title="Smaller text">A−</button>
+      <button id="fontUpBtn" type="button" title="Larger text">A+</button>
+      <button id="ttsBtn" type="button">🔊 Read</button>
+      <button class="swatch" type="button" data-t="indigo" title="Nebula Indigo"></button>
+      <button class="swatch" type="button" data-t="cyan" title="Cyber Cyan"></button>
+      <button class="swatch" type="button" data-t="gold" title="Solar Gold"></button>
+      <button class="swatch" type="button" data-t="rose" title="Supernova Rose"></button>
     </div>
   </header>
 
@@ -399,7 +405,7 @@
   <aside class="drawer" id="drawer">
     <div class="drawer-head">
       <span>100 Pages • 20 Chapters</span>
-      <button id="tocCloseBtn">✕</button>
+      <button id="tocCloseBtn" type="button">✕</button>
     </div>
     <div class="toc-list" id="tocList"></div>
   </aside>
@@ -413,11 +419,11 @@
     </div>
 
     <div class="nav-bar">
-      <button id="firstBtn">⏮ Cover</button>
-      <button id="prevBtn">◀ Prev</button>
+      <button id="firstBtn" type="button">⏮ Cover</button>
+      <button id="prevBtn" type="button">◀ Prev</button>
       <span class="nav-info" id="navInfo">Front Cover</span>
-      <button id="nextBtn">Next ▶</button>
-      <button id="lastBtn">Back Cover ⏭</button>
+      <button id="nextBtn" type="button">Next ▶</button>
+      <button id="lastBtn" type="button">Back Cover ⏭</button>
     </div>
   </main>
 
@@ -447,22 +453,25 @@
       ["The Endless Horizon", "Webb Deep Field", "weic2208a", "Deep-field galaxies"]
     ];
 
+    function nasaUrlFor(nasaId) {
+      return `https://images-assets.nasa.gov/image/${nasaId}/${nasaId}~large.jpg`;
+    }
+
     function imgFallback(nasaId) {
-      const nasaUrl = `https://images-assets.nasa.gov/image/${nasaId}/${nasaId}~large.jpg`;
-      return `if(!this.dataset.f){this.dataset.f=1;this.src='${nasaUrl}';}else{this.onerror=null;this.src='${NASA_FALLBACK}';}`;
+      const url = nasaUrlFor(nasaId);
+      return `if(!this.dataset.f){this.dataset.f=1;this.src='${url}';}else{this.onerror=null;this.src='${NASA_FALLBACK}';}`;
     }
 
     // Build 102 Total Leaves: Front Cover (0) + 100 Story Pages (1..100) + Back Cover (101)
     const PAGES = [];
 
-    // Front Cover
     PAGES.push({
       type: "front",
       label: "Front Cover",
-      ch: 0
+      ch: 0,
+      nasaId: CHAPTER_META[0][2]
     });
 
-    // 20 Chapters × 5 Pages = 100 Story Pages
     CHAPTER_META.forEach(([title, place, nasaId, cap], idx) => {
       const ch = idx + 1;
       for (let p = 1; p <= 5; p++) {
@@ -495,19 +504,20 @@
       }
     });
 
-    // Back Cover
     PAGES.push({
       type: "back",
       label: "Back Cover",
-      ch: 21
+      ch: 21,
+      nasaId: CHAPTER_META[19][2]
     });
 
-    let mode = "dual"; // "dual" or "single"
+    let mode = "dual";
     let cursor = Number(localStorage.getItem("starlight_cursor") || 0);
-    if (cursor < 0 || cursor >= PAGES.length) cursor = 0;
-    let fontSize = 1; // rem
+    if (Number.isNaN(cursor) || cursor < 0 || cursor >= PAGES.length) cursor = 0;
+    let fontSize = 1;
     let speaking = false;
 
+    const chapterBg = document.getElementById("chapterBg");
     const deviceShell = document.getElementById("deviceShell");
     const duoBook = document.getElementById("duoBook");
     const leftLeaf = document.getElementById("leftLeaf");
@@ -525,6 +535,24 @@
     const drawer = document.getElementById("drawer");
     const backdrop = document.getElementById("backdrop");
 
+    // Set chapter image as full-bleed blurred background (prefers local images/chX.png, falls back to NASA URL)
+    function updateChapterBackground(item) {
+      if (!item) return;
+      const nasaUrl = nasaUrlFor(item.nasaId || CHAPTER_META[0][2]);
+      const localPath = item.type === "front" ? "images/ch1.png"
+        : item.type === "back" ? "images/ch20.png"
+        : `images/ch${item.ch}.png`;
+
+      const probe = new Image();
+      probe.onload = () => {
+        chapterBg.style.backgroundImage = `url("${localPath}")`;
+      };
+      probe.onerror = () => {
+        chapterBg.style.backgroundImage = `url("${nasaUrl}")`;
+      };
+      probe.src = localPath;
+    }
+
     function stopSpeech() {
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       speaking = false;
@@ -540,7 +568,7 @@
           <div class="cover-panel">
             <span class="ch-kicker">Futuristic Sci-Fi Edition</span>
             <h1 class="cover-title">The Starlight Stowaway</h1>
-            <img class="cover-hero-img" src="images/ch1.png" alt="Front Cover" onerror="${imgFallback("GSFC_20171208_Archive_e000842")}" />
+            <img class="cover-hero-img" src="images/ch1.png" alt="Front Cover" onerror="${imgFallback(CHAPTER_META[0][2])}" />
             <p class="cover-sub">100 Illustrated Story Pages • 20 Chapters<br>Follow the starship <em>Aethelgard</em> into the seven-pulse beacon.</p>
           </div>
           <div class="leaf-foot"><span>Front Cover</span><span>Edition 2026</span></div>
@@ -551,7 +579,7 @@
           <div class="cover-panel">
             <span class="ch-kicker">Back Cover</span>
             <h2 class="cover-title">Beyond the Horizon</h2>
-            <img class="cover-hero-img" src="images/ch20.png" alt="Back Cover" onerror="${imgFallback("weic2208a")}" />
+            <img class="cover-hero-img" src="images/ch20.png" alt="Back Cover" onerror="${imgFallback(CHAPTER_META[19][2])}" />
             <p class="cover-sub">Thank you for reading all 100 pages of <em>The Starlight Stowaway</em>. Tap <strong>Cover</strong> to begin Expedition Two.</p>
           </div>
           <div class="leaf-foot"><span>Back Cover</span><span>Finis</span></div>
@@ -602,6 +630,7 @@
         leftLeaf.innerHTML = renderLeafHTML(leftItem);
         rightLeaf.style.display = "flex";
         rightLeaf.innerHTML = renderLeafHTML(rightItem);
+        updateChapterBackground(leftItem);
 
         if (leftItem.type === "front") {
           navInfo.textContent = "Cover & Page 1";
@@ -617,6 +646,7 @@
         const item = PAGES[cursor];
         leftLeaf.innerHTML = renderLeafHTML(item);
         rightLeaf.style.display = "none";
+        updateChapterBackground(item);
         navInfo.textContent = item.type === "story" ? `Page ${item.pageNum} / 100` : item.label;
         prevBtn.disabled = cursor <= 0;
         nextBtn.disabled = cursor >= PAGES.length - 1;
@@ -653,6 +683,7 @@
         chapterSelect.appendChild(opt);
 
         const btn = document.createElement("button");
+        btn.type = "button";
         btn.className = "toc-btn";
         btn.dataset.ch = String(e.ch);
         btn.innerHTML = `<strong>${e.title}</strong><small>${e.sub}</small>`;
@@ -677,6 +708,7 @@
     document.getElementById("lastBtn").addEventListener("click", () => { cursor = PAGES.length - 1; render(1); });
 
     chapterSelect.addEventListener("change", (e) => jumpToCh(Number(e.target.value)));
+
     modeDualBtn.addEventListener("click", () => {
       mode = "dual";
       modeDualBtn.classList.add("active-pill");
@@ -698,6 +730,10 @@
         document.exitFullscreen?.();
         fullscreenBtn.textContent = "⛶ Fullscreen";
       }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement) fullscreenBtn.textContent = "⛶ Fullscreen";
     });
 
     document.getElementById("fontUpBtn").addEventListener("click", () => {
