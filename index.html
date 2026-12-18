@@ -36,7 +36,6 @@
       display: flex; flex-direction: column; overflow: hidden;
     }
 
-    /* Fullscreen Chapter Background */
     .bg-image {
       position: fixed; inset: 0; z-index: 0; background-size: cover; background-position: center;
       filter: blur(11px) saturate(135%) brightness(0.42); transform: scale(1.08);
@@ -53,7 +52,6 @@
     .progress-track { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: rgba(255,255,255,0.1); z-index: 120; }
     .progress-fill { height: 100%; width: 2%; background: linear-gradient(90deg,var(--accent),var(--accent-2)); transition: width 0.3s ease; }
 
-    /* Toolbar */
     .topbar {
       position: relative; z-index: 60; background: var(--bar-bg);
       backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%);
@@ -78,12 +76,12 @@
     .swatch[data-a="gold"]   { background: linear-gradient(135deg,#fbbf24,#f97316); }
     .swatch[data-a="rose"]   { background: linear-gradient(135deg,#f472b6,#c084fc); }
 
-    /* Fixed 3D Book Stage (ZERO horizontal scrolling) */
     .stage {
       position: relative; z-index: 2; flex: 1;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 0.9rem 1rem 1.2rem;
-      perspective: 2600px;
+      perspective: 2400px;
+      touch-action: pan-y;
     }
 
     .book-wrapper {
@@ -93,11 +91,9 @@
       transform-style: preserve-3d;
       transition: transform 0.75s cubic-bezier(.22,.61,.36,1), width 0.3s ease;
     }
-    /* When closed on cover, center the right half visually */
     .book-wrapper.closed { transform: translateX(-25%); }
     .book-wrapper.single-mode { width: min(560px, 94vw); transform: translateX(0); }
 
-    /* Base Hardcover Backplate */
     .book-base {
       position: absolute; inset: -10px -12px -14px;
       border-radius: 16px;
@@ -108,7 +104,6 @@
     }
     .book-wrapper.closed .book-base { opacity: 0.25; }
 
-    /* Precision Duo Center Hinge */
     .hinge {
       position: absolute; top: -6px; bottom: -10px; left: 50%; width: 22px; transform: translateX(-50%);
       background: linear-gradient(90deg, rgba(0,0,0,0.55) 0%, rgba(255,255,255,0.16) 50%, rgba(0,0,0,0.6) 100%);
@@ -118,7 +113,6 @@
     .book-wrapper.closed .hinge,
     .book-wrapper.single-mode .hinge { opacity: 0; }
 
-    /* Static Left & Right Under-Pages */
     .half {
       position: absolute; top: 0; bottom: 0; width: 50%;
       overflow: hidden; border-radius: 8px;
@@ -129,7 +123,16 @@
     .book-wrapper.single-mode .half-left { display: none; }
     .book-wrapper.single-mode .half-right { width: 100%; left: 0; right: 0; border-radius: 10px; }
 
-    /* Active 3D Flipping Leaf (Two-Sided) */
+    /* Moving center spine cast shadow during a page turn */
+    .spine-shadow {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 90px;
+      transform: translateX(-50%); pointer-events: none; z-index: 25;
+      background: radial-gradient(ellipse at center, rgba(0,0,0,0.55) 0%, transparent 72%);
+      opacity: 0; transition: opacity 0.25s ease;
+    }
+    .book-wrapper.is-turning .spine-shadow { opacity: 1; }
+
+    /* Two-sided 3D flipping leaf with Duo lift & glossy sheen */
     .flip-leaf {
       position: absolute; top: 0; bottom: 0; left: 50%; width: 50%;
       transform-origin: left center;
@@ -142,28 +145,42 @@
     .flip-face {
       position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
       overflow: hidden; border-radius: 8px;
+      box-shadow: 0 18px 42px rgba(0,0,0,0.55);
     }
     .flip-front { background: var(--leaf-r); }
     .flip-back  { background: var(--leaf-l); transform: rotateY(180deg); }
 
+    /* Glossy specular reflection sweeping over the turning page */
+    .flip-sheen {
+      position: absolute; inset: 0; pointer-events: none; z-index: 35;
+      background: linear-gradient(105deg, transparent 22%, rgba(255,255,255,0.28) 48%, rgba(255,255,255,0.06) 58%, transparent 78%);
+      opacity: 0;
+    }
+    .flip-leaf.turn-next .flip-sheen,
+    .flip-leaf.turn-prev .flip-sheen {
+      animation: sheenMove 0.78s ease-in-out forwards;
+    }
+
+    @keyframes sheenMove {
+      0%   { opacity: 0; transform: translateX(40%); }
+      45%  { opacity: 0.9; transform: translateX(0%); }
+      100% { opacity: 0; transform: translateX(-45%); }
+    }
+
+    /* Apple Duo-like 3D page lift + settle */
     @keyframes turnForward {
-      0%   { transform: rotateY(0deg); }
-      100% { transform: rotateY(-180deg); }
+      0%   { transform: rotateY(0deg) translateZ(0px) scale(1); }
+      45%  { transform: rotateY(-88deg) translateZ(26px) scale(1.018); }
+      100% { transform: rotateY(-180deg) translateZ(0px) scale(1); }
     }
     @keyframes turnBackward {
-      0%   { transform: rotateY(-180deg); }
-      100% { transform: rotateY(0deg); }
+      0%   { transform: rotateY(-180deg) translateZ(0px) scale(1); }
+      45%  { transform: rotateY(-92deg) translateZ(26px) scale(1.018); }
+      100% { transform: rotateY(0deg) translateZ(0px) scale(1); }
     }
-    .flip-leaf.turn-next { animation: turnForward 0.72s cubic-bezier(.32,.04,.22,1) forwards; }
-    .flip-leaf.turn-prev { animation: turnBackward 0.72s cubic-bezier(.32,.04,.22,1) forwards; }
+    .flip-leaf.turn-next { animation: turnForward 0.78s cubic-bezier(.28,.06,.2,1) forwards; }
+    .flip-leaf.turn-prev { animation: turnBackward 0.78s cubic-bezier(.28,.06,.2,1) forwards; }
 
-    /* Subtle dynamic shadow during flip */
-    .flip-leaf.active::after {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(90deg, rgba(0,0,0,0.28), transparent 45%);
-    }
-
-    /* Red Bookmark Ribbon */
     .ribbon {
       position: absolute; bottom: -26px; right: 56px; width: 22px; height: 44px;
       background: linear-gradient(180deg,#f43f5e 0%,#e11d48 100%);
@@ -171,7 +188,6 @@
       box-shadow: 0 6px 14px rgba(0,0,0,0.55); border: none; padding: 0; z-index: 50;
     }
 
-    /* Page Inner Layout */
     .leaf-inner {
       height: 100%; padding: 1.55rem 1.8rem 1.3rem;
       color: var(--ink); display: flex; flex-direction: column; justify-content: space-between;
@@ -199,18 +215,15 @@
     .qa-box { margin-top: 0.5rem; background: var(--qa-bg); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 0.48rem 0.7rem; font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-size: 0.76rem; color: var(--qa-ink); line-height: 1.44; }
     .leaf-foot { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-size: 0.72rem; color: var(--ink-muted); border-top: 1px solid var(--rule); padding-top: 0.36rem; margin-top: 0.6rem; display: flex; justify-content: space-between; }
 
-    /* Cover */
     .cover-panel { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.8rem; padding: 1rem; }
     .cover-img { width: 100%; max-height: 235px; object-fit: cover; border-radius: 10px; border: 2px solid var(--accent); box-shadow: 0 14px 28px rgba(0,0,0,0.45); }
     .cover-title { font-size: 1.85rem; color: var(--ink); line-height: 1.15; }
     .cover-sub { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-size: 0.84rem; color: var(--ink-muted); max-width: 320px; line-height: 1.48; }
     .open-cta { background: linear-gradient(135deg,var(--accent),var(--accent-2)); color: #05070d; border: none; font-weight: 700; padding: 0.55rem 1.25rem; font-size: 0.86rem; border-radius: 999px; cursor: pointer; }
 
-    /* Bottom Nav */
     .nav-bar { margin-top: 1.6rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.55rem; font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
     .nav-info { font-size: 0.84rem; color: #eef2ff; min-width: 165px; text-align: center; }
 
-    /* Drawer */
     .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.62); z-index: 80; display: none; }
     .backdrop.open { display: block; }
     .drawer { position: fixed; top: 0; left: 0; bottom: 0; width: min(345px,90vw); background: #0f1422; border-right: 1px solid var(--bar-border); z-index: 90; transform: translateX(-100%); transition: transform 0.22s ease; display: flex; flex-direction: column; font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
@@ -256,18 +269,19 @@
     <div class="toc-list" id="tocList"></div>
   </aside>
 
-  <main class="stage">
+  <main class="stage" id="stage">
     <div class="book-wrapper closed" id="bookWrapper">
       <div class="book-base"></div>
       <div class="hinge"></div>
+      <div class="spine-shadow"></div>
 
       <section class="half half-left" id="leftHalf"></section>
       <section class="half half-right" id="rightHalf"></section>
 
-      <!-- Two-sided 3D flipping page leaf -->
       <div class="flip-leaf" id="flipLeaf">
         <div class="flip-face flip-front" id="flipFront"></div>
         <div class="flip-face flip-back" id="flipBack"></div>
+        <div class="flip-sheen"></div>
       </div>
 
       <button class="ribbon" id="ribbonBtn" type="button" title="Save bookmark"></button>
@@ -310,7 +324,6 @@
     const nasaUrlFor = (id) => `https://images-assets.nasa.gov/image/${id}/${id}~large.jpg`;
     const imgFallback = (id) => `if(!this.dataset.f){this.dataset.f=1;this.src='${nasaUrlFor(id)}';}else{this.onerror=null;this.src='${NASA_FALLBACK}';}`;
 
-    // Build 102 Leaves: Front Cover (0) + 100 Story Pages (1..100) + Back Cover (101)
     const PAGES = [{ type: "front", label: "Front Cover", ch: 0, meta: CHAPTER_META[0] }];
     CHAPTER_META.forEach((meta, idx) => {
       const ch = idx + 1;
@@ -334,7 +347,7 @@
     PAGES.push({ type: "back", label: "Back Cover", ch: 21, meta: CHAPTER_META[19] });
 
     let mode = "dual", showQA = true, fontSize = 0.96, speaking = false, turning = false;
-    let cursor = 0; // index into PAGES (always even in dual mode when open)
+    let cursor = 0;
 
     const bgImage = document.getElementById("bgImage"), bookWrapper = document.getElementById("bookWrapper");
     const leftHalf = document.getElementById("leftHalf"), rightHalf = document.getElementById("rightHalf");
@@ -350,7 +363,7 @@
     function renderLeafHTML(item) {
       if (!item) return `<div class="leaf-inner"><div class="cover-panel"><p class="cover-sub">End of edition.</p></div></div>`;
       if (item.type === "front") {
-        return `<div class="leaf-inner"><div class="cover-panel"><span class="ch-kicker">3D Foldable Edition</span><h1 class="cover-title">The Starlight Stowaway</h1><img class="cover-img" src="images/ch1.png" alt="Front Cover" onerror="${imgFallback(CHAPTER_META[0].nasa)}" /><p class="cover-sub">100 Full Pages • 20 Chapters<br>Click below to unfold the book.</p><button class="open-cta" type="button" onclick="window.turnTo(1)">Open Book ▶</button></div><div class="leaf-foot"><span>Front Cover</span><span>2026</span></div></div>`;
+        return `<div class="leaf-inner"><div class="cover-panel"><span class="ch-kicker">3D Foldable Edition</span><h1 class="cover-title">The Starlight Stowaway</h1><img class="cover-img" src="images/ch1.png" alt="Front Cover" onerror="${imgFallback(CHAPTER_META[0].nasa)}" /><p class="cover-sub">100 Full Pages • 20 Chapters<br>Swipe, use arrows, or click below to unfold.</p><button class="open-cta" type="button" onclick="window.turnTo(1)">Open Book ▶</button></div><div class="leaf-foot"><span>Front Cover</span><span>2026</span></div></div>`;
       }
       if (item.type === "back") {
         return `<div class="leaf-inner"><div class="cover-panel"><span class="ch-kicker">Back Cover</span><h2 class="cover-title">Beyond the Horizon</h2><img class="cover-img" src="images/ch20.png" alt="Back Cover" onerror="${imgFallback(CHAPTER_META[19].nasa)}" /><p class="cover-sub">Thank you for reading all 100 pages of <em>The Starlight Stowaway</em>.</p><button class="open-cta" type="button" onclick="window.turnTo(0)">Close to Cover</button></div><div class="leaf-foot"><span>Back Cover</span><span>Finis</span></div></div>`;
@@ -420,6 +433,7 @@
       }
 
       turning = true;
+      bookWrapper.classList.add("is-turning");
       const oldRight = cursor === 0 ? PAGES[0] : (PAGES[cursor + 1] || null);
       const newLeft = nextCursor === 0 ? null : PAGES[nextCursor];
       const newRight = nextCursor === 0 ? PAGES[0] : (PAGES[nextCursor + 1] || null);
@@ -433,9 +447,10 @@
         setTimeout(() => {
           cursor = nextCursor;
           flipLeaf.classList.remove("active", "turn-next");
+          bookWrapper.classList.remove("is-turning");
           paintStatic();
           turning = false;
-        }, 720);
+        }, 780);
       } else {
         const oldLeft = cursor === 0 ? null : PAGES[cursor];
         flipFront.innerHTML = renderLeafHTML(newRight);
@@ -446,9 +461,10 @@
         setTimeout(() => {
           cursor = nextCursor;
           flipLeaf.classList.remove("active", "turn-prev");
+          bookWrapper.classList.remove("is-turning");
           paintStatic();
           turning = false;
-        }, 720);
+        }, 780);
       }
     }
     window.turnTo = turnTo;
@@ -457,6 +473,17 @@
       const delta = mode === "dual" ? (cursor === 0 && dir > 0 ? 1 : dir * 2) : dir;
       turnTo(cursor + delta);
     }
+
+    // Touch / swipe gesture to flip pages naturally
+    let touchStartX = 0;
+    const stageEl = document.getElementById("stage");
+    stageEl.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    stageEl.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 48) step(dx < 0 ? 1 : -1);
+    }, { passive: true });
 
     function buildTOC() {
       const entries = [{ ch: 0, title: "Front Cover", sub: "Closed Book" }];
