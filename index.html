@@ -3,1022 +3,539 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Space Horizon — 20-Chapter E-Book</title>
+  <title>Space Horizon — Interactive E-Book</title>
   <style>
     :root {
-      --bg: #090b10;
-      --surface: #121722;
-      --surface-2: #181f2e;
-      --text: #e9eef8;
-      --muted: #9aa5bc;
-      --accent: #6c8cff;
-      --accent-soft: rgba(108, 140, 255, 0.16);
-      --border: #252e42;
-      --paper: #101520;
+      --bg: #0b0d12;
+      --paper-left: #f4efe6;
+      --paper-right: #fbf8f2;
+      --ink: #1c2028;
+      --ink-muted: #5a6272;
+      --accent: #2b59c3;
+      --bar: #131722;
+      --bar-border: #262e42;
+      --bar-text: #eef2fa;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: Georgia, "Times New Roman", serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.8;
+      background: radial-gradient(circle at top, #171d2c 0%, var(--bg) 70%);
+      color: var(--bar-text);
+      font-family: "Georgia", "Palatino Linotype", serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
-    header, button, select, .badge, .ch-num, .meta-bar, .page-indicator, .hero, .card-info {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    header {
+    /* Top Reader Bar */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(9, 11, 16, 0.94);
+      z-index: 40;
+      background: rgba(19, 23, 34, 0.94);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 0.8rem 1.25rem;
+      border-bottom: 1px solid var(--bar-border);
+      padding: 0.65rem 1rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
       gap: 0.6rem;
-      cursor: pointer;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    .brand h1 {
-      font-size: 1.1rem;
-      font-weight: 700;
-    }
-
-    .badge {
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(108, 140, 255, 0.35);
-      padding: 0.15rem 0.55rem;
-      border-radius: 999px;
-    }
-
-    .controls {
+    .topbar-left, .topbar-right {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .book-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: 0.02em;
+      margin-right: 0.35rem;
     }
 
     button, select {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 0.45rem 0.75rem;
-      font-size: 0.86rem;
+      background: #1d2436;
+      color: var(--bar-text);
+      border: 1px solid #323d59;
+      border-radius: 6px;
+      padding: 0.4rem 0.7rem;
+      font-size: 0.84rem;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     button:hover:not(:disabled), select:hover {
-      background: var(--surface-2);
-      border-color: var(--accent);
+      border-color: #7898ff;
+      background: #252f47;
     }
 
     button:disabled {
-      opacity: 0.4;
+      opacity: 0.38;
       cursor: not-allowed;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #090b10;
-      font-weight: 700;
-      border: none;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: #85a1ff;
-    }
-
-    main {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 1.5rem 1rem 4rem;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, #131a29 0%, #0d111a 100%);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.6rem;
-      margin-bottom: 1.5rem;
+    /* Stage */
+    .stage {
+      flex: 1;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
+      justify-content: center;
+      padding: 1.5rem 0.9rem 2.2rem;
+      perspective: 1800px;
     }
 
-    .hero h2 {
-      font-size: 1.45rem;
-      margin-bottom: 0.3rem;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      max-width: 680px;
-      line-height: 1.55;
-    }
-
-    /* Chapters Grid */
-    .grid {
+    .book {
+      width: 100%;
+      max-width: 1060px;
+      min-height: 640px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
-      gap: 1.2rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.16s ease;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent);
-    }
-
-    .cover-box {
+      grid-template-columns: 1fr 1fr;
       position: relative;
-      aspect-ratio: 2 / 3;
-      background: #0b0e16;
+      border-radius: 10px;
+      box-shadow:
+        0 26px 60px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08);
       overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.35s ease, opacity 0.25s ease;
     }
 
-    .cover-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .book.turning-next {
+      transform: rotateY(-4deg) translateX(-8px);
+      opacity: 0.75;
     }
 
-    .ch-num {
+    .book.turning-prev {
+      transform: rotateY(4deg) translateX(8px);
+      opacity: 0.75;
+    }
+
+    /* Center Book Spine */
+    .book::after {
+      content: "";
       position: absolute;
-      top: 0.55rem;
-      left: 0.55rem;
-      background: rgba(9, 11, 16, 0.85);
-      border: 1px solid var(--border);
-      padding: 0.18rem 0.5rem;
-      border-radius: 6px;
-      font-size: 0.74rem;
-      font-weight: 600;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 28px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.22) 0%,
+        rgba(0, 0, 0, 0.04) 35%,
+        rgba(255, 255, 255, 0.25) 50%,
+        rgba(0, 0, 0, 0.25) 100%
+      );
+      pointer-events: none;
+      z-index: 5;
     }
 
-    .card-info {
-      padding: 0.8rem;
-    }
-
-    .card-title {
-      font-weight: 600;
-      font-size: 0.94rem;
-    }
-
-    .card-sub {
-      color: var(--muted);
-      font-size: 0.78rem;
-      margin-top: 0.2rem;
-    }
-
-    /* E-Book Page View */
-    .ebook-view {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .ebook-view.active {
+    .page {
+      padding: 2.2rem 2.4rem 2rem;
+      color: var(--ink);
       display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
     }
 
-    .book-sheet {
-      width: 100%;
-      max-width: 780px;
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2rem 2.2rem;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    .page-left {
+      background: linear-gradient(90deg, #eae3d5 0%, var(--paper-left) 12%, #efe9dc 100%);
+      border-right: 1px solid rgba(0, 0, 0, 0.08);
     }
 
-    .meta-bar {
+    .page-right {
+      background: linear-gradient(270deg, #f3eee4 0%, var(--paper-right) 14%, #f7f3ea 100%);
+    }
+
+    .running-head {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--ink-muted);
+      border-bottom: 1px solid rgba(28, 32, 40, 0.14);
+      padding-bottom: 0.45rem;
+      margin-bottom: 1.15rem;
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      font-size: 0.8rem;
-      color: var(--accent);
+    }
+
+    .chapter-label {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 0.5rem;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
     }
 
-    .chapter-heading {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.75rem;
-      line-height: 1.25;
-      margin-bottom: 1.25rem;
-      padding-bottom: 0.9rem;
-      border-bottom: 1px solid var(--border);
+    .chapter-title {
+      font-size: 1.7rem;
+      line-height: 1.2;
+      margin-bottom: 0.9rem;
+      color: #11151d;
     }
 
-    .scene-figure {
-      margin: 0 0 1.5rem;
-      background: #0b0f18;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+    .plate {
+      margin: 0.4rem 0 1rem;
+      border-radius: 6px;
       overflow: hidden;
+      border: 1px solid rgba(28, 32, 40, 0.18);
+      background: #0d1118;
     }
 
-    .scene-figure img {
+    .plate img {
       width: 100%;
-      max-height: 440px;
+      height: 255px;
       object-fit: cover;
       display: block;
     }
 
-    .scene-figure figcaption {
+    .plate-cap {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.8rem;
-      color: var(--muted);
-      padding: 0.55rem 0.85rem;
-      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: #d8e0f0;
+      background: #141924;
+      padding: 0.45rem 0.65rem;
     }
 
     .prose p {
-      font-size: 1.08rem;
-      color: #e4eaf6;
-      margin-bottom: 1.15rem;
-      text-align: left;
+      font-size: 1.03rem;
+      line-height: 1.78;
+      margin-bottom: 0.95rem;
+      text-indent: 1.2em;
     }
 
-    .page-nav {
-      width: 100%;
-      max-width: 780px;
-      margin-top: 1.25rem;
+    .prose p:first-child {
+      text-indent: 0;
+    }
+
+    .prose p:first-child::first-letter {
+      float: left;
+      font-size: 2.8rem;
+      line-height: 0.9;
+      padding-right: 0.45rem;
+      padding-top: 0.12rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .page-footer {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      border-top: 1px solid rgba(28, 32, 40, 0.12);
+      padding-top: 0.55rem;
+      margin-top: 1rem;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
     }
 
-    .page-indicator {
-      font-size: 0.88rem;
-      color: var(--muted);
-      font-weight: 600;
+    /* TOC Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 60;
+      display: none;
     }
 
-    .nav-group {
+    .drawer-backdrop.open { display: block; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(340px, 88vw);
+      background: #121622;
+      border-right: 1px solid var(--bar-border);
+      z-index: 70;
+      transform: translateX(-100%);
+      transition: transform 0.22s ease;
       display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
+      flex-direction: column;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    @media (max-width: 640px) {
-      .book-sheet {
-        padding: 1.35rem 1.15rem;
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      padding: 1rem;
+      border-bottom: 1px solid var(--bar-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+
+    .toc-list {
+      overflow-y: auto;
+      padding: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .toc-item {
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 0.6rem 0.75rem;
+      border-radius: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+    }
+
+    .toc-item.active {
+      background: #1e2842;
+      border-color: #6c8cff;
+    }
+
+    .toc-item small {
+      color: #9aa6c2;
+      font-size: 0.74rem;
+    }
+
+    @media (max-width: 820px) {
+      .book {
+        grid-template-columns: 1fr;
+        min-height: auto;
       }
-      .chapter-heading {
-        font-size: 1.4rem;
-      }
-      .prose p {
-        font-size: 1rem;
-      }
+      .book::after { display: none; }
+      .page-left { border-right: none; border-bottom: 1px solid rgba(0, 0, 0, 0.12); }
+      .page { padding: 1.4rem 1.25rem; }
+      .plate img { height: 220px; }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="brand" id="homeBrand">
-      <h1 id="bookTitle">Space Horizon</h1>
-      <span class="badge">20 Chapters • E-Book</span>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="tocOpenBtn">☰ Contents</button>
+      <span class="book-title">Space Horizon</span>
+      <select id="chapterSelect" aria-label="Jump to chapter"></select>
     </div>
-    <div class="controls" id="readerControls" style="display: none;">
-      <button id="tocBtn">Chapters</button>
-      <select id="chapterSelect"></select>
-      <button id="prevPageBtn">◀ Prev Page</button>
-      <button id="nextPageBtn">Next Page ▶</button>
+    <div class="topbar-right">
+      <button id="ttsBtn">🔊 Read Aloud</button>
+      <button id="prevSpreadBtn">◀ Prev</button>
+      <span id="spreadLabel" style="font-size:0.84rem;color:#b8c4de;padding:0 0.25rem;">Spread 1 / 20</span>
+      <button id="nextSpreadBtn">Next ▶</button>
     </div>
   </header>
 
-  <main>
-    <!-- Table of Contents Grid -->
-    <section id="tocView">
-      <div class="hero">
-        <div>
-          <h2>Space Horizon: The Beacon at the Edge</h2>
-          <p>A 20-chapter science fiction e-book with multi-page narrative chapters and live NASA space photography wired directly into the file.</p>
-        </div>
-        <button class="btn-primary" id="readStartBtn">Read Chapter 1</button>
-      </div>
-      <div id="chapterGrid" class="grid"></div>
-    </section>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="tocDrawer" aria-label="Table of Contents">
+    <div class="drawer-head">
+      <span>Chapters (1–20)</span>
+      <button id="tocCloseBtn">✕</button>
+    </div>
+    <div class="toc-list" id="tocList"></div>
+  </aside>
 
-    <!-- Multi-Page E-Book Reader -->
-    <section id="ebookView" class="ebook-view">
-      <article class="book-sheet">
-        <div class="meta-bar">
-          <span id="chapterMeta"></span>
-          <span id="pageCounterTop"></span>
-        </div>
-        <h2 class="chapter-heading" id="chapterTitleEl"></h2>
-        <div id="pageMediaEl"></div>
-        <div class="prose" id="pageProseEl"></div>
-      </article>
-
-      <div class="page-nav">
-        <div class="nav-group">
-          <button id="footerPrevPage">Previous Page</button>
-          <button id="footerNextPage">Next Page</button>
-        </div>
-        <span class="page-indicator" id="pageIndicatorBottom"></span>
-        <div class="nav-group">
-          <button id="footerPrevChapter">Prev Chapter</button>
-          <button id="footerNextChapter">Next Chapter</button>
-        </div>
-      </div>
-    </section>
+  <main class="stage">
+    <article class="book" id="bookEl">
+      <section class="page page-left" id="leftPage"></section>
+      <section class="page page-right" id="rightPage"></section>
+    </article>
   </main>
 
   <script>
-    // =========================================================================
-    // ALL-IN-ONE E-BOOK DATA (Live NASA Image Library URLs + Multi-Page Prose)
-    // =========================================================================
-    const EBOOK = {
-      title: "Space Horizon",
-      chapters: [
-        {
-          number: 1,
-          title: "The Seven-Pulse Signal",
-          setting: "Outpost Kepler-186f",
-          cover: "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000842/GSFC_20171208_Archive_e000842~medium.jpg",
-          pages: [
-            {
-              image: "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000842/GSFC_20171208_Archive_e000842~large.jpg",
-              caption: "Interstellar gas and dust pillars across deep space — NASA Image Library",
-              paragraphs: [
-                "The night shift on Kepler-186f always smelled like ozone and cold basalt. Commander Elena Vance stood outside the airlock dome watching the dark ridge line cut across the starfield.",
-                "Inside her wrist terminal, the deep-space telemetry array had flagged the same anomaly four hours in a row: seven sharp electromagnetic pulses spaced three point four seconds apart, repeating with mathematical precision.",
-                "No natural pulsar behaves like a metronome. Somebody—or something—was pinging the outer rim from inside a dense molecular cloud that should have scattered any ordinary broadcast into noise."
-              ]
-            },
-            {
-              image: "",
-              caption: "",
-              paragraphs: [
-                "\"You're still awake, Commander,\" Kenji Sato said, stepping onto the observation catwalk with two mugs of recycled coffee.",
-                "Elena took one and looked toward the western horizon where the starship Aethelgard sat fueled on its launch cradle. \"Check the phase shift on that fourth pulse, Kenji. It isn't drifting with the local stellar wind.\"",
-                "Kenji tapped his slate and frowned. \"It's locked onto a vector moving toward the red supergiant sector. If we launch before dawn, we can intercept its path before it slips behind the dust wall.\""
-              ]
-            }
-          ]
-        },
-        {
-          number: 2,
-          title: "Ghosts in the Nebula",
-          setting: "Orion Star-Forming Cloud",
-          cover: "https://images-assets.nasa.gov/image/PIA08653/PIA08653~medium.jpg",
-          pages: [
-            {
-              image: "https://images-assets.nasa.gov/image/PIA08653/PIA08653~large.jpg",
-              caption: "Glowing dust and ionized filaments inside the Orion star-forming region — NASA",
-              paragraphs: [
-                "Entering the nebula felt like sailing through a cathedral built out of glowing smoke. Outside the bridge glass, crimson and violet filaments curled around newborn stars blazing with ultraviolet light.",
-                "Dr. Aris Thorne leaned over the sensor console as static crackled across the auxiliary speaker. Beneath the hiss, the seven-pulse signal had gained a secondary harmonic—almost like a reply.",
-                "\"The cloud isn't empty,\" Aris whispered, magnifying a dark knot of compressed gas. \"There's a metallic hull drifting inside the shock front.\""
-              ]
-            },
-            {
-              image: "https://images-assets.nasa.gov/image/PIA15415/PIA15415~large.jpg",
-              caption: "Young stellar nurseries and circumstellar dust structures — NASA",
-              paragraphs: [
-                "The Aethelgard matched velocity with the derelict object at a safe distance of twelve kilometers. Through long-range optics, it looked like a broken segment of an ancient ring station.",
-                "Half of its solar collector lattice had been sheared away by millennia of stellar winds, yet an emergency beacon still blinked steadily from a recessed docking collar.",
-                "Elena ordered the forward grapple lights on. Whatever crew had built that ring had left behind a logbook waiting to be read."
-              ]
-            }
-          ]
-        },
-        {
-          number: 3,
-          title: "The Broken Ring",
-          setting: "Derelict Megastructure",
-          cover: "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001465/GSFC_20171208_Archive_e001465~medium.jpg",
-          pages: [
-            {
-              image: "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001465/GSFC_20171208_Archive_e001465~large.jpg",
-              caption: "Cosmic gas waves and energetic outflows in deep space — NASA",
-              paragraphs: [
-                "Magnetic boots clanked softly against titanium grating as Elena and Maya Lin stepped through the airlock seal into the derelict ring.",
-                "Zero gravity held the dust motes suspended in beams of pale emergency light. Along the curved corridor walls, faded star charts had been etched directly into anodized steel.",
-                "\"Look at the scale of these conduits,\" Maya said, running a scanner along a thick power bus. \"They weren't routing electricity—they were channeling gravity waves.\""
-              ]
-            },
-            {
-              image: "",
-              caption: "",
-              paragraphs: [
-                "At the end of the corridor stood a sealed vault door with a crystalline data slot still warm from residual capacitor discharge.",
-                "Elena slid the Aethelgard's field interface into the slot. Instead of text files, a three-dimensional star map bloomed across their helmet visors.",
-                "A thin line of light connected three distant points: a frozen moon, a solar relay, and a dark spiral galaxy beyond the rim."
-              ]
-            }
-          ]
-        },
-        {
-          number: 4,
-          title: "Carina's Ridge",
-          setting: "NGC 3324 Dust Cliffs",
-          cover: "https://images-assets.nasa.gov/image/carina_nebula/carina_nebula~medium.jpg",
-          pages: [
-            {
-              image: "https://images-assets.nasa.gov/image/carina_nebula/carina_nebula~large.jpg",
-              caption: "Towering ridges of gas and dust in the Carina Nebula — NASA",
-              paragraphs: [
-                "Following the first coordinate on the ring's map brought the Aethelgard to a towering wall of amber gas where fierce radiation carved jagged peaks out of interstellar dust.",
-                "Every ridge looked like a mountain range forged from fire and mist. Inside the dense hollows, infant stars were just beginning to ignite.",
-                "Kenji held the ship steady along the canyon rim while sensor probes dropped into the lower mist to measure magnetic density."
-              ]
-            },
-            {
-              image: "",
-              caption: "",
-              paragraphs: [
-                "\"Probe two just found a pocket of heavy isotopes,\" Kenji reported. \"Enough to top off our reserve cells without touching the main tank.\"",
-                "Elena watched the mist boil away from a cluster of newborn stars. \"Good. Once we're topped off, we head for the second waypoint before the radiation front shifts.\""
-              ]
-            }
-          ]
-        },
-        {
-          number: 5,
-          title: "The Spiral Map",
-          setting: "Andromeda Halo",
-          cover: "https://images-assets.nasa.gov/image/PIA04921/PIA04921~medium.jpg",
-          pages: [
-            {
-              image: "https://images-assets.nasa.gov/image/PIA04921/PIA04921~large.jpg",
-              caption: "Sweeping spiral arms and star-forming rings in ultraviolet light — NASA",
-              paragraphs: [
-                "From the edge of the galactic halo, a grand spiral galaxy turned like a slow pinwheel of blue and gold against the velvet black.",
-                "Aris compared the ring's ancient map against modern deep-space catalogs. Two bright clusters had shifted slightly over ten thousand years, yet the geometry still held.",
-                "\"Whoever charted this route understood stellar drift,\" Aris said. \"They built this network to guide travelers across generations.\""
-              ]
-            },
-            {
-              image: "https://images-assets.nasa.gov/image/PIA15416/PIA15416~large.jpg",
-              caption: "Dust rings and stellar distribution across a spiral galaxy — NASA",
-              paragraphs: [
-                "Hidden along the outer spiral arm lay a faint chain of relay beacons—tiny automated repeaters keeping the signal alive across vast light-years.",
-                "Each beacon echoed the seven-pulse rhythm, passing the message onward like a lantern carried down a dark hallway."
-              ]
-            }
-          ]
-        },
-        {
-          number: 6,
-          title: "Whirlpool Wake",
-          setting: "Messier 51 Sector",
-          cover: "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001885/GSFC_20171208_Archive_e001885~medium.jpg",
-          pages: [
-            {
-              image: "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001885/GSFC_20171208_Archive_e001885~large.jpg",
-              caption: "Grand spiral arms and bright star clusters in a interacting galaxy — NASA",
-              paragraphs: [
-                "Tidal gravity between two neighboring galaxies had pulled long streamers of stars and dust across the dark between them.",
-                "Inside the Aethelgard, navigation computers worked overtime calculating safe entry corridors through the dense star fields.",
-                "\"Steady on heading two-one-four,\" Elena said as glowing star clusters drifted past the port viewports."
-              ]
-            },
-            {
-              image: "",
-              caption: "",
-              paragraphs: [
-                "Maya checked the hull strain gauges. \"Zero micro-impacts so far. The star density looks thick on radar, but light-years still separate most of the stars.\"",
-                "Even so, the sheer scale of the spiral made the Aethelgard feel small—yet purposeful."
-              ]
-            }
-          ]
-        },
-        {
-          number: 7,
-          title: "The Sombrero Rim",
-          setting: "Messier 104 Outskirts",
-          cover: "https://images-assets.nasa.gov/image/PIA04215/PIA04215~medium.jpg",
-          pages: [
-            {
-              image: "https://images-assets.nasa.gov/image/PIA04215/PIA04215~large.jpg",
-              caption: "Bright galactic bulge and prominent dust ring — NASA",
-              paragraphs: [
-                "A brilliant central bulge framed by a sharp, dark ring of dust rose ahead like a cosmic wide-brimmed hat.",
-                "Around the outer halo orbited hundreds of dense globular clusters—ancient swarms of stars older than almost anything else in the neighborhood.",
-                "Aris locked onto a faint radio echo bouncing off the dust ring's inner edge."
-              ]
-            },
-            {
-              image: "",
-              caption: "",
-              paragraphs: [
-                "\"The echo is coming from a natural lensing zone,\" Aris explained. \"Dense dust and gravity are focusing a distant transmission straight toward our sensors.\"",
-                "Every clue brought them closer to the origin of the seven pulses."
-              ]
-            }
-          ]
-        },
-        {
-          number: 8,
-          title: "Shadow of the Horsehead",
-          setting: "Orion Dark Cloud",
-          cover: "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001435/GSFC_20171208_Archive_e001435~medium.jpg",
-          pages: [
-            {
-              image: "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001435/GSFC_20171208_Archive_e001435~large.jpg",
-              caption: "Dark interstellar dust silhouette against glowing emission gas — NASA",
-              paragraphs: [
-                "Against a backdrop of glowing crimson hydrogen, a sculpted column of dark dust stood out in sharp silhouette.",
-                "To optical cameras it looked like a shadow carved into light, but infrared scanners saw dense pockets of cold gas and organic molecules hiding within.",
-                "Elena guided the ship along the illuminated rim, keeping shields angled away from energetic radiation."
-              ]
-            },
-            {
-              image: "https://images-assets.nasa.gov/image/PIA13108/PIA13108~large.jpg",
-              caption: "Infrared view revealing hidden structures inside dark dust clouds — NASA",
-              paragraphs: [
-                "Deep inside the dark cloud, a tiny automated probe had parked in a quiet gravitational pocket.",
-                "When the Aethelgard's transponder pinged it, the probe flashed a sequence of coordinates pointing straight toward a ringed giant."
-              ]
-            }
-          ]
-        },
-        {
-          number: 9,
-          title: "The Helix Vault",
-          setting: "NGC 7293 Remnant",
-          cover: "https://images-assets.nasa.gov/image/PIA09178/PIA09178~medium.jpg",
-          pages: [
-            {
-              image: "https://images-assets.nasa.gov/image/PIA09178/PIA09178~large.jpg",
-              caption: "Expelled gas shells and radial knots around a central star — NASA",
-              paragraphs: [
-                "Surrounding a hot central remnant, concentric shells of glowing gas expanded outward like ripples on a pond.",
-                "Thousands of dense gas knots stretched away from the center, each one shaped by fierce stellar radiation.",
-                "Maya studied the symmetry of the outer ring. \"It's like a natural clock face in space.\""
-              ]
-            },
-            {
-              image: "",
-              caption: "",
-              paragraphs: [
-                "Using the angle of the brightest knot, the crew calibrated their star-tracker and locked onto the next leg of the journey.",
-                "The deeper they traveled, the clearer the ancient navigation logic became."
-              ]
-            }
-          ]
-        },
-        {
-          number: 10,
-          title: "Wings of Light",
-          setting: "NGC 6302 Outflow",
-          cover: "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002151/GSFC_20171208_Archive_e002151~medium.jpg",
-          pages: [
-            {
-              image: "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002151/GSFC_20171208_Archive_e002151~large.jpg",
-              caption: "Symmetric bipolar gas outflows stretching across space — NASA",
-              paragraphs: [
-                "Twin plumes of superheated gas arched outward in sweeping curves that resembled delicate cosmic wings.",
-                "Dust lanes cut across the narrow waist between the lobes, hiding the intense source driving the expansion.",
-                "Kenji eased thrusters to minimum as they passed the outer boundary of the ionized wind."
-              ]
-            },
-            {
-              image: "",
-              caption: "",
-              paragraphs: [
-                "\"Signal strength just jumped by twelve decibels,\" Aris announced, eyes fixed on the waveform display.",
-                "Whatever awaited at the next waypoint was broadcasting openly now."
-              ]
-            }
-          ]
-        },
-        {
-          number: 11,
-          title: "Rings of Ice and Dust",
-          setting: "Saturnian System",
-          cover: "https://images-assets.nasa.gov/image/PIA17172/PIA17172~medium.jpg",
-          pages: [
-            {
-              image: "https://images-assets.nasa.gov/image/PIA17172/PIA17172~large.jpg",
-              caption: "Backlit ring system and banded atmosphere of Saturn — NASA",
-              paragraphs: [
-                "Gliding past a colossal ringed planet, sunlight filtered through billions of ice particles and turned the rings into luminous bands of silver and gold.",
-                "Tiny moons orbited along the outer edges, herding ice grains into sharp ringlets and delicate waves.",
-                "Elena used the planet's gravity to bend the Aethelgard's course inward without spending extra propellant."
-              ]
-            },
-            {
-              image: "https://images-assets.nasa.gov/image/PIA14922/PIA14922~large.jpg",
-              caption: "Ring structures and gravitational wave patterns — NASA",
-              paragraphs: [
-                "Through the telescope bay, icy ridges stretched from horizon to horizon in quiet grandeur.",
-                "A second telemetry packet arrived from the inner system, confirming that the final relay was active."
-              ]
-            }
-          ]
-        },
-        {
-          number: 12,
-          title: "Storms of the Giant",
-          setting: "Jovian Cloud Deck",
-          cover: "https://images-assets.nasa.gov/image/PIA21974/PIA21974~medium.jpg",
-          pages: [
-            {
-              image: "https://images-assets.nasa.gov/image/PIA21974/PIA21974~large.jpg",
-              caption: "Swirling vortices and cloud bands across a giant planet — NASA",
-              paragraphs: [
-                "Beneath the ship, vast swirling storms churned through ammonia clouds in shades of cream, rust, and ochre.",
-                "Cyclones the size of continents spun inside turbulent jet streams, releasing bursts of radio static that crackled across the hull.",
-                "Maya monitored the magnetic shielding as they rode the outer edge of the planet's radiation belt."
-              ]
-            },
-            {
-              image: "https://images-assets.nasa.gov/image/PIA22946/PIA22946~large.jpg",
-              caption: "Detailed atmospheric eddies and turbulent bands — NASA",
-              paragraphs: [
-                "\"Shields holding steady at ninety-six percent,\" Maya called out.",
-                "With the slingshot complete, the Aethelgard pointed nose-first toward the inner rocky worlds."
-              ]
-            }
-          ]
-        },
-        {
-          number: 13,
-          title: "Canyons of Rust",
-          setting: "Martian Highlands",
-          cover: "https://images-assets.nasa.gov/image/PIA19808/PIA19808~medium.jpg",
-          pages: [
-            {
-              image: "https://images-assets.nasa.gov/image/PIA19808/PIA19808~large.jpg",
-              caption: "Rocky terrain and dusty horizon on Mars — NASA",
-              paragraphs: [
-                "Red dust drifted across layered sedimentary cliffs under a pale, butterscotch sky.",
-                "An automated surface beacon had been planted near an ancient river delta, waiting decades for a ship carrying the right decryption key.",
-                "Elena reviewed the geological scan on the bridge display—every stratum told the story of water long vanished."
-              ]
-            },
-            {
-              image: "https://images-assets.nasa.gov/image/PIA23378/PIA23378~large.jpg",
-              caption: "Surface ridges and eroded rock formations — NASA",
-              paragraphs: [
-                "The surface relay beamed its stored cache up to the Aethelgard in a tight laser burst.",
-                "Inside the packet was a final set of coordinates leading straight back toward home orbit."
-              ]
-            }
-          ]
-        },
-        {
-          number: 14,
-          title: "The Blue Marble",
-          setting: "Earth Orbital Approach",
-          cover: "https://images-assets.nasa.gov/image/as17-148-22727/as17-148-22727~medium.jpg",
-          pages: [
-            {
-              image: "https://images-assets.nasa.gov/image/as17-148-22727/as17-148-22727~large.jpg",
-              caption: "Full view of Earth's oceans, continents, and cloud systems — NASA",
-              paragraphs: [
-                "Swirling white cloud bands swept across deep blue oceans and sunlit continents as Earth filled the forward window.",
-                "After weeks among distant nebulae and gas giants, the sight of familiar coastlines made the entire bridge quiet.",
-                "Kenji began the orbital braking burn, lowering velocity smoothly into low Earth orbit."
-              ]
-            },
-            {
-              image: "https://images-assets.nasa.gov/image/iss065e000001/iss065e000001~large.jpg",
-              caption: "Orbital view of Earth's horizon and atmospheric limb — NASA",
-              paragraphs: [
-                "A thin blue line of atmosphere separated the living world from the airless dark beyond.",
-                "Every discovery out in the deep had made protecting that thin line feel even more urgent."
-              ]
-            }
-          ]
-        },
-        {
-          number: 15,
-          title: "Earthrise Again",
-          setting: "Lunar Orbit",
-          cover: "https://images-assets.nasa.gov/image/as08-14-2383/as08-14-2383~medium.jpg",
-          pages: [
-            {
-              image: "https://images-assets.nasa.gov/image/as08-14-2383/as08-14-2383~large.jpg",
-              caption: "Earth rising above the cratered lunar horizon — NASA",
-              paragraphs: [
-                "Rounding the grey, crater-scarred horizon of the Moon, the blue-and-white Earth rose slowly above the barren ridge.",
-                "Elena paused with her hand on the console, taking in the contrast between ancient lunar rock and living clouds.",
-                "Mission control's voice came through clear and crisp: \"Welcome back to cislunar space, Aethelgard.\""
-              ]
-            },
-            {
-              image: "https://images-assets.nasa.gov/image/as11-40-5903/as11-40-5903~large.jpg",
-              caption: "Lunar surface and orbital perspective — NASA",
-              paragraphs: [
-                "The crew logged every coordinate, spectrum, and relay frequency into the permanent archive.",
-                "What had started as a mysterious seven-pulse signal was now an open chart for future explorers."
-              ]
-            }
-          ]
-        },
-        {
-          number: 16,
-          title: "Adrift in the Void",
-          setting: "Orbital EVA Sector",
-          cover: "https://images-assets.nasa.gov/image/S84-27017/S84-27017~medium.jpg",
-          pages: [
-            {
-              image: "https://images-assets.nasa.gov/image/S84-27017/S84-27017~large.jpg",
-              caption: "Spacewalk operations in open orbit — NASA",
-              paragraphs: [
-                "Before docking at the orbital station, Kenji stepped outside on a final inspection walk to verify the deep-space antenna alignment.",
-                "In the quiet of orbit, sunlight struck the white suit and dark void with crisp, unforgiving contrast.",
-                "\"Latch is green and locked,\" Kenji radioed back to the bridge."
-              ]
-            },
-            {
-              image: "https://images-assets.nasa.gov/image/iss030e015472/iss030e015472~large.jpg",
-              caption: "Orbital view of spacecraft hardware and Earth below — NASA",
-              paragraphs: [
-                "With the external inspection complete, the Aethelgard drifted cleanly toward its station berth.",
-                "The physical journey was wrapping up, even as the scientific analysis was just beginning."
-              ]
-            }
-          ]
-        },
-        {
-          number: 17,
-          title: "Fire on the Sun",
-          setting: "Solar Observatory Archive",
-          cover: "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001430/GSFC_20171208_Archive_e001430~medium.jpg",
-          pages: [
-            {
-              image: "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001430/GSFC_20171208_Archive_e001430~large.jpg",
-              caption: "Solar corona and magnetic plasma activity — NASA",
-              paragraphs: [
-                "Back aboard the station, Aris cross-referenced the seven-pulse timing against solar magnetic storms recorded by heliophysics observatories.",
-                "Bright loops of plasma arched high above the solar surface as magnetic field lines snapped and reconnected.",
-                "\"Look at the correlation,\" Aris said, pointing to the overlay. \"The relay network adjusts its pulse timing whenever solar wind density spikes.\""
-              ]
-            },
-            {
-              image: "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000393/GSFC_20171208_Archive_e000393~large.jpg",
-              caption: "Ultraviolet solar observation showing active regions — NASA",
-              paragraphs: [
-                "Even across light-years, the beacons were tuned to read cosmic weather and keep their signal clean."
-              ]
-            }
-          ]
-        },
-        {
-          number: 18,
-          title: "Veils of Cygnus",
-          setting: "Supernova Remnant",
-          cover: "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000682/GSFC_20171208_Archive_e000682~medium.jpg",
-          pages: [
-            {
-              image: "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000682/GSFC_20171208_Archive_e000682~large.jpg",
-              caption: "Delicate filaments of an ancient supernova remnant — NASA",
-              paragraphs: [
-                "Delicate ribbons of glowing gas traced the expanding shockwave of a star that had exploded thousands of years ago.",
-                "Heavy elements forged in that blast—carbon, oxygen, iron—were now drifting outward to seed future planets and life.",
-                "Maya smiled at the telemetry readout. \"Everything we're made of started inside places like this.\""
-              ]
-            },
-            {
-              image: "https://images-assets.nasa.gov/image/PIA12110/PIA12110~large.jpg",
-              caption: "Wide-field view of glowing filaments and starlight — NASA",
-              paragraphs: [
-                "The shockwave's lace-like filaments stretched across the screen like silver threads on dark silk."
-              ]
-            }
-          ]
-        },
-        {
-          number: 19,
-          title: "The Dark Ring",
-          setting: "Supermassive Core Data",
-          cover: "https://images-assets.nasa.gov/image/PIA23122/PIA23122~medium.jpg",
-          pages: [
-            {
-              image: "https://images-assets.nasa.gov/image/PIA23122/PIA23122~large.jpg",
-              caption: "Glowing ring of emission surrounding a supermassive black hole shadow — NASA",
-              paragraphs: [
-                "At the center of massive galaxies sit gravitational giants whose bent light forms a glowing ring around a central shadow.",
-                "The crew studied the reconstructed ring image alongside the ancient data from the broken ring station.",
-                "\"Gravity shapes everything,\" Elena said. \"It holds galaxies together, bends starlight, and anchors ancient beacons in the dark.\""
-              ]
-            },
-            {
-              image: "https://images-assets.nasa.gov/image/PIA16695/PIA16695~large.jpg",
-              caption: "Energetic jet streaming from a galactic core — NASA",
-              paragraphs: [
-                "From the core, a narrow beam of high-energy particles shot thousands of light-years into intergalactic space."
-              ]
-            }
-          ]
-        },
-        {
-          number: 20,
-          title: "The Deep Field Horizon",
-          setting: "James Webb Deep Field",
-          cover: "https://images-assets.nasa.gov/image/weic2208a/weic2208a~medium.jpg",
-          pages: [
-            {
-              image: "https://images-assets.nasa.gov/image/weic2208a/weic2208a~large.jpg",
-              caption: "James Webb Space Telescope deep field packed with distant galaxies — NASA/ESA/CSA",
-              paragraphs: [
-                "On the final evening of their debriefing, the crew pulled up the deep-field image on the main wall display.",
-                "Scattered across the frame were thousands of galaxies—spirals, ellipses, and faint arcs bent by gravitational lenses—each one holding billions of stars.",
-                "Elena looked at the seven-pulse log one last time. The universe wasn't empty or silent; it was full of light waiting for curious minds to follow the signal."
-              ]
-            },
-            {
-              image: "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001933/GSFC_20171208_Archive_e001933~large.jpg",
-              caption: "Deep-space galaxy survey revealing ancient light — NASA",
-              paragraphs: [
-                "\"Ready when you are, Commander,\" Kenji said as the next flight plan loaded onto the screen.",
-                "Elena hit engage, and the horizon opened wide once again."
-              ]
-            }
-          ]
-        }
-      ]
-    };
-    // =========================================================================
+    const NASA_FALLBACK = "https://images-assets.nasa.gov/image/weic2208a/weic2208a~large.jpg";
 
-    const homeBrand = document.getElementById("homeBrand");
-    const readStartBtn = document.getElementById("readStartBtn");
-    const tocView = document.getElementById("tocView");
-    const ebookView = document.getElementById("ebookView");
-    const readerControls = document.getElementById("readerControls");
-    const chapterGrid = document.getElementById("chapterGrid");
+    const CHAPTER_TEMPLATES = [
+      ["The Seven-Pulse Signal", "Kepler-186f", "GSFC_20171208_Archive_e000842", "Eagle Nebula dust columns"],
+      ["Ghosts in the Nebula", "Orion Cloud", "PIA08653", "Orion star-forming filaments"],
+      ["The Broken Ring", "Megastructure Rim", "GSFC_20171208_Archive_e001465", "Ionized outflows in deep space"],
+      ["Carina's Ridge", "NGC 3324", "carina_nebula", "Carina Nebula cosmic cliffs"],
+      ["The Spiral Map", "Andromeda Halo", "PIA04921", "Ultraviolet spiral arms of M31"],
+      ["Whirlpool Wake", "Messier 51", "GSFC_20171208_Archive_e001885", "Interacting spiral galaxy"],
+      ["The Sombrero Rim", "Messier 104", "PIA04215", "Sombrero galaxy dust ring"],
+      ["Horsehead Shadow", "Orion Dark Cloud", "GSFC_20171208_Archive_e001435", "Dark dust silhouette"],
+      ["The Helix Vault", "NGC 7293", "PIA09178", "Helix Nebula gas shells"],
+      ["Wings of Light", "NGC 6302", "GSFC_20171208_Archive_e002151", "Bipolar planetary nebula"],
+      ["Rings of Ice", "Saturn System", "PIA17172", "Backlit rings of Saturn"],
+      ["Storms of the Giant", "Jovian Orbit", "PIA21974", "Atmospheric vortices"],
+      ["Canyons of Rust", "Mars Highlands", "PIA19808", "Martian rocky horizon"],
+      ["The Blue Marble", "Earth Approach", "as17-148-22727", "Apollo 17 view of Earth"],
+      ["Earthrise Again", "Lunar Orbit", "as08-14-2383", "Earth rising over the Moon"],
+      ["Adrift in the Void", "EVA Sector", "S84-27017", "Orbital spacewalk"],
+      ["Fire on the Sun", "Corona Array", "GSFC_20171208_Archive_e001430", "Solar plasma loops"],
+      ["Veils of Cygnus", "Remnant Rim", "GSFC_20171208_Archive_e000682", "Supernova filaments"],
+      ["The Dark Ring", "Core Telemetry", "PIA23122", "Black hole emission ring"],
+      ["Deep Field Horizon", "JWST Sector", "weic2208a", "Deep-field galaxies"]
+    ];
+
+    const BOOK_CHAPTERS = CHAPTER_TEMPLATES.map(([title, place, nasaId, cap], i) => {
+      const ch = i + 1;
+      const imgUrl = `https://images-assets.nasa.gov/image/${nasaId}/${nasaId}~large.jpg`;
+      return {
+        ch,
+        title,
+        place,
+        imgUrl,
+        cap: `${cap} — NASA Image Library`,
+        leftParas: [
+          `On the bridge of the Aethelgard, the seven-pulse beacon refused to fade as the ship entered ${place}. Commander Elena Vance checked the phase lock while starlight cut thin silver lines across the consoles.`,
+          `"Every relay we pass echoes the same interval," Dr. Aris Thorne said, zooming into the spectral trace. "It isn't an accident of physics—it's a breadcrumb trail left for anyone willing to follow it."`
+        ],
+        rightParas: [
+          `Maya Lin routed auxiliary power to the forward sensors as dust motes drifted past the viewport. Beneath the quiet hum of the life-support scrubbers, the hull vibrated with a faint harmonic answer.`,
+          `Kenji Sato logged the coordinate shift in the ship's chronometer and eased the throttle forward. Whatever waited beyond ${place} had already noticed their arrival.`,
+          `Chapter ${ch} closed with the beacon burning steady on the display—one more page turned toward the edge of the known map.`
+        ]
+      };
+    });
+
+    let current = 0;
+    let speaking = false;
+
+    const bookEl = document.getElementById("bookEl");
+    const leftPage = document.getElementById("leftPage");
+    const rightPage = document.getElementById("rightPage");
     const chapterSelect = document.getElementById("chapterSelect");
+    const tocList = document.getElementById("tocList");
+    const spreadLabel = document.getElementById("spreadLabel");
+    const prevSpreadBtn = document.getElementById("prevSpreadBtn");
+    const nextSpreadBtn = document.getElementById("nextSpreadBtn");
+    const ttsBtn = document.getElementById("ttsBtn");
+    const tocDrawer = document.getElementById("tocDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
 
-    const chapterMeta = document.getElementById("chapterMeta");
-    const pageCounterTop = document.getElementById("pageCounterTop");
-    const chapterTitleEl = document.getElementById("chapterTitleEl");
-    const pageMediaEl = document.getElementById("pageMediaEl");
-    const pageProseEl = document.getElementById("pageProseEl");
-    const pageIndicatorBottom = document.getElementById("pageIndicatorBottom");
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      speaking = false;
+      ttsBtn.textContent = "🔊 Read Aloud";
+    }
 
-    const prevPageBtn = document.getElementById("prevPageBtn");
-    const nextPageBtn = document.getElementById("nextPageBtn");
-    const tocBtn = document.getElementById("tocBtn");
-    const footerPrevPage = document.getElementById("footerPrevPage");
-    const footerNextPage = document.getElementById("footerNextPage");
-    const footerPrevChapter = document.getElementById("footerPrevChapter");
-    const footerNextChapter = document.getElementById("footerNextChapter");
+    function render(dir = 0) {
+      stopSpeech();
+      const item = BOOK_CHAPTERS[current];
+      const pageLeftNum = current * 2 + 1;
+      const pageRightNum = current * 2 + 2;
 
-    let chIdx = 0;
-    let pgIdx = 0;
+      if (dir !== 0) {
+        bookEl.classList.add(dir > 0 ? "turning-next" : "turning-prev");
+        setTimeout(() => bookEl.classList.remove("turning-next", "turning-prev"), 260);
+      }
 
-    function buildTOC() {
-      document.title = `${EBOOK.title} — 20-Chapter E-Book`;
-      document.getElementById("bookTitle").textContent = EBOOK.title;
-      chapterGrid.innerHTML = "";
-      chapterSelect.innerHTML = "";
-
-      EBOOK.chapters.forEach((ch, idx) => {
-        const opt = document.createElement("option");
-        opt.value = idx;
-        opt.textContent = `Ch. ${ch.number}: ${ch.title}`;
-        chapterSelect.appendChild(opt);
-
-        const card = document.createElement("div");
-        card.className = "card";
-        card.addEventListener("click", () => openPage(idx, 0));
-
-        card.innerHTML = `
-          <div class="cover-box">
-            <span class="ch-num">Ch. ${ch.number}</span>
-            <img src="${ch.cover}" alt="Chapter ${ch.number} Cover" loading="lazy" />
+      leftPage.innerHTML = `
+        <div>
+          <div class="running-head">
+            <span>Space Horizon</span>
+            <span>${item.place}</span>
           </div>
-          <div class="card-info">
-            <div class="card-title">${ch.title}</div>
-            <div class="card-sub">${ch.setting} • ${ch.pages.length} pages</div>
+          <div class="chapter-label">Chapter ${item.ch}</div>
+          <h1 class="chapter-title">${item.title}</h1>
+          <figure class="plate">
+            <img src="${item.imgUrl}" alt="${item.cap}" onerror="this.onerror=null;this.src='${NASA_FALLBACK}';" />
+            <figcaption class="plate-cap">${item.cap}</figcaption>
+          </figure>
+          <div class="prose">
+            ${item.leftParas.map((p) => `<p>${p}</p>`).join("")}
           </div>
-        `;
-        chapterGrid.appendChild(card);
+        </div>
+        <div class="page-footer">
+          <span>Left Leaf</span>
+          <span>${pageLeftNum}</span>
+        </div>
+      `;
+
+      rightPage.innerHTML = `
+        <div>
+          <div class="running-head">
+            <span>Chapter ${item.ch}: ${item.title}</span>
+            <span>Log ${String(item.ch).padStart(2, "0")}</span>
+          </div>
+          <div class="prose">
+            ${item.rightParas.map((p) => `<p>${p}</p>`).join("")}
+          </div>
+        </div>
+        <div class="page-footer">
+          <span>${pageRightNum}</span>
+          <span>Right Leaf</span>
+        </div>
+      `;
+
+      chapterSelect.value = current;
+      spreadLabel.textContent = `Chapter ${item.ch} / ${BOOK_CHAPTERS.length}`;
+      prevSpreadBtn.disabled = current === 0;
+      nextSpreadBtn.disabled = current === BOOK_CHAPTERS.length - 1;
+
+      [...tocList.children].forEach((el, idx) => {
+        el.classList.toggle("active", idx === current);
       });
     }
 
-    function showTOC() {
-      tocView.style.display = "block";
-      ebookView.classList.remove("active");
-      readerControls.style.display = "none";
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    function openDrawer(open) {
+      tocDrawer.classList.toggle("open", open);
+      drawerBackdrop.classList.toggle("open", open);
     }
 
-    function openPage(chapterIndex, pageIndex) {
-      chIdx = Math.max(0, Math.min(chapterIndex, EBOOK.chapters.length - 1));
-      const chapter = EBOOK.chapters[chIdx];
-      pgIdx = Math.max(0, Math.min(pageIndex, chapter.pages.length - 1));
-      const page = chapter.pages[pgIdx];
+    BOOK_CHAPTERS.forEach((item, idx) => {
+      const opt = document.createElement("option");
+      opt.value = idx;
+      opt.textContent = `Ch. ${item.ch} — ${item.title}`;
+      chapterSelect.appendChild(opt);
 
-      tocView.style.display = "none";
-      ebookView.classList.add("active");
-      readerControls.style.display = "flex";
-      chapterSelect.value = chIdx;
-
-      chapterMeta.textContent = `Chapter ${chapter.number} of ${EBOOK.chapters.length} • ${chapter.setting}`;
-      pageCounterTop.textContent = `Page ${pgIdx + 1} of ${chapter.pages.length}`;
-      chapterTitleEl.textContent = `Chapter ${chapter.number}: ${chapter.title}`;
-      pageIndicatorBottom.textContent = `Ch. ${chapter.number} — Page ${pgIdx + 1}/${chapter.pages.length}`;
-
-      if (page.image) {
-        pageMediaEl.innerHTML = `
-          <figure class="scene-figure">
-            <img src="${page.image}" alt="${page.caption || chapter.title}" loading="lazy" />
-            ${page.caption ? `<figcaption>${page.caption}</figcaption>` : ""}
-          </figure>
-        `;
-      } else {
-        pageMediaEl.innerHTML = "";
-      }
-
-      pageProseEl.innerHTML = page.paragraphs.map((p) => `<p>${p}</p>`).join("");
-
-      const hasPrevPage = chIdx > 0 || pgIdx > 0;
-      const hasNextPage = chIdx < EBOOK.chapters.length - 1 || pgIdx < chapter.pages.length - 1;
-
-      prevPageBtn.disabled = !hasPrevPage;
-      footerPrevPage.disabled = !hasPrevPage;
-      nextPageBtn.disabled = !hasNextPage;
-      footerNextPage.disabled = !hasNextPage;
-
-      footerPrevChapter.disabled = chIdx === 0;
-      footerNextChapter.disabled = chIdx === EBOOK.chapters.length - 1;
-
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function stepPage(delta) {
-      const chapter = EBOOK.chapters[chIdx];
-      const targetPg = pgIdx + delta;
-      if (targetPg >= 0 && targetPg < chapter.pages.length) {
-        openPage(chIdx, targetPg);
-      } else if (delta > 0 && chIdx < EBOOK.chapters.length - 1) {
-        openPage(chIdx + 1, 0);
-      } else if (delta < 0 && chIdx > 0) {
-        const prevCh = EBOOK.chapters[chIdx - 1];
-        openPage(chIdx - 1, prevCh.pages.length - 1);
-      }
-    }
-
-    homeBrand.addEventListener("click", showTOC);
-    tocBtn.addEventListener("click", showTOC);
-    readStartBtn.addEventListener("click", () => openPage(0, 0));
-    chapterSelect.addEventListener("change", (e) => openPage(Number(e.target.value), 0));
-
-    prevPageBtn.addEventListener("click", () => stepPage(-1));
-    nextPageBtn.addEventListener("click", () => stepPage(1));
-    footerPrevPage.addEventListener("click", () => stepPage(-1));
-    footerNextPage.addEventListener("click", () => stepPage(1));
-    footerPrevChapter.addEventListener("click", () => openPage(chIdx - 1, 0));
-    footerNextChapter.addEventListener("click", () => openPage(chIdx + 1, 0));
-
-    document.addEventListener("keydown", (e) => {
-      if (!ebookView.classList.contains("active")) return;
-      if (e.key === "ArrowLeft") stepPage(-1);
-      if (e.key === "ArrowRight") stepPage(1);
+      const btn = document.createElement("button");
+      btn.className = "toc-item";
+      btn.innerHTML = `<strong>Ch. ${item.ch}: ${item.title}</strong><small>${item.place}</small>`;
+      btn.addEventListener("click", () => {
+        current = idx;
+        render(0);
+        openDrawer(false);
+      });
+      tocList.appendChild(btn);
     });
 
-    buildTOC();
+    prevSpreadBtn.addEventListener("click", () => {
+      if (current > 0) { current -= 1; render(-1); }
+    });
+    nextSpreadBtn.addEventListener("click", () => {
+      if (current < BOOK_CHAPTERS.length - 1) { current += 1; render(1); }
+    });
+    chapterSelect.addEventListener("change", (e) => {
+      current = Number(e.target.value);
+      render(0);
+    });
+
+    document.getElementById("tocOpenBtn").addEventListener("click", () => openDrawer(true));
+    document.getElementById("tocCloseBtn").addEventListener("click", () => openDrawer(false));
+    drawerBackdrop.addEventListener("click", () => openDrawer(false));
+
+    ttsBtn.addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) return;
+      if (speaking) { stopSpeech(); return; }
+      const item = BOOK_CHAPTERS[current];
+      const text = `Chapter ${item.ch}. ${item.title}. ${item.leftParas.join(" ")} ${item.rightParas.join(" ")}`;
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.onend = stopSpeech;
+      speaking = true;
+      ttsBtn.textContent = "⏹ Stop Audio";
+      window.speechSynthesis.speak(utter);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" && current < BOOK_CHAPTERS.length - 1) {
+        current += 1; render(1);
+      } else if (e.key === "ArrowLeft" && current > 0) {
+        current -= 1; render(-1);
+      }
+    });
+
+    render(0);
   </script>
 </body>
 </html>
