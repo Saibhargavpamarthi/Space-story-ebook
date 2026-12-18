@@ -1,102 +1,135 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-mode="dark" data-accent="indigo">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Starlight Stowaway — 100-Page Open Book</title>
+  <title>The Starlight Stowaway — 100-Page Foldable E-Book</title>
   <style>
-    :root {
-      --bg-base: #060912;
-      --ch-tint-1: rgba(96, 132, 255, 0.32);
-      --ch-tint-2: rgba(168, 100, 255, 0.24);
+    /* ============== ACCENT PALETTES ============== */
+    :root, [data-accent="indigo"] {
       --accent: #7c9cff;
-      --accent-2: #b07cff;
-      --glass: rgba(10, 14, 24, 0.78);
-      --glass-border: rgba(255, 255, 255, 0.18);
-      --paper-l: #f7f2e8;
-      --paper-r: #fcf9f2;
+      --accent-2: #a970ff;
+      --glow: rgba(124, 156, 255, 0.34);
+    }
+    [data-accent="cyan"] {
+      --accent: #22d3ee;
+      --accent-2: #34d399;
+      --glow: rgba(34, 211, 238, 0.34);
+    }
+    [data-accent="gold"] {
+      --accent: #fbbf24;
+      --accent-2: #f97316;
+      --glow: rgba(251, 191, 36, 0.32);
+    }
+    [data-accent="rose"] {
+      --accent: #f472b6;
+      --accent-2: #c084fc;
+      --glow: rgba(244, 114, 182, 0.34);
+    }
+
+    /* ============== DARK & PAPER THEME MODES ============== */
+    [data-mode="dark"] {
+      --bg: #05070d;
+      --bar-bg: rgba(12, 16, 28, 0.82);
+      --bar-border: rgba(255, 255, 255, 0.16);
+      --bar-text: #eef2ff;
+      --cover-shell: linear-gradient(160deg, #1b2438 0%, #0b0f19 55%, #161e30 100%);
+      --paper-edge-1: #1e2638;
+      --paper-edge-2: #121826;
+      --leaf-l: linear-gradient(90deg, #0d1220 0%, #141c30 16%, #111728 100%);
+      --leaf-r: linear-gradient(270deg, #0f1524 0%, #161f35 16%, #12192b 100%);
+      --ink: #eef2ff;
+      --ink-muted: #98a8cc;
+      --rule: rgba(255, 255, 255, 0.12);
+      --qa-bg: rgba(124, 156, 255, 0.12);
+      --qa-ink: #dbe6ff;
+    }
+
+    [data-mode="light"] {
+      --bg: #0d111a;
+      --bar-bg: rgba(15, 20, 32, 0.86);
+      --bar-border: rgba(255, 255, 255, 0.18);
+      --bar-text: #f3f6ff;
+      --cover-shell: linear-gradient(160deg, #1f55a6 0%, #103266 55%, #0c254d 100%);
+      --paper-edge-1: #d6cfc0;
+      --paper-edge-2: #c2b9a7;
+      --leaf-l: linear-gradient(90deg, #ece5d6 0%, #f8f3e8 16%, #efe8da 100%);
+      --leaf-r: linear-gradient(270deg, #f3ede0 0%, #fcf9f2 16%, #f1eadc 100%);
       --ink: #1b202b;
-      --ink-muted: #5a6375;
-      --ribbon: #e11d48;
-      --font-sz: 1rem;
+      --ink-muted: #5b6476;
+      --rule: rgba(27, 32, 43, 0.14);
+      --qa-bg: rgba(29, 78, 216, 0.08);
+      --qa-ink: #1e293b;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
-      background: var(--bg-base);
-      color: #f3f6ff;
+      background: var(--bg);
+      color: var(--bar-text);
       font-family: "Georgia", "Palatino Linotype", serif;
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
-      position: relative;
     }
 
-    /* Fullscreen Per-Chapter Dynamic Background */
+    /* Per-chapter dynamic blurred background */
     .bg-image {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      background-size: cover;
-      background-position: center;
-      filter: blur(10px) saturate(135%) brightness(0.45);
-      transform: scale(1.08);
-      transition: background-image 0.6s ease;
+      position: fixed; inset: 0; z-index: 0;
+      background-size: cover; background-position: center;
+      filter: blur(10px) saturate(135%) brightness(0.4);
+      transform: scale(1.07);
+      transition: background-image 0.55s ease;
       pointer-events: none;
     }
-
     .bg-tint {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
+      position: fixed; inset: 0; z-index: 1;
       background:
-        radial-gradient(circle at 18% 20%, var(--ch-tint-1) 0%, transparent 45%),
-        radial-gradient(circle at 82% 80%, var(--ch-tint-2) 0%, transparent 48%),
-        radial-gradient(circle at 50% 50%, rgba(4, 6, 12, 0.18) 0%, rgba(4, 6, 12, 0.85) 100%);
-      transition: background 0.6s ease;
+        radial-gradient(circle at 18% 22%, var(--ch-c1, rgba(96,132,255,0.34)) 0%, transparent 45%),
+        radial-gradient(circle at 82% 78%, var(--ch-c2, rgba(168,100,255,0.26)) 0%, transparent 48%),
+        radial-gradient(circle at 50% 50%, rgba(4,6,12,0.16) 0%, rgba(4,6,12,0.86) 100%);
       pointer-events: none;
     }
 
-    /* Progress Bar */
+    /* Top Reading Progress */
     .progress-track {
       position: fixed; top: 0; left: 0; right: 0; height: 3px;
       background: rgba(255,255,255,0.1); z-index: 120;
     }
     .progress-fill {
-      height: 100%; width: 1%;
+      height: 100%; width: 2%;
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
       transition: width 0.25s ease;
     }
 
-    /* Top Control Bar */
+    /* Toolbar */
     .topbar {
       position: sticky; top: 0; z-index: 60;
-      background: var(--glass);
+      background: var(--bar-bg);
       backdrop-filter: blur(20px) saturate(160%);
       -webkit-backdrop-filter: blur(20px) saturate(160%);
-      border-bottom: 1px solid var(--glass-border);
-      padding: 0.55rem 0.95rem;
+      border-bottom: 1px solid var(--bar-border);
+      padding: 0.55rem 0.9rem;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 0.45rem;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    .group { display: flex; align-items: center; gap: 0.38rem; flex-wrap: wrap; }
+    .group { display: flex; align-items: center; gap: 0.36rem; flex-wrap: wrap; }
     .brand {
-      font-weight: 700; font-size: 0.95rem; letter-spacing: 0.02em;
+      font-weight: 700; font-size: 0.95rem;
       background: linear-gradient(90deg, #fff, var(--accent));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      margin-right: 0.25rem;
+      margin-right: 0.2rem;
     }
 
     button, select {
       background: rgba(255,255,255,0.08);
-      color: #f4f7ff;
-      border: 1px solid var(--glass-border);
+      color: var(--bar-text);
+      border: 1px solid var(--bar-border);
       border-radius: 7px;
-      padding: 0.36rem 0.65rem;
-      font-size: 0.79rem;
+      padding: 0.35rem 0.62rem;
+      font-size: 0.78rem;
       cursor: pointer;
       transition: all 0.16s ease;
     }
@@ -107,183 +140,178 @@
     button:disabled { opacity: 0.35; cursor: not-allowed; }
     button.active-pill {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #060912; border-color: transparent; font-weight: 700;
+      color: #05070d; border-color: transparent; font-weight: 700;
     }
 
-    /* Stage */
+    .swatch {
+      width: 19px; height: 19px; border-radius: 50%; padding: 0;
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+    .swatch[data-a="indigo"] { background: linear-gradient(135deg,#7c9cff,#a970ff); }
+    .swatch[data-a="cyan"]   { background: linear-gradient(135deg,#22d3ee,#34d399); }
+    .swatch[data-a="gold"]   { background: linear-gradient(135deg,#fbbf24,#f97316); }
+    .swatch[data-a="rose"]   { background: linear-gradient(135deg,#f472b6,#c084fc); }
+
+    /* Apple Duo Side-Scrolling Track */
     .stage {
       position: relative; z-index: 2; flex: 1;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 1.4rem 0.85rem 2.2rem;
+      padding: 1.1rem 0 1.8rem;
+    }
+
+    .duo-scroller {
+      width: 100%;
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
       perspective: 2200px;
     }
+    .duo-scroller::-webkit-scrollbar { display: none; }
 
-    /* Hardcover Blue Binding Frame (inspired by open book sketch) */
-    .book-cover-frame {
+    .spread-slot {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 1rem 1.8rem;
+    }
+
+    /* Hardcover Book Frame */
+    .book-frame {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1080px;
       padding: 12px 16px 18px;
       border-radius: 16px;
-      background: linear-gradient(180deg, #1b4f9c 0%, #103266 60%, #0b2247 100%);
-      border: 1px solid rgba(255,255,255,0.22);
+      background: var(--cover-shell);
+      border: 1px solid rgba(255,255,255,0.2);
       box-shadow:
-        0 30px 70px rgba(0, 0, 0, 0.78),
-        0 0 38px var(--ch-tint-1),
-        inset 0 2px 0 rgba(255,255,255,0.22);
+        0 28px 65px rgba(0,0,0,0.75),
+        0 0 36px var(--glow),
+        inset 0 1px 0 rgba(255,255,255,0.22);
       position: relative;
-      transition: max-width 0.3s ease;
+      transition: transform 0.35s cubic-bezier(.22,.61,.36,1), max-width 0.25s ease;
     }
-    .book-cover-frame.single-mode { max-width: 590px; }
+    .book-frame.single-mode { max-width: 580px; }
 
-    /* Stacked Paper Edges on Left & Right */
+    /* Open 2-Page Book with Stacked Edges */
     .open-book {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      min-height: 600px;
+      min-height: 575px;
       position: relative;
       border-radius: 8px;
-      background: #e5dfd2;
-      box-shadow:
-        -6px 6px 0 #d6cfc0,
-        -11px 10px 0 #c5bdac,
-        6px 6px 0 #d6cfc0,
-        11px 10px 0 #c5bdac;
       overflow: hidden;
-      transform-style: preserve-3d;
-      transition: transform 0.35s ease;
+      box-shadow:
+        -6px 5px 0 var(--paper-edge-1),
+        -11px 9px 0 var(--paper-edge-2),
+        6px 5px 0 var(--paper-edge-1),
+        11px 9px 0 var(--paper-edge-2);
     }
     .open-book.single-mode {
       grid-template-columns: 1fr;
-      box-shadow: 0 8px 0 #d6cfc0, 0 14px 0 #c5bdac;
+      box-shadow: 0 7px 0 var(--paper-edge-1), 0 13px 0 var(--paper-edge-2);
     }
 
-    /* Curved Center Spine Crease */
+    /* Foldable Apple Duo Center Hinge */
     .open-book::after {
       content: "";
-      position: absolute;
-      top: 0; bottom: 0; left: 50%;
-      width: 34px;
-      transform: translateX(-50%);
+      position: absolute; top: 0; bottom: 0; left: 50%;
+      width: 30px; transform: translateX(-50%);
       background: linear-gradient(
         90deg,
         rgba(0,0,0,0) 0%,
-        rgba(0,0,0,0.16) 35%,
-        rgba(0,0,0,0.34) 50%,
-        rgba(0,0,0,0.16) 65%,
+        rgba(0,0,0,0.26) 35%,
+        rgba(0,0,0,0.52) 49%,
+        rgba(255,255,255,0.16) 52%,
+        rgba(0,0,0,0.28) 68%,
         rgba(0,0,0,0) 100%
       );
-      pointer-events: none;
-      z-index: 6;
+      pointer-events: none; z-index: 6;
     }
     .open-book.single-mode::after { display: none; }
 
-    /* Red Bookmark Ribbon tucked at bottom of Right Page */
+    /* Red Bookmark Ribbon */
     .ribbon {
-      position: absolute;
-      bottom: -20px;
-      right: 68px;
-      width: 24px;
-      height: 46px;
-      background: linear-gradient(180deg, #f43f5e 0%, var(--ribbon) 100%);
-      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
-      box-shadow: 0 6px 14px rgba(0,0,0,0.5);
-      z-index: 10;
-      cursor: pointer;
-      border: none;
-      padding: 0;
-      transition: transform 0.2s ease;
-    }
-    .ribbon:hover { transform: translateY(3px); }
-
-    .open-book.flip-next .leaf-right {
-      transform: rotateY(-15deg);
-      transform-origin: left center;
-    }
-    .open-book.flip-prev .leaf-left {
-      transform: rotateY(15deg);
-      transform-origin: right center;
+      position: absolute; bottom: -18px; right: 62px;
+      width: 22px; height: 42px;
+      background: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.5);
+      border: none; padding: 0; z-index: 9;
     }
 
     .leaf {
-      padding: 1.9rem 2.2rem 1.7rem;
+      padding: 1.7rem 2rem 1.45rem;
       color: var(--ink);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      display: flex; flex-direction: column; justify-content: space-between;
       position: relative;
-      transition: transform 0.32s cubic-bezier(.22,.61,.36,1);
     }
-    .leaf-left {
-      background: linear-gradient(90deg, #ede6d8 0%, var(--paper-l) 16%, #ece5d6 100%);
-    }
-    .leaf-right {
-      background: linear-gradient(270deg, #f4efe4 0%, var(--paper-r) 16%, #f0eadc 100%);
-    }
+    .leaf-left { background: var(--leaf-l); }
+    .leaf-right { background: var(--leaf-r); }
 
     .running-head {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase;
+      font-size: 0.69rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase;
       color: var(--ink-muted);
-      border-bottom: 1px solid rgba(27,32,43,0.14);
-      padding-bottom: 0.4rem; margin-bottom: 0.9rem;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.36rem; margin-bottom: 0.85rem;
       display: flex; justify-content: space-between; gap: 0.5rem;
     }
 
     .ch-kicker {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.74rem; font-weight: 700; letter-spacing: 0.13em;
-      text-transform: uppercase; color: #1d4ed8; margin-bottom: 0.18rem;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.13em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.16rem;
     }
-    .ch-title {
-      font-size: 1.5rem; line-height: 1.2; color: #0f172a; margin-bottom: 0.75rem;
-    }
+    .ch-title { font-size: 1.42rem; line-height: 1.2; color: var(--ink); margin-bottom: 0.7rem; }
 
     .plate {
       border-radius: 8px; overflow: hidden;
-      border: 1px solid rgba(15,23,42,0.18);
-      background: #0a0e17;
-      margin-bottom: 0.85rem;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+      border: 1px solid var(--rule);
+      background: #080b12;
+      margin-bottom: 0.8rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.28);
     }
-    .plate img {
-      width: 100%; height: 210px; object-fit: cover; display: block;
-    }
+    .plate img { width: 100%; height: 195px; object-fit: cover; display: block; }
     .plate-cap {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.71rem; color: #d8e2f5;
-      background: #141a28; padding: 0.38rem 0.65rem;
+      font-size: 0.7rem; color: #d8e2f5;
+      background: #121826; padding: 0.35rem 0.6rem;
     }
 
     .prose p {
-      font-size: var(--font-sz);
+      font-size: var(--font-sz, 0.98rem);
       line-height: 1.72;
-      margin-bottom: 0.85rem;
-      color: #1f2532;
+      margin-bottom: 0.8rem;
+      color: var(--ink);
     }
     .prose p.dropcap::first-letter {
-      float: left; font-size: 2.75rem; line-height: 0.88;
-      padding-right: 0.42rem; padding-top: 0.1rem;
-      font-weight: 700; color: #1d4ed8;
+      float: left; font-size: 2.6rem; line-height: 0.88;
+      padding-right: 0.4rem; padding-top: 0.08rem;
+      font-weight: 700; color: var(--accent);
     }
 
     .qa-box {
-      margin-top: 0.6rem;
-      background: rgba(29, 78, 216, 0.08);
-      border-left: 3px solid #1d4ed8;
+      margin-top: 0.55rem;
+      background: var(--qa-bg);
+      border-left: 3px solid var(--accent);
       border-radius: 0 6px 6px 0;
-      padding: 0.55rem 0.8rem;
+      padding: 0.5rem 0.75rem;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.8rem;
-      color: #1e293b;
-      line-height: 1.48;
+      font-size: 0.78rem;
+      color: var(--qa-ink);
+      line-height: 1.46;
     }
-    .qa-box strong { color: #1d4ed8; }
 
     .leaf-foot {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.75rem; color: var(--ink-muted);
-      border-top: 1px solid rgba(27,32,43,0.12);
-      padding-top: 0.42rem; margin-top: 0.7rem;
+      font-size: 0.73rem; color: var(--ink-muted);
+      border-top: 1px solid var(--rule);
+      padding-top: 0.4rem; margin-top: 0.65rem;
       display: flex; justify-content: space-between;
     }
 
@@ -291,28 +319,27 @@
     .cover-panel {
       height: 100%; display: flex; flex-direction: column;
       align-items: center; justify-content: center; text-align: center;
-      gap: 0.9rem; padding: 1.2rem 0.8rem;
+      gap: 0.85rem; padding: 1rem 0.6rem;
     }
     .cover-img {
-      width: 100%; max-height: 270px; object-fit: cover;
-      border-radius: 10px; border: 2px solid #1d4ed8;
-      box-shadow: 0 14px 28px rgba(0,0,0,0.28);
+      width: 100%; max-height: 255px; object-fit: cover;
+      border-radius: 10px; border: 2px solid var(--accent);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.45);
     }
-    .cover-title { font-size: 2rem; color: #0f172a; line-height: 1.15; }
+    .cover-title { font-size: 1.9rem; color: var(--ink); line-height: 1.15; }
     .cover-sub {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 0.88rem; color: #475569; max-width: 360px; line-height: 1.5;
+      font-size: 0.86rem; color: var(--ink-muted); max-width: 340px; line-height: 1.5;
     }
 
     /* Bottom Nav */
     .nav-bar {
-      margin-top: 1.5rem;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 0.55rem; padding: 0 1rem;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     .nav-info {
-      font-size: 0.86rem; color: #eef2ff; min-width: 155px; text-align: center;
-      text-shadow: 0 2px 6px rgba(0,0,0,0.85);
+      font-size: 0.84rem; color: #eef2ff; min-width: 165px; text-align: center;
     }
 
     /* Drawer */
@@ -323,9 +350,8 @@
     .backdrop.open { display: block; }
     .drawer {
       position: fixed; top: 0; left: 0; bottom: 0;
-      width: min(355px, 90vw);
-      background: #0f1422;
-      border-right: 1px solid var(--glass-border);
+      width: min(350px, 90vw);
+      background: #0f1422; border-right: 1px solid var(--bar-border);
       z-index: 90; transform: translateX(-100%);
       transition: transform 0.22s ease;
       display: flex; flex-direction: column;
@@ -333,21 +359,20 @@
     }
     .drawer.open { transform: translateX(0); }
     .drawer-head {
-      padding: 0.9rem 1rem; border-bottom: 1px solid var(--glass-border);
+      padding: 0.9rem 1rem; border-bottom: 1px solid var(--bar-border);
       display: flex; justify-content: space-between; align-items: center; font-weight: 700;
     }
     .toc-list {
-      overflow-y: auto; padding: 0.55rem; display: flex; flex-direction: column; gap: 0.28rem;
+      overflow-y: auto; padding: 0.55rem; display: flex; flex-direction: column; gap: 0.26rem;
     }
-    .toc-btn { text-align: left; display: flex; flex-direction: column; gap: 0.1rem; padding: 0.55rem 0.7rem; }
+    .toc-btn { text-align: left; display: flex; flex-direction: column; gap: 0.1rem; padding: 0.52rem 0.68rem; }
     .toc-btn small { color: #9aa7c4; font-size: 0.72rem; }
     .toc-btn.active { border-color: var(--accent); background: rgba(124,156,255,0.18); }
 
-    @media (max-width: 820px) {
-      .open-book { grid-template-columns: 1fr; min-height: auto; }
-      .open-book::after { display: none; }
-      .ribbon { right: 24px; }
-      .leaf { padding: 1.3rem 1.15rem; }
+    @media (max-width: 780px) {
+      .leaf { padding: 1.25rem 1.05rem; }
+      .open-book:not(.single-mode) { min-height: 460px; }
+      .plate img { height: 155px; }
     }
   </style>
 </head>
@@ -365,13 +390,18 @@
     </div>
 
     <div class="group">
+      <button id="themeToggleBtn" type="button">🌙 Dark</button>
       <button id="modeDualBtn" type="button" class="active-pill">2-Page Book</button>
       <button id="modeSingleBtn" type="button">1-Page</button>
-      <button id="qaToggleBtn" type="button" class="active-pill">💡 Page Q&amp;A</button>
-      <button id="fullscreenBtn" type="button">⛶ Fullscreen</button>
-      <button id="fontDownBtn" type="button" title="Smaller text">A−</button>
-      <button id="fontUpBtn" type="button" title="Larger text">A+</button>
+      <button id="qaToggleBtn" type="button" class="active-pill">💡 Q&amp;A</button>
+      <button id="fullscreenBtn" type="button">⛶ Full</button>
+      <button id="fontDownBtn" type="button">A−</button>
+      <button id="fontUpBtn" type="button">A+</button>
       <button id="ttsBtn" type="button">🔊 Read</button>
+      <button class="swatch" type="button" data-a="indigo" title="Indigo"></button>
+      <button class="swatch" type="button" data-a="cyan" title="Cyan"></button>
+      <button class="swatch" type="button" data-a="gold" title="Gold"></button>
+      <button class="swatch" type="button" data-a="rose" title="Rose"></button>
     </div>
   </header>
 
@@ -385,13 +415,8 @@
   </aside>
 
   <main class="stage">
-    <div class="book-cover-frame" id="bookFrame">
-      <article class="open-book" id="openBook">
-        <section class="leaf leaf-left" id="leftLeaf"></section>
-        <section class="leaf leaf-right" id="rightLeaf"></section>
-      </article>
-      <button class="ribbon" id="bookmarkRibbon" type="button" title="Saved Bookmark — Click to jump to your bookmarked page"></button>
-    </div>
+    <!-- Swipeable / Side-Scrolling Apple Duo Track -->
+    <section class="duo-scroller" id="duoScroller" aria-label="Foldable E-Book Pages"></section>
 
     <div class="nav-bar">
       <button id="firstBtn" type="button">⏮ Cover</button>
@@ -405,244 +430,87 @@
   <script>
     const NASA_FALLBACK = "https://images-assets.nasa.gov/image/weic2208a/weic2208a~large.jpg";
 
-    // Unique per-chapter background colors + NASA IDs + Story Q&A answers
     const CHAPTER_META = [
-      {
-        title: "The Seven-Pulse Signal", place: "Kepler-186f Outpost", nasa: "GSFC_20171208_Archive_e000842",
-        c1: "rgba(96, 132, 255, 0.38)", c2: "rgba(16, 185, 129, 0.25)", cap: "Eagle Nebula dust columns",
-        q: "Why did the signal stand out from natural pulsars?",
-        a: "It repeated seven sharp pulses every 3.4 seconds with exact spacing and zero wind drift—pointing to an artificial relay."
-      },
-      {
-        title: "Ghosts in the Nebula", place: "Orion Cloud", nasa: "PIA08653",
-        c1: "rgba(244, 63, 94, 0.36)", c2: "rgba(139, 92, 246, 0.28)", cap: "Orion star-forming filaments",
-        q: "What did Dr. Thorne detect inside the shock front?",
-        a: "A fractured metallic hull drifting inside the ionized cloud, still blinking with one amber docking light."
-      },
-      {
-        title: "The Shattered Ring", place: "Derelict Megastructure", nasa: "GSFC_20171208_Archive_e001465",
-        c1: "rgba(251, 146, 60, 0.36)", c2: "rgba(59, 130, 246, 0.26)", cap: "Cosmic gas outflows",
-        q: "What were the thick conduits inside the ring carrying?",
-        a: "Maya's scanner showed they channeled gravitational waves rather than standard electrical current."
-      },
-      {
-        title: "Carina's Cosmic Cliffs", place: "NGC 3324", nasa: "carina_nebula",
-        c1: "rgba(245, 158, 11, 0.4)", c2: "rgba(220, 38, 38, 0.24)", cap: "Carina Nebula dust cliffs",
-        q: "Why did the crew pause beneath the amber cliffs?",
-        a: "To harvest heavy isotopes for the deep-jump capacitors before the ultraviolet radiation front shifted."
-      },
-      {
-        title: "The Spiral Map", place: "Andromeda Halo", nasa: "PIA04921",
-        c1: "rgba(56, 189, 248, 0.36)", c2: "rgba(99, 102, 241, 0.3)", cap: "Andromeda spiral arms",
-        q: "How did the ancient star map still align after millennia?",
-        a: "Its builders compensated for stellar drift across generations using a chain of outer-arm repeaters."
-      },
-      {
-        title: "Whirlpool Wake", place: "Messier 51", nasa: "GSFC_20171208_Archive_e001885",
-        c1: "rgba(129, 140, 248, 0.38)", c2: "rgba(236, 72, 153, 0.26)", cap: "Interacting spiral galaxy",
-        q: "What caused the glowing bridges of stars?",
-        a: "Tidal gravity between twin interacting galaxies pulled long streams of stars across deep space."
-      },
-      {
-        title: "The Sombrero Rim", place: "Messier 104", nasa: "PIA04215",
-        c1: "rgba(234, 179, 8, 0.34)", c2: "rgba(100, 116, 139, 0.3)", cap: "Sombrero Galaxy dust ring",
-        q: "How did the dust lane boost the incoming signal?",
-        a: "Gravity and dust acted together like a natural parabolic dish, focusing radio echoes straight at the bow."
-      },
-      {
-        title: "Shadow of the Horsehead", place: "Orion Dark Cloud", nasa: "GSFC_20171208_Archive_e001435",
-        c1: "rgba(225, 29, 72, 0.38)", c2: "rgba(30, 41, 59, 0.45)", cap: "Dark dust silhouette",
-        q: "What tool revealed the hidden probe inside the dark dust?",
-        a: "Infrared imaging peeled back the opaque dust silhouette and exposed a calm gravitational pocket."
-      },
-      {
-        title: "The Helix Vault", place: "NGC 7293", nasa: "PIA09178",
-        c1: "rgba(20, 184, 166, 0.38)", c2: "rgba(249, 115, 22, 0.28)", cap: "Helix Nebula gas shells",
-        q: "Why did Maya call the nebula a natural clock face?",
-        a: "Radial cometary knots pointed straight outward from the central white dwarf, giving precise angular bearings."
-      },
-      {
-        title: "Wings of Light", place: "NGC 6302", nasa: "GSFC_20171208_Archive_e002151",
-        c1: "rgba(192, 132, 252, 0.38)", c2: "rgba(244, 114, 182, 0.3)", cap: "Symmetric bipolar nebula",
-        q: "What happened to signal strength near the narrow waist?",
-        a: "Telemetry jumped by +12 dB, confirming the next beacon relay waited just beyond the bipolar wing."
-      },
-      {
-        title: "Rings of Ice", place: "Saturn System", nasa: "PIA17172",
-        c1: "rgba(217, 177, 108, 0.36)", c2: "rgba(71, 85, 105, 0.32)", cap: "Backlit rings of Saturn",
-        q: "How did Kenji conserve propellant near Saturn?",
-        a: "He flew a gravity-assist slingshot through the shadow plane, bending course inward without burning reserve fuel."
-      },
-      {
-        title: "Storms of the Giant", place: "Jovian Orbit", nasa: "PIA21974",
-        c1: "rgba(234, 88, 12, 0.36)", c2: "rgba(14, 165, 233, 0.24)", cap: "Swirling Jovian storms",
-        q: "What threatened the hull during the Jovian pass?",
-        a: "Turbulent radiation belts and radio static bursts tested the ship's magnetic shields at 96% load."
-      },
-      {
-        title: "Canyons of Rust", place: "Martian Highlands", nasa: "PIA19808",
-        c1: "rgba(194, 65, 12, 0.4)", c2: "rgba(120, 53, 15, 0.32)", cap: "Martian rocky horizon",
-        q: "What did the surface beacon near the dried delta transmit?",
-        a: "A tight optical laser burst containing the final decryption key linking every clue back to Earth orbit."
-      },
-      {
-        title: "The Blue Marble", place: "Earth Approach", nasa: "as17-148-22727",
-        c1: "rgba(37, 99, 235, 0.42)", c2: "rgba(6, 182, 212, 0.28)", cap: "Apollo 17 view of Earth",
-        q: "How did the crew feel seeing Earth again?",
-        a: "After months among vast nebulae, the sight of swirling cloud bands over blue oceans brought quiet gratitude to the bridge."
-      },
-      {
-        title: "Earthrise Again", place: "Lunar Orbit", nasa: "as08-14-2383",
-        c1: "rgba(148, 163, 184, 0.36)", c2: "rgba(37, 99, 235, 0.32)", cap: "Earth rising over the Moon",
-        q: "What milestone occurred in lunar orbit?",
-        a: "Clean cislunar communications resumed and the entire seven-pulse archive was logged for future crews."
-      },
-      {
-        title: "Adrift in the Void", place: "EVA Sector", nasa: "S84-27017",
-        c1: "rgba(59, 130, 246, 0.34)", c2: "rgba(15, 23, 42, 0.55)", cap: "Orbital spacewalk",
-        q: "Why did Kenji conduct an EVA before docking?",
-        a: "To manually inspect the deep-space antenna housing and confirm every locking latch showed green."
-      },
-      {
-        title: "Fire on the Sun", place: "Solar Array", nasa: "GSFC_20171208_Archive_e001430",
-        c1: "rgba(251, 191, 36, 0.42)", c2: "rgba(239, 68, 68, 0.3)", cap: "Solar plasma loops",
-        q: "What pattern did Aris find in the solar storm data?",
-        a: "The beacon subtly adjusted its pulse timing whenever solar wind density spiked so the signal stayed clean."
-      },
-      {
-        title: "Veils of Cygnus", place: "Supernova Remnant", nasa: "GSFC_20171208_Archive_e000682",
-        c1: "rgba(6, 182, 212, 0.36)", c2: "rgba(244, 63, 94, 0.28)", cap: "Supernova filaments",
-        q: "Why are supernova remnants vital to planets?",
-        a: "They scatter carbon, oxygen, and iron forged inside dying stars to seed future rocky worlds and life."
-      },
-      {
-        title: "The Dark Ring", place: "Core Telemetry", nasa: "PIA23122",
-        c1: "rgba(245, 158, 11, 0.4)", c2: "rgba(17, 24, 39, 0.65)", cap: "Black hole emission ring",
-        q: "What matched the ancient crystal vault's predictions?",
-        a: "The fiery photon ring around the black hole shadow aligned down to the micro-arcsecond."
-      },
-      {
-        title: "The Endless Horizon", place: "Webb Deep Field", nasa: "weic2208a",
-        c1: "rgba(139, 92, 246, 0.4)", c2: "rgba(251, 191, 36, 0.26)", cap: "Deep-field galaxies",
-        q: "What happens at the end of Chapter 20?",
-        a: "With the deep-field map complete, Commander Vance approves Expedition Two and opens the next frontier."
-      }
+      { title: "The Seven-Pulse Signal", place: "Kepler-186f Outpost", nasa: "GSFC_20171208_Archive_e000842", c1: "rgba(96,132,255,0.38)", c2: "rgba(16,185,129,0.24)", cap: "Eagle Nebula dust columns", q: "Why did the signal stand out?", a: "Seven sharp pulses every 3.4 seconds with zero wind drift indicated an artificial relay." },
+      { title: "Ghosts in the Nebula", place: "Orion Cloud", nasa: "PIA08653", c1: "rgba(244,63,94,0.36)", c2: "rgba(139,92,246,0.28)", cap: "Orion star-forming filaments", q: "What did Dr. Thorne spot?", a: "A fractured metallic hull blinking with one amber docking light inside the shock front." },
+      { title: "The Shattered Ring", place: "Derelict Megastructure", nasa: "GSFC_20171208_Archive_e001465", c1: "rgba(251,146,60,0.36)", c2: "rgba(59,130,246,0.26)", cap: "Cosmic gas outflows", q: "What ran through the conduits?", a: "Maya detected gravitational waves rather than standard electrical current." },
+      { title: "Carina's Cosmic Cliffs", place: "NGC 3324", nasa: "carina_nebula", c1: "rgba(245,158,11,0.4)", c2: "rgba(220,38,38,0.24)", cap: "Carina Nebula dust cliffs", q: "Why did the crew pause here?", a: "To harvest heavy isotopes for deep-jump capacitors before radiation shifted." },
+      { title: "The Spiral Map", place: "Andromeda Halo", nasa: "PIA04921", c1: "rgba(56,189,248,0.36)", c2: "rgba(99,102,241,0.3)", cap: "Andromeda spiral arms", q: "Why did the old map still align?", a: "Its builders compensated for stellar drift across generations using outer-arm repeaters." },
+      { title: "Whirlpool Wake", place: "Messier 51", nasa: "GSFC_20171208_Archive_e001885", c1: "rgba(129,140,248,0.38)", c2: "rgba(236,72,153,0.26)", cap: "Interacting spiral galaxy", q: "What formed the star bridges?", a: "Tidal gravity between twin interacting galaxies pulled long streams of stars." },
+      { title: "The Sombrero Rim", place: "Messier 104", nasa: "PIA04215", c1: "rgba(234,179,8,0.34)", c2: "rgba(100,116,139,0.3)", cap: "Sombrero Galaxy dust ring", q: "How did the dust lane help?", a: "Gravity and dust acted like a parabolic dish, focusing radio echoes at the bow." },
+      { title: "Shadow of the Horsehead", place: "Orion Dark Cloud", nasa: "GSFC_20171208_Archive_e001435", c1: "rgba(225,29,72,0.38)", c2: "rgba(30,41,59,0.45)", cap: "Dark dust silhouette", q: "How did they locate the probe?", a: "Infrared optics saw through opaque dust into a calm gravitational eddy." },
+      { title: "The Helix Vault", place: "NGC 7293", nasa: "PIA09178", c1: "rgba(20,184,166,0.38)", c2: "rgba(249,115,22,0.28)", cap: "Helix Nebula gas shells", q: "Why call it a clock face?", a: "Radial knots pointed straight outward from the central white dwarf for exact bearings." },
+      { title: "Wings of Light", place: "NGC 6302", nasa: "GSFC_20171208_Archive_e002151", c1: "rgba(192,132,252,0.38)", c2: "rgba(244,114,182,0.3)", cap: "Symmetric bipolar nebula", q: "What changed near the waist?", a: "Signal strength jumped +12 dB, confirming the next relay lay just beyond." },
+      { title: "Rings of Ice", place: "Saturn System", nasa: "PIA17172", c1: "rgba(217,177,108,0.36)", c2: "rgba(71,85,105,0.32)", cap: "Backlit rings of Saturn", q: "How was fuel conserved?", a: "Kenji flew a gravity-assist slingshot through Saturn's shadow plane." },
+      { title: "Storms of the Giant", place: "Jovian Orbit", nasa: "PIA21974", c1: "rgba(234,88,12,0.36)", c2: "rgba(14,165,233,0.24)", cap: "Swirling Jovian storms", q: "What tested the shields?", a: "Turbulent radiation belts and radio static pushed magnetic shields to 96%." },
+      { title: "Canyons of Rust", place: "Martian Highlands", nasa: "PIA19808", c1: "rgba(194,65,12,0.4)", c2: "rgba(120,53,15,0.32)", cap: "Martian rocky horizon", q: "What did the Mars relay send?", a: "A tight laser burst holding the final decryption key linking clues to Earth orbit." },
+      { title: "The Blue Marble", place: "Earth Approach", nasa: "as17-148-22727", c1: "rgba(37,99,235,0.42)", c2: "rgba(6,182,212,0.28)", cap: "Apollo 17 view of Earth", q: "What mood filled the bridge?", a: "Quiet gratitude seeing swirling white clouds over blue oceans again." },
+      { title: "Earthrise Again", place: "Lunar Orbit", nasa: "as08-14-2383", c1: "rgba(148,163,184,0.36)", c2: "rgba(37,99,235,0.32)", cap: "Earth rising over the Moon", q: "What happened in lunar orbit?", a: "Clean cislunar comms resumed and the full archive was logged for future crews." },
+      { title: "Adrift in the Void", place: "EVA Sector", nasa: "S84-27017", c1: "rgba(59,130,246,0.34)", c2: "rgba(15,23,42,0.55)", cap: "Orbital spacewalk", q: "Why run the EVA?", a: "Kenji inspected the antenna housing to confirm every latch showed green." },
+      { title: "Fire on the Sun", place: "Solar Array", nasa: "GSFC_20171208_Archive_e001430", c1: "rgba(251,191,36,0.42)", c2: "rgba(239,68,68,0.3)", cap: "Solar plasma loops", q: "What pattern emerged?", a: "Pulse timing shifted gently with solar wind spikes to stay readable." },
+      { title: "Veils of Cygnus", place: "Supernova Remnant", nasa: "GSFC_20171208_Archive_e000682", c1: "rgba(6,182,212,0.36)", c2: "rgba(244,63,94,0.28)", cap: "Supernova filaments", q: "Why do remnants matter?", a: "They scatter carbon, oxygen, and iron to seed new planets and life." },
+      { title: "The Dark Ring", place: "Core Telemetry", nasa: "PIA23122", c1: "rgba(245,158,11,0.4)", c2: "rgba(17,24,39,0.65)", cap: "Black hole emission ring", q: "What matched the vault?", a: "The fiery photon ring around the black hole shadow aligned to the micro-arcsecond." },
+      { title: "The Endless Horizon", place: "Webb Deep Field", nasa: "weic2208a", c1: "rgba(139,92,246,0.4)", c2: "rgba(251,191,36,0.26)", cap: "Deep-field galaxies", q: "How does the book close?", a: "Elena approves Expedition Two, opening the next deep-field frontier." }
     ];
 
-    function nasaUrlFor(nasaId) {
-      return `https://images-assets.nasa.gov/image/${nasaId}/${nasaId}~large.jpg`;
-    }
+    const nasaUrlFor = (id) => `https://images-assets.nasa.gov/image/${id}/${id}~large.jpg`;
+    const imgFallback = (id) => `if(!this.dataset.f){this.dataset.f=1;this.src='${nasaUrlFor(id)}';}else{this.onerror=null;this.src='${NASA_FALLBACK}';}`;
 
-    function imgFallback(nasaId) {
-      const url = nasaUrlFor(nasaId);
-      return `if(!this.dataset.f){this.dataset.f=1;this.src='${url}';}else{this.onerror=null;this.src='${NASA_FALLBACK}';}`;
-    }
-
-    // Build 102 Leaves: Front Cover (0) + 100 Full Story Pages (1..100) + Back Cover (101)
-    const PAGES = [];
-    PAGES.push({ type: "front", label: "Front Cover", ch: 0, meta: CHAPTER_META[0] });
-
+    // Build 102 Leaves: Front Cover (0) + 100 Story Pages (1..100) + Back Cover (101)
+    const PAGES = [{ type: "front", label: "Front Cover", ch: 0, meta: CHAPTER_META[0] }];
     CHAPTER_META.forEach((meta, idx) => {
       const ch = idx + 1;
       for (let p = 1; p <= 5; p++) {
-        const globalPage = idx * 5 + p;
-        const pageTexts = [
-          [
-            `The Aethelgard drifted silently into ${meta.place} as starlight spilled across the curved cockpit glass. On the primary scope, the seven-pulse beacon held a crisp 3.4-second cadence, slicing cleanly through background dust and cosmic noise.`,
-            `Commander Elena Vance leaned forward, tracing the vector line against the etched chart recovered from the outer rim. "Every station along this path was built by someone who expected us to look closely," she said.`
-          ],
-          [
-            `Dr. Aris Thorne magnified the secondary waveform and pointed to tiny harmonic dips buried between the main pulses. Rather than random interference, the dips formed a compressed coordinate packet synced to local gravity.`,
-            `"Look at how steady the phase lock stays even inside dense gas," Aris noted, copying the spectrum into the ship's permanent log. "This isn't a distress cry—it's a highway marker."`
-          ],
-          [
-            `Two decks below, engineer Maya Lin tightened the seals on the auxiliary power bus and watched thermal gauges settle in the green. Faint harmonic vibrations hummed softly through the titanium decking whenever the beacon pinged.`,
-            `She balanced the forward shield draw against the long-range optical array so every camera stayed razor-sharp while moving through shifting radiation.`
-          ],
-          [
-            `Through the viewport, the sheer scale of ${meta.cap.toLowerCase()} filled the frame with luminous depth. Helmsman Kenji Sato tapped the attitude thrusters in gentle bursts, holding the vessel dead-center along the quietest corridor.`,
-            `"Trajectory holds clear for the next leg," Kenji reported, logging the updated drift numbers alongside Page ${globalPage}.`
-          ],
-          [
-            `As Chapter ${ch} drew toward its close, the crew gathered briefly on the bridge to verify the newly decrypted telemetry. Piece by piece, the isolated clues across the galaxy were snapping into a single grand architecture.`,
-            `With sensors bright and the seven-pulse echo fading behind the stern, Elena gave the nod to advance—turning cleanly toward the next page of the unknown.`
-          ]
+        const pageNum = idx * 5 + p;
+        const beats = [
+          [`The Aethelgard slipped into ${meta.place} as starlight washed over the cockpit glass. On the primary scope, the seven-pulse beacon kept a crisp 3.4-second cadence through cosmic dust.`,
+           `Commander Elena Vance traced the vector against the etched rim chart. "Every station along this path expects us to look closely."`],
+          [`Dr. Aris Thorne zoomed into the secondary waveform and spotted harmonic dips tucked beneath each main pulse—a compressed coordinate packet synced to local gravity.`,
+           `"Look how steady the phase lock stays inside dense gas," Aris said. "This isn't a distress call—it's a highway marker."`],
+          [`Engineer Maya Lin checked the auxiliary power bus as thermal gauges settled green. Faint vibrations hummed through the titanium deck whenever the beacon pinged.`,
+           `She balanced forward shield draw against the optical array so every lens stayed crisp inside shifting radiation.`],
+          [`Outside the viewport, ${meta.cap.toLowerCase()} filled the frame with luminous depth. Helmsman Kenji Sato tapped attitude thrusters in gentle bursts along the quietest corridor.`,
+           `"Trajectory holds clear for the next jump," Kenji reported, logging the drift numbers for Page ${pageNum}.`],
+          [`As Chapter ${ch} closed, the crew gathered on the bridge to verify newly decrypted telemetry. Piece by piece, distant clues snapped into one vast galactic map.`,
+           `With sensors bright, Elena nodded forward—turning cleanly toward the next page of the unknown.`]
         ];
-
-        PAGES.push({
-          type: "story",
-          ch,
-          chPage: p,
-          pageNum: globalPage,
-          meta,
-          showImage: p === 1 || p === 4,
-          showQA: p === 5,
-          paragraphs: pageTexts[p - 1]
-        });
+        PAGES.push({ type: "story", ch, chPage: p, pageNum, meta, showImage: p === 1 || p === 4, showQA: p === 5, paragraphs: beats[p - 1] });
       }
     });
-
     PAGES.push({ type: "back", label: "Back Cover", ch: 21, meta: CHAPTER_META[19] });
 
     let mode = "dual";
-    let cursor = Number(localStorage.getItem("starlight_cursor") || 0);
-    let savedBookmark = Number(localStorage.getItem("starlight_bookmark") || 0);
-    if (Number.isNaN(cursor) || cursor < 0 || cursor >= PAGES.length) cursor = 0;
     let showQA = true;
-    let fontSize = 1;
+    let fontSize = 0.98;
     let speaking = false;
+    let currentSlot = 0;
 
     const bgImage = document.getElementById("bgImage");
-    const bookFrame = document.getElementById("bookFrame");
-    const openBook = document.getElementById("openBook");
-    const leftLeaf = document.getElementById("leftLeaf");
-    const rightLeaf = document.getElementById("rightLeaf");
+    const duoScroller = document.getElementById("duoScroller");
     const navInfo = document.getElementById("navInfo");
     const progressFill = document.getElementById("progressFill");
     const chapterSelect = document.getElementById("chapterSelect");
     const tocList = document.getElementById("tocList");
     const prevBtn = document.getElementById("prevBtn");
     const nextBtn = document.getElementById("nextBtn");
-    const ttsBtn = document.getElementById("ttsBtn");
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
     const modeDualBtn = document.getElementById("modeDualBtn");
     const modeSingleBtn = document.getElementById("modeSingleBtn");
     const qaToggleBtn = document.getElementById("qaToggleBtn");
     const fullscreenBtn = document.getElementById("fullscreenBtn");
-    const bookmarkRibbon = document.getElementById("bookmarkRibbon");
+    const ttsBtn = document.getElementById("ttsBtn");
     const drawer = document.getElementById("drawer");
     const backdrop = document.getElementById("backdrop");
 
-    function applyChapterTheme(item) {
-      const m = item.meta || CHAPTER_META[0];
-      document.documentElement.style.setProperty("--ch-tint-1", m.c1);
-      document.documentElement.style.setProperty("--ch-tint-2", m.c2);
-
-      const nasaUrl = nasaUrlFor(m.nasa);
-      const localPath = item.type === "front" ? "images/ch1.png"
-        : item.type === "back" ? "images/ch20.png"
-        : `images/ch${item.ch}.png`;
-
-      const probe = new Image();
-      probe.onload = () => { bgImage.style.backgroundImage = `url("${localPath}")`; };
-      probe.onerror = () => { bgImage.style.backgroundImage = `url("${nasaUrl}")`; };
-      probe.src = localPath;
-    }
-
-    function stopSpeech() {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      speaking = false;
-      ttsBtn.textContent = "🔊 Read";
-    }
-
     function renderLeafHTML(item) {
-      if (!item) return `<div class="cover-panel"><p class="cover-sub">End of book.</p></div>`;
+      if (!item) return `<div class="cover-panel"><p class="cover-sub">End of edition.</p></div>`;
       if (item.type === "front") {
         return `
           <div class="cover-panel">
-            <span class="ch-kicker">Illustrated Sci-Fi Edition</span>
+            <span class="ch-kicker">Foldable Sci-Fi Edition</span>
             <h1 class="cover-title">The Starlight Stowaway</h1>
             <img class="cover-img" src="images/ch1.png" alt="Front Cover" onerror="${imgFallback(CHAPTER_META[0].nasa)}" />
-            <p class="cover-sub">100 Full Story Pages • 20 Chapters<br>Follow the crew of the <em>Aethelgard</em> across the cosmic beacon.</p>
+            <p class="cover-sub">100 Full Pages • 20 Chapters<br>Swipe sideways or use arrows to turn the Apple Duo spreads.</p>
           </div>
           <div class="leaf-foot"><span>Front Cover</span><span>2026 Edition</span></div>
         `;
@@ -653,7 +521,7 @@
             <span class="ch-kicker">Back Cover</span>
             <h2 class="cover-title">Beyond the Horizon</h2>
             <img class="cover-img" src="images/ch20.png" alt="Back Cover" onerror="${imgFallback(CHAPTER_META[19].nasa)}" />
-            <p class="cover-sub">Thank you for completing all 100 pages of <em>The Starlight Stowaway</em>. Tap <strong>Cover</strong> to begin again.</p>
+            <p class="cover-sub">You finished all 100 pages of <em>The Starlight Stowaway</em>. Tap <strong>Cover</strong> to read again.</p>
           </div>
           <div class="leaf-foot"><span>Back Cover</span><span>Finis</span></div>
         `;
@@ -667,163 +535,187 @@
           ${item.chPage === 1 ? `<div class="ch-kicker">Chapter ${item.ch}</div><h2 class="ch-title">${item.meta.title}</h2>` : ""}
           ${item.showImage ? `
             <figure class="plate">
-              <img src="images/ch${item.ch}.png" alt="${item.meta.cap}" onerror="${imgFallback(item.meta.nasa)}" />
+              <img src="images/ch${item.ch}.png" alt="${item.meta.cap}" loading="lazy" onerror="${imgFallback(item.meta.nasa)}" />
               <figcaption class="plate-cap">${item.meta.cap}</figcaption>
             </figure>
           ` : ""}
           <div class="prose">
             ${item.paragraphs.map((p, i) => `<p class="${item.chPage === 1 && i === 0 ? "dropcap" : ""}">${p}</p>`).join("")}
           </div>
-          ${showQA && item.showQA ? `
-            <div class="qa-box">
-              <strong>Page ${item.pageNum} Q&amp;A:</strong> ${item.meta.q}<br>
-              <strong>Answer:</strong> ${item.meta.a}
-            </div>
-          ` : ""}
+          ${showQA && item.showQA ? `<div class="qa-box"><strong>Q:</strong> ${item.meta.q}<br><strong>A:</strong> ${item.meta.a}</div>` : ""}
         </div>
         <div class="leaf-foot">
-          <span>${item.chPage === 1 ? "Chapter Opening" : `Part ${item.chPage} of 5`}</span>
+          <span>${item.chPage === 1 ? "Opening" : `Part ${item.chPage}/5`}</span>
           <span>Page ${item.pageNum} / 100</span>
         </div>
       `;
     }
 
-    function render(dir = 0) {
-      stopSpeech();
-      localStorage.setItem("starlight_cursor", String(cursor));
-
-      const isDual = mode === "dual";
-      bookFrame.classList.toggle("single-mode", !isDual);
-      openBook.classList.toggle("single-mode", !isDual);
-
-      if (dir !== 0) {
-        const cls = dir > 0 ? "flip-next" : "flip-prev";
-        openBook.classList.add(cls);
-        setTimeout(() => openBook.classList.remove(cls), 260);
-      }
-
-      if (isDual) {
-        if (cursor % 2 === 1 && cursor > 0 && cursor < PAGES.length - 1) cursor -= 1;
-        const leftItem = PAGES[cursor];
-        const rightItem = PAGES[cursor + 1] || null;
-        leftLeaf.innerHTML = renderLeafHTML(leftItem);
-        rightLeaf.style.display = "flex";
-        rightLeaf.innerHTML = renderLeafHTML(rightItem);
-        applyChapterTheme(leftItem);
-
-        if (leftItem.type === "front") navInfo.textContent = "Cover & Page 1";
-        else if (leftItem.type === "back") navInfo.textContent = "Back Cover";
-        else navInfo.textContent = `Pages ${leftItem.pageNum}${rightItem && rightItem.type === "story" ? "–" + rightItem.pageNum : ""} / 100`;
-
-        prevBtn.disabled = cursor <= 0;
-        nextBtn.disabled = cursor + 2 >= PAGES.length;
+    let SLOTS = [];
+    function buildTrack() {
+      SLOTS = [];
+      if (mode === "dual") {
+        for (let i = 0; i < PAGES.length; i += 2) {
+          SLOTS.push([PAGES[i], PAGES[i + 1] || null]);
+        }
       } else {
-        const item = PAGES[cursor];
-        leftLeaf.innerHTML = renderLeafHTML(item);
-        rightLeaf.style.display = "none";
-        applyChapterTheme(item);
-        navInfo.textContent = item.type === "story" ? `Page ${item.pageNum} / 100` : item.label;
-        prevBtn.disabled = cursor <= 0;
-        nextBtn.disabled = cursor >= PAGES.length - 1;
+        for (let i = 0; i < PAGES.length; i++) {
+          SLOTS.push([PAGES[i]]);
+        }
       }
 
-      const pct = Math.max(1, Math.round((cursor / (PAGES.length - 1)) * 100));
-      progressFill.style.width = `${pct}%`;
-      chapterSelect.value = String(PAGES[cursor].ch);
+      duoScroller.innerHTML = SLOTS.map((pair, idx) => {
+        const isDual = mode === "dual";
+        const rightHtml = isDual ? `<section class="leaf leaf-right">${renderLeafHTML(pair[1])}</section>` : "";
+        return `
+          <div class="spread-slot" data-slot="${idx}">
+            <div class="book-frame ${isDual ? "" : "single-mode"}">
+              <article class="open-book ${isDual ? "" : "single-mode"}">
+                <section class="leaf leaf-left">${renderLeafHTML(pair[0])}</section>
+                ${rightHtml}
+              </article>
+              <button class="ribbon" type="button" title="Save bookmark here" onclick="saveBookmark(${idx})"></button>
+            </div>
+          </div>
+        `;
+      }).join("");
 
-      [...tocList.children].forEach((b) => {
-        b.classList.toggle("active", Number(b.dataset.ch) === PAGES[cursor].ch);
-      });
+      updateStatus(Math.min(currentSlot, SLOTS.length - 1));
     }
 
+    window.saveBookmark = function(idx) {
+      localStorage.setItem("starlight_bookmark_slot", String(idx));
+      navInfo.textContent = "🔖 Bookmark saved!";
+      setTimeout(() => updateStatus(idx), 900);
+    };
+
+    function applyChapterBg(item) {
+      if (!item || !item.meta) return;
+      document.documentElement.style.setProperty("--ch-c1", item.meta.c1);
+      document.documentElement.style.setProperty("--ch-c2", item.meta.c2);
+      const localPath = item.type === "front" ? "images/ch1.png" : item.type === "back" ? "images/ch20.png" : `images/ch${item.ch}.png`;
+      const probe = new Image();
+      probe.onload = () => { bgImage.style.backgroundImage = `url("${localPath}")`; };
+      probe.onerror = () => { bgImage.style.backgroundImage = `url("${nasaUrlFor(item.meta.nasa)}")`; };
+      probe.src = localPath;
+    }
+
+    function updateStatus(slotIdx) {
+      currentSlot = Math.max(0, Math.min(slotIdx, SLOTS.length - 1));
+      const pair = SLOTS[currentSlot];
+      const leftItem = pair[0];
+      const rightItem = pair[1] || null;
+      applyChapterBg(leftItem);
+
+      if (leftItem.type === "front") navInfo.textContent = mode === "dual" ? "Cover & Page 1" : "Front Cover";
+      else if (leftItem.type === "back") navInfo.textContent = "Back Cover";
+      else if (mode === "dual" && rightItem && rightItem.type === "story") navInfo.textContent = `Pages ${leftItem.pageNum}–${rightItem.pageNum} / 100`;
+      else navInfo.textContent = `Page ${leftItem.pageNum} / 100`;
+
+      prevBtn.disabled = currentSlot <= 0;
+      nextBtn.disabled = currentSlot >= SLOTS.length - 1;
+      progressFill.style.width = `${Math.max(2, Math.round((currentSlot / (SLOTS.length - 1)) * 100))}%`;
+      chapterSelect.value = String(leftItem.ch);
+      [...tocList.children].forEach((b) => b.classList.toggle("active", Number(b.dataset.ch) === leftItem.ch));
+    }
+
+    function scrollToSlot(idx) {
+      const clamped = Math.max(0, Math.min(idx, SLOTS.length - 1));
+      duoScroller.scrollTo({ left: clamped * duoScroller.clientWidth, behavior: "smooth" });
+      updateStatus(clamped);
+    }
+
+    let scrollTimer;
+    duoScroller.addEventListener("scroll", () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const idx = Math.round(duoScroller.scrollLeft / duoScroller.clientWidth);
+        if (idx !== currentSlot) updateStatus(idx);
+      }, 80);
+    });
+
     function jumpToCh(chVal) {
-      if (chVal === 0) cursor = 0;
-      else if (chVal === 21) cursor = PAGES.length - 1;
-      else cursor = (chVal - 1) * 5 + 1;
-      render(0);
+      let targetPageIdx = 0;
+      if (chVal === 21) targetPageIdx = PAGES.length - 1;
+      else if (chVal > 0) targetPageIdx = (chVal - 1) * 5 + 1;
+      const slot = mode === "dual" ? Math.floor(targetPageIdx / 2) : targetPageIdx;
+      scrollToSlot(slot);
     }
 
     function buildTOC() {
       const entries = [{ ch: 0, title: "Front Cover", sub: "Title Edition" }];
-      CHAPTER_META.forEach((m, i) => {
-        entries.push({ ch: i + 1, title: `Ch. ${i + 1}: ${m.title}`, sub: `${m.place} • Pages ${i * 5 + 1}–${i * 5 + 5}` });
-      });
+      CHAPTER_META.forEach((m, i) => entries.push({ ch: i + 1, title: `Ch. ${i + 1}: ${m.title}`, sub: `${m.place} • Pages ${i * 5 + 1}–${i * 5 + 5}` }));
       entries.push({ ch: 21, title: "Back Cover", sub: "Finis" });
 
       entries.forEach((e) => {
         const opt = document.createElement("option");
-        opt.value = String(e.ch);
-        opt.textContent = e.title;
+        opt.value = String(e.ch); opt.textContent = e.title;
         chapterSelect.appendChild(opt);
 
         const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "toc-btn";
-        btn.dataset.ch = String(e.ch);
+        btn.type = "button"; btn.className = "toc-btn"; btn.dataset.ch = String(e.ch);
         btn.innerHTML = `<strong>${e.title}</strong><small>${e.sub}</small>`;
         btn.addEventListener("click", () => {
           jumpToCh(e.ch);
-          drawer.classList.remove("open");
-          backdrop.classList.remove("open");
+          drawer.classList.remove("open"); backdrop.classList.remove("open");
         });
         tocList.appendChild(btn);
       });
     }
 
-    prevBtn.addEventListener("click", () => {
-      const step = mode === "dual" ? 2 : 1;
-      if (cursor > 0) { cursor = Math.max(0, cursor - step); render(-1); }
-    });
-    nextBtn.addEventListener("click", () => {
-      const step = mode === "dual" ? 2 : 1;
-      if (cursor < PAGES.length - 1) { cursor = Math.min(PAGES.length - 1, cursor + step); render(1); }
-    });
-    document.getElementById("firstBtn").addEventListener("click", () => { cursor = 0; render(-1); });
-    document.getElementById("lastBtn").addEventListener("click", () => { cursor = PAGES.length - 1; render(1); });
+    prevBtn.addEventListener("click", () => scrollToSlot(currentSlot - 1));
+    nextBtn.addEventListener("click", () => scrollToSlot(currentSlot + 1));
+    document.getElementById("firstBtn").addEventListener("click", () => scrollToSlot(0));
+    document.getElementById("lastBtn").addEventListener("click", () => scrollToSlot(SLOTS.length - 1));
     chapterSelect.addEventListener("change", (e) => jumpToCh(Number(e.target.value)));
 
-    modeDualBtn.addEventListener("click", () => {
-      mode = "dual";
-      modeDualBtn.classList.add("active-pill");
-      modeSingleBtn.classList.remove("active-pill");
-      render(0);
+    themeToggleBtn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-mode") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-mode", next);
+      themeToggleBtn.textContent = next === "dark" ? "🌙 Dark" : "☀️ Paper";
     });
+
+    document.querySelectorAll(".swatch").forEach((sw) => {
+      sw.addEventListener("click", () => document.documentElement.setAttribute("data-accent", sw.dataset.a));
+    });
+
+    modeDualBtn.addEventListener("click", () => {
+      if (mode === "dual") return;
+      mode = "dual";
+      currentSlot = Math.floor(currentSlot / 2);
+      modeDualBtn.classList.add("active-pill"); modeSingleBtn.classList.remove("active-pill");
+      buildTrack();
+      scrollToSlot(currentSlot);
+    });
+
     modeSingleBtn.addEventListener("click", () => {
+      if (mode === "single") return;
       mode = "single";
-      modeSingleBtn.classList.add("active-pill");
-      modeDualBtn.classList.remove("active-pill");
-      render(0);
+      currentSlot = currentSlot * 2;
+      modeSingleBtn.classList.add("active-pill"); modeDualBtn.classList.remove("active-pill");
+      buildTrack();
+      scrollToSlot(currentSlot);
     });
 
     qaToggleBtn.addEventListener("click", () => {
       showQA = !showQA;
       qaToggleBtn.classList.toggle("active-pill", showQA);
-      render(0);
-    });
-
-    bookmarkRibbon.addEventListener("click", () => {
-      savedBookmark = cursor;
-      localStorage.setItem("starlight_bookmark", String(savedBookmark));
-      bookmarkRibbon.title = `Bookmark saved at ${navInfo.textContent}`;
-      bookmarkRibbon.style.transform = "translateY(8px)";
-      setTimeout(() => { bookmarkRibbon.style.transform = ""; }, 220);
+      buildTrack();
+      scrollToSlot(currentSlot);
     });
 
     fullscreenBtn.addEventListener("click", () => {
       if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen?.();
-        fullscreenBtn.textContent = "✕ Exit Full";
+        fullscreenBtn.textContent = "✕ Exit";
       } else {
         document.exitFullscreen?.();
-        fullscreenBtn.textContent = "⛶ Fullscreen";
+        fullscreenBtn.textContent = "⛶ Full";
       }
-    });
-    document.addEventListener("fullscreenchange", () => {
-      if (!document.fullscreenElement) fullscreenBtn.textContent = "⛶ Fullscreen";
     });
 
     document.getElementById("fontUpBtn").addEventListener("click", () => {
-      fontSize = Math.min(1.32, Number((fontSize + 0.08).toFixed(2)));
+      fontSize = Math.min(1.28, Number((fontSize + 0.08).toFixed(2)));
       document.documentElement.style.setProperty("--font-sz", `${fontSize}rem`);
     });
     document.getElementById("fontDownBtn").addEventListener("click", () => {
@@ -831,35 +723,28 @@
       document.documentElement.style.setProperty("--font-sz", `${fontSize}rem`);
     });
 
-    document.getElementById("tocOpenBtn").addEventListener("click", () => {
-      drawer.classList.add("open"); backdrop.classList.add("open");
-    });
-    document.getElementById("tocCloseBtn").addEventListener("click", () => {
-      drawer.classList.remove("open"); backdrop.classList.remove("open");
-    });
-    backdrop.addEventListener("click", () => {
-      drawer.classList.remove("open"); backdrop.classList.remove("open");
-    });
+    document.getElementById("tocOpenBtn").addEventListener("click", () => { drawer.classList.add("open"); backdrop.classList.add("open"); });
+    document.getElementById("tocCloseBtn").addEventListener("click", () => { drawer.classList.remove("open"); backdrop.classList.remove("open"); });
+    backdrop.addEventListener("click", () => { drawer.classList.remove("open"); backdrop.classList.remove("open"); });
 
     ttsBtn.addEventListener("click", () => {
       if (!("speechSynthesis" in window)) return;
-      if (speaking) { stopSpeech(); return; }
-      const item = PAGES[cursor];
+      if (speaking) { window.speechSynthesis.cancel(); speaking = false; ttsBtn.textContent = "🔊 Read"; return; }
+      const item = SLOTS[currentSlot]?.[0];
       if (!item || item.type !== "story") return;
       const u = new SpeechSynthesisUtterance(`Chapter ${item.ch}, Page ${item.pageNum}. ${item.paragraphs.join(" ")}`);
-      u.onend = stopSpeech;
-      speaking = true;
-      ttsBtn.textContent = "⏹ Stop";
+      u.onend = () => { speaking = false; ttsBtn.textContent = "🔊 Read"; };
+      speaking = true; ttsBtn.textContent = "⏹ Stop";
       window.speechSynthesis.speak(u);
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") nextBtn.click();
-      if (e.key === "ArrowLeft") prevBtn.click();
+      if (e.key === "ArrowRight") scrollToSlot(currentSlot + 1);
+      if (e.key === "ArrowLeft") scrollToSlot(currentSlot - 1);
     });
 
     buildTOC();
-    render(0);
+    buildTrack();
   </script>
 </body>
 </html>
