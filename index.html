@@ -212,19 +212,29 @@
     .ch-kicker { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.08rem; }
     .ch-title { font-size: clamp(0.9rem, 1.55vw, 1.26rem); line-height: 1.15; color: var(--ink); margin-bottom: 0.32rem; }
 
+    /* Per-chapter plate shapes & distinct GPU animations */
     .plate {
+      position: relative;
       border-radius: 7px; overflow: hidden; border: 1px solid var(--rule);
       background: radial-gradient(circle at 30% 25%, #1d2b4d 0%, #070b14 75%);
       margin-bottom: 0.38rem; box-shadow: 0 6px 16px rgba(0,0,0,0.22); flex-shrink: 0;
     }
     .plate img {
       width: 100%; height: clamp(88px, 23vh, 210px); object-fit: cover; display: block;
-      will-change: transform; animation: kenBurns 18s ease-in-out infinite alternate;
+      will-change: transform, clip-path;
     }
-    @keyframes kenBurns {
-      0%   { transform: scale(1.0) translate3d(0, 0, 0); }
-      100% { transform: scale(1.08) translate3d(-1.5%, -1%, 0); }
-    }
+    .plate-shape-1 img { clip-path: inset(0 round 12px); animation: imgDrift 16s ease-in-out infinite alternate; }
+    .plate-shape-2 img { clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); animation: imgPulseZoom 14s ease-in-out infinite alternate; }
+    .plate-shape-3 img { clip-path: ellipse(49% 46% at 50% 50%); animation: imgOrbitTilt 18s ease-in-out infinite alternate; }
+    .plate-shape-4 img { clip-path: polygon(0 8%, 100% 0, 100% 92%, 0 100%); animation: imgScanX 15s ease-in-out infinite alternate; }
+    .plate-shape-5 img { clip-path: inset(4% 2% 4% 2% round 28px 6px 28px 6px); animation: imgBreathe 17s ease-in-out infinite alternate; }
+
+    @keyframes imgDrift     { 0% { transform: scale(1.02) translate3d(-1.5%, 0, 0); } 100% { transform: scale(1.10) translate3d(1.5%, -1%, 0); } }
+    @keyframes imgPulseZoom { 0% { transform: scale(1.00) translate3d(0, 0, 0); } 50% { transform: scale(1.09) translate3d(-1%, 1%, 0); } 100% { transform: scale(1.03) translate3d(1%, -1%, 0); } }
+    @keyframes imgOrbitTilt { 0% { transform: scale(1.06) rotate(-1.4deg) translate3d(-1%, 0, 0); } 100% { transform: scale(1.12) rotate(1.4deg) translate3d(1%, -1%, 0); } }
+    @keyframes imgScanX     { 0% { transform: scale(1.08) translate3d(-2.5%, 0, 0); } 100% { transform: scale(1.08) translate3d(2.5%, 0, 0); } }
+    @keyframes imgBreathe   { 0% { transform: scale(1.00) translate3d(0, 1%, 0); } 100% { transform: scale(1.11) translate3d(0, -1.5%, 0); } }
+
     .plate-cap {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 0.62rem; color: #d8e2f5; background: #0f1522; padding: 0.2rem 0.48rem;
@@ -246,7 +256,7 @@
       display: flex; flex-direction: column; justify-content: flex-end;
       padding: 1.3rem 1.2rem; color: #f8fafc; background: #070b14;
     }
-    .cover-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.65) contrast(1.06); animation: kenBurns 22s ease-in-out infinite alternate; }
+    .cover-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.65) contrast(1.06); animation: imgDrift 22s ease-in-out infinite alternate; }
     .cover-grad { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,8,16,0.22) 0%, rgba(5,8,16,0.75) 68%, rgba(5,8,16,0.96) 100%); }
     .cover-content { position: relative; z-index: 2; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.42rem; }
     .cover-badge { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #fde68a; border: 1px solid rgba(253,230,138,0.45); padding: 0.18rem 0.6rem; border-radius: 999px; }
@@ -359,7 +369,6 @@
     const END_PAGE_IMG    = "https://images.unsplash.com/photo-1454789548928-9efd52dc4031?w=1000&q=80&p=end";
     const BACK_COVER_IMG  = "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1000&q=80&p=back";
 
-    // 120 explicit distinct URLs (one per story page 1..120)
     const STORY_IMAGE_URLS = [
       "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1000&q=80&page=1",
       "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1000&q=80&page=2",
@@ -484,17 +493,43 @@
     ];
 
     const CHAPTERS = [
-      { ch: 1, title: "The Backyard Landing", world: "Earth, 2026", species: "The Vaelorians", twist: "The abduction beam locks onto a pulse inside an heirloom watch." },
-      { ch: 2, title: "Universe I: The Amber Glass Sea", world: "Planet Solis-V", species: "Sili-Weavers", twist: "Every wave chimes with translated memories from ancient travelers." },
-      { ch: 3, title: "Universe II: The Singing Spores", world: "Mycelia Prime", species: "Kora-Kin", twist: "The spore-born ally he rescues carries living star-charts." },
-      { ch: 4, title: "Universe III: Twin Sun Citadel", world: "Helios Binary", species: "Aurelian Architects", twist: "Time dilation turns one watch-cycle into decades outside." },
-      { ch: 5, title: "Universe IV: The Inverted Ocean", world: "Thalassa Flip", species: "Pelagids", twist: "Gravity reverses at cloud-line, lifting the keel skyward." },
-      { ch: 6, title: "Universe V: Clockwork Asteroid Belt", world: "Chronos Drift", species: "Gearwrights of Vex", twist: "Ancient asteroids mesh like escapements to tune rift doors." },
-      { ch: 7, title: "Universe VI: The Crystalline Hive", world: "Prism IV", species: "Lumen Swarm", twist: "A seeming ambush turns into a ceremonial prism welcome." },
-      { ch: 8, title: "Universe VII: Shadow of the Silent Star", world: "Umbra Nine", species: "Nocturnes", twist: "In total silence, light-cadence replaces spoken words." },
-      { ch: 9, title: "Universe VIII & IX: The Time-Fold Corridor", world: "The Twin Gates", species: "The Archivists", twist: "Each transit folds centuries off Earth's ledger." },
-      { ch: 10, title: "Universe X & Return to Earth 2500", world: "Earth, Year 2500", species: "Future Humanity & Allies", twist: "He returns to his backyard in 2500 as a legend of ten worlds." }
+      { ch: 1, title: "The Backyard Landing", world: "Earth, 2026", ally: "Vaelorian Scout", twist: "The abduction beam locks onto the brass watch in Bhargav's pocket, not him." },
+      { ch: 2, title: "Universe I: The Amber Glass Sea", world: "Solis-V", ally: "Sora (Sili-Weaver)", twist: "Glass tides replay voices from ships lost centuries ago." },
+      { ch: 3, title: "Universe II: The Singing Spores", world: "Mycelia Prime", ally: "Lir (Kora-Kin)", twist: "The spore-song encodes a living route to Universe III." },
+      { ch: 4, title: "Universe III: Twin Sun Citadel", world: "Helios Binary", ally: "Vexis (Aurelian)", twist: "A single watch-hour inside the spires equals weeks outside." },
+      { ch: 5, title: "Universe IV: The Inverted Ocean", world: "Thalassa Flip", ally: "Maren (Pelagid)", twist: "The sky-sea's deepest trench leads straight to a gravity gate." },
+      { ch: 6, title: "Universe V: Clockwork Asteroid Belt", world: "Chronos Drift", ally: "Tamsin (Gearwright)", twist: "The asteroids are calibration gears for ten universes." },
+      { ch: 7, title: "Universe VI: The Crystalline Hive", world: "Prism IV", ally: "Lumen Swarm", twist: "The hive's laser grid is a ceremonial welcome for Lir." },
+      { ch: 8, title: "Universe VII: Shadow of the Silent Star", world: "Umbra Nine", ally: "Nyx (Nocturne)", twist: "Sound fails completely; only shared memory opens the exit." },
+      { ch: 9, title: "Universe VIII & IX: The Time-Fold Corridor", world: "The Twin Gates", ally: "The Archivists", twist: "Earth's timeline has already raced ahead by centuries." },
+      { ch: 10, title: "Universe X & Return to Earth 2500", world: "Earth, Year 2500", ally: "Future Earth & Allies", twist: "He lands in his own backyard in 2500—and his allies are waiting." }
     ];
+
+    const ARC_BEATS = [
+      "Arrival & first sensor shock",
+      "Scanning the horizon's impossible physics",
+      "First contact with the local species",
+      "Learning their language through rhythm and light",
+      "An unexpected ally offers shelter",
+      "Uncovering a relic tied to the brass watch",
+      "The chapter's core interstellar twist",
+      "A system failure inside the transit corridor",
+      "Negotiating trust under pressure",
+      "Activating the next universe's harmonic key",
+      "Paying the hidden time-dilation cost",
+      "Crossing the threshold toward the next world"
+    ];
+
+    function buildPageProse(c, p, pageNum) {
+      const beat = ARC_BEATS[p - 1];
+      const prevChapter = c.ch > 1 ? CHAPTERS[c.ch - 2].title : "a quiet night in 2026";
+      const nextChapter = c.ch < 10 ? CHAPTERS[c.ch].title : "the final backyard dawn of 2500";
+      return [
+        `Page ${pageNum} (${beat}): Leaving ${prevChapter} behind, Bhargav steadies his breath as ${c.world} reshapes the sky above him. ${c.ally} watches the telemetry ring climb while the old watch ticks out of phase.`,
+        `"Don't fight the current," ${c.ally} signals across the console. Here, the central twist takes hold: ${c.twist}`,
+        `By the close of beat ${p}/12 in Chapter ${c.ch}, the log locks a fresh coordinate—carrying every friendship forward toward ${nextChapter}.`
+      ];
+    }
 
     const PAGES = [
       { type: "front", label: "Front Cover", ch: 0, img: FRONT_COVER_IMG, bgImg: FRONT_COVER_IMG },
@@ -507,12 +542,8 @@
         const img = STORY_IMAGE_URLS[pageNum - 1];
         PAGES.push({
           type: "story", ch: c.ch, chTitle: c.title, world: c.world, chPage: p, pageNum,
-          img, bgImg: img, cap: `${c.world} • Plate ${c.ch}.${p}`,
-          paragraphs: [
-            `Across ${c.world}, starlight washed over the cockpit glass as page ${pageNum} recorded the drift. Facing ${c.species}, the traveler learned that every universe bends physics around a different kind of memory.`,
-            `"Hold the phase lock," urged the alien companion beside the console. "In this sector, ${c.twist.toLowerCase()}" Even the faintest spark from the hull answered in kind.`,
-            `With 2026 folded far behind the relay gates, survival meant patience, translation, and trust across species—each alliance bringing him closer to the true cost of returning home.`
-          ]
+          img, bgImg: img, cap: `${c.world} • ${ARC_BEATS[p - 1]}`,
+          paragraphs: buildPageProse(c, p, pageNum)
         });
       }
     });
@@ -579,7 +610,8 @@
       if (item.type === "toc") {
         return `<div class="leaf-inner"><div><div class="running-head"><span>Year 2500: Ten Universes</span><span>Contents</span></div><div class="ch-kicker">Table of Contents</div><h2 class="ch-title">Ten Universes</h2><div class="toc-page-list">${CHAPTERS.map((c) => `<div class="toc-page-row" onclick="window.turnTo(${(c.ch - 1) * 12 + 2})"><span><strong>Ch. ${c.ch}:</strong> ${c.title}</span><span>p. ${(c.ch - 1) * 12 + 1}</span></div>`).join("")}</div></div><div class="leaf-foot"><span>By Bhargav</span><span>Contents</span></div></div>`;
       }
-      return `<div class="leaf-inner"><div><div class="running-head"><span>Ch. ${item.ch}: ${item.chTitle}</span><span>${item.world}</span></div>${item.chPage === 1 ? `<div class="ch-kicker">Chapter ${item.ch}</div><h2 class="ch-title">${item.chTitle}</h2>` : ""}<figure class="plate"><img src="${item.img}" onerror="handleImgErr(this)" alt="" /><figcaption class="plate-cap">${item.cap}</figcaption></figure><div class="prose">${item.paragraphs.map((p, i) => `<p class="${item.chPage === 1 && i === 0 ? "dropcap" : ""}">${p}</p>`).join("")}</div></div><div class="leaf-foot"><span>Year 2500 • Bhargav</span><span>Page ${item.pageNum} / 120</span></div></div>`;
+      const shapeIdx = ((item.ch + item.pageNum) % 5) + 1;
+      return `<div class="leaf-inner"><div><div class="running-head"><span>Ch. ${item.ch}: ${item.chTitle}</span><span>${item.world}</span></div>${item.chPage === 1 ? `<div class="ch-kicker">Chapter ${item.ch}</div><h2 class="ch-title">${item.chTitle}</h2>` : ""}<figure class="plate plate-shape-${shapeIdx}"><img src="${item.img}" onerror="handleImgErr(this)" alt="" /><figcaption class="plate-cap">${item.cap}</figcaption></figure><div class="prose">${item.paragraphs.map((p, i) => `<p class="${item.chPage === 1 && i === 0 ? "dropcap" : ""}">${p}</p>`).join("")}</div></div><div class="leaf-foot"><span>Year 2500 • Bhargav</span><span>Page ${item.pageNum} / 120</span></div></div>`;
     }
 
     function updateBg(item) { bgPhoto.style.backgroundImage = `url("${item?.bgImg || FRONT_COVER_IMG}")`; }
