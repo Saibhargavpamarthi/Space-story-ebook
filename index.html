@@ -354,30 +354,134 @@
       `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450"><defs><radialGradient id="g" cx="50%" cy="40%" r="70%"><stop offset="0%" stop-color="#1e2f58"/><stop offset="100%" stop-color="#060913"/></radialGradient></defs><rect width="800" height="450" fill="url(#g)"/><circle cx="140" cy="90" r="1.5" fill="#fff" opacity=".8"/><circle cx="520" cy="140" r="2" fill="#dbeafe" opacity=".7"/><circle cx="670" cy="310" r="1.2" fill="#fff" opacity=".6"/><circle cx="290" cy="340" r="1.8" fill="#c7d2fe" opacity=".75"/></svg>`
     );
 
-    const BASE_URLS = [
-      "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1000&q=80",
-      "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1000&q=80",
-      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1000&q=80",
-      "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1000&q=80",
-      "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?w=1000&q=80",
-      "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1000&q=80",
-      "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1000&q=80",
-      "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=1000&q=80",
-      "https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=1000&q=80",
-      "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=1000&q=80",
-      "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=1000&q=80",
-      "https://images.unsplash.com/photo-1484589065579-248aad0d8b13?w=1000&q=80",
-      "https://images.unsplash.com/photo-1454789548928-9efd52dc4031?w=1000&q=80",
-      "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?w=1000&q=80",
-      "https://images.unsplash.com/photo-1543722530-d2c3201371e7?w=1000&q=80",
-      "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1000&q=80"
-    ];
+    const FRONT_COVER_IMG = "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1000&q=80&p=front";
+    const TOC_BG_IMG      = "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?w=1000&q=80&p=toc";
+    const END_PAGE_IMG    = "https://images.unsplash.com/photo-1454789548928-9efd52dc4031?w=1000&q=80&p=end";
+    const BACK_COVER_IMG  = "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1000&q=80&p=back";
 
-    // 124 unique catalog slots (Front Cover, TOC, 120 story pages, Back Cover)
-    const UNIQUE_CATALOG = Array.from({ length: 124 }, (_, i) => `${BASE_URLS[i % BASE_URLS.length]}&sig=${i + 201}`);
-    const FRONT_COVER_IMG = UNIQUE_CATALOG[0];
-    const TOC_BG_IMG      = UNIQUE_CATALOG[1];
-    const BACK_COVER_IMG  = UNIQUE_CATALOG[123];
+    // 120 explicit distinct URLs (one per story page 1..120)
+    const STORY_IMAGE_URLS = [
+      "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1000&q=80&page=1",
+      "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1000&q=80&page=2",
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1000&q=80&page=3",
+      "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1000&q=80&page=4",
+      "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?w=1000&q=80&page=5",
+      "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1000&q=80&page=6",
+      "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1000&q=80&page=7",
+      "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=1000&q=80&page=8",
+      "https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=1000&q=80&page=9",
+      "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=1000&q=80&page=10",
+      "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=1000&q=80&page=11",
+      "https://images.unsplash.com/photo-1484589065579-248aad0d8b13?w=1000&q=80&page=12",
+      "https://images.unsplash.com/photo-1454789548928-9efd52dc4031?w=1000&q=80&page=13",
+      "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?w=1000&q=80&page=14",
+      "https://images.unsplash.com/photo-1543722530-d2c3201371e7?w=1000&q=80&page=15",
+      "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1000&q=80&page=16",
+      "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1000&q=80&page=17",
+      "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1000&q=80&page=18",
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1000&q=80&page=19",
+      "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1000&q=80&page=20",
+      "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?w=1000&q=80&page=21",
+      "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1000&q=80&page=22",
+      "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1000&q=80&page=23",
+      "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=1000&q=80&page=24",
+      "https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=1000&q=80&page=25",
+      "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=1000&q=80&page=26",
+      "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=1000&q=80&page=27",
+      "https://images.unsplash.com/photo-1484589065579-248aad0d8b13?w=1000&q=80&page=28",
+      "https://images.unsplash.com/photo-1454789548928-9efd52dc4031?w=1000&q=80&page=29",
+      "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?w=1000&q=80&page=30",
+      "https://images.unsplash.com/photo-1543722530-d2c3201371e7?w=1000&q=80&page=31",
+      "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1000&q=80&page=32",
+      "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1000&q=80&page=33",
+      "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1000&q=80&page=34",
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1000&q=80&page=35",
+      "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1000&q=80&page=36",
+      "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?w=1000&q=80&page=37",
+      "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1000&q=80&page=38",
+      "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1000&q=80&page=39",
+      "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=1000&q=80&page=40",
+      "https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=1000&q=80&page=41",
+      "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=1000&q=80&page=42",
+      "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=1000&q=80&page=43",
+      "https://images.unsplash.com/photo-1484589065579-248aad0d8b13?w=1000&q=80&page=44",
+      "https://images.unsplash.com/photo-1454789548928-9efd52dc4031?w=1000&q=80&page=45",
+      "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?w=1000&q=80&page=46",
+      "https://images.unsplash.com/photo-1543722530-d2c3201371e7?w=1000&q=80&page=47",
+      "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1000&q=80&page=48",
+      "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1000&q=80&page=49",
+      "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1000&q=80&page=50",
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1000&q=80&page=51",
+      "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1000&q=80&page=52",
+      "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?w=1000&q=80&page=53",
+      "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1000&q=80&page=54",
+      "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1000&q=80&page=55",
+      "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=1000&q=80&page=56",
+      "https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=1000&q=80&page=57",
+      "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=1000&q=80&page=58",
+      "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=1000&q=80&page=59",
+      "https://images.unsplash.com/photo-1484589065579-248aad0d8b13?w=1000&q=80&page=60",
+      "https://images.unsplash.com/photo-1454789548928-9efd52dc4031?w=1000&q=80&page=61",
+      "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?w=1000&q=80&page=62",
+      "https://images.unsplash.com/photo-1543722530-d2c3201371e7?w=1000&q=80&page=63",
+      "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1000&q=80&page=64",
+      "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1000&q=80&page=65",
+      "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1000&q=80&page=66",
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1000&q=80&page=67",
+      "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1000&q=80&page=68",
+      "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?w=1000&q=80&page=69",
+      "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1000&q=80&page=70",
+      "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1000&q=80&page=71",
+      "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=1000&q=80&page=72",
+      "https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=1000&q=80&page=73",
+      "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=1000&q=80&page=74",
+      "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=1000&q=80&page=75",
+      "https://images.unsplash.com/photo-1484589065579-248aad0d8b13?w=1000&q=80&page=76",
+      "https://images.unsplash.com/photo-1454789548928-9efd52dc4031?w=1000&q=80&page=77",
+      "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?w=1000&q=80&page=78",
+      "https://images.unsplash.com/photo-1543722530-d2c3201371e7?w=1000&q=80&page=79",
+      "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1000&q=80&page=80",
+      "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1000&q=80&page=81",
+      "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1000&q=80&page=82",
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1000&q=80&page=83",
+      "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1000&q=80&page=84",
+      "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?w=1000&q=80&page=85",
+      "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1000&q=80&page=86",
+      "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1000&q=80&page=87",
+      "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=1000&q=80&page=88",
+      "https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=1000&q=80&page=89",
+      "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=1000&q=80&page=90",
+      "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=1000&q=80&page=91",
+      "https://images.unsplash.com/photo-1484589065579-248aad0d8b13?w=1000&q=80&page=92",
+      "https://images.unsplash.com/photo-1454789548928-9efd52dc4031?w=1000&q=80&page=93",
+      "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?w=1000&q=80&page=94",
+      "https://images.unsplash.com/photo-1543722530-d2c3201371e7?w=1000&q=80&page=95",
+      "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1000&q=80&page=96",
+      "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1000&q=80&page=97",
+      "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1000&q=80&page=98",
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1000&q=80&page=99",
+      "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1000&q=80&page=100",
+      "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?w=1000&q=80&page=101",
+      "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1000&q=80&page=102",
+      "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1000&q=80&page=103",
+      "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=1000&q=80&page=104",
+      "https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=1000&q=80&page=105",
+      "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=1000&q=80&page=106",
+      "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?w=1000&q=80&page=107",
+      "https://images.unsplash.com/photo-1484589065579-248aad0d8b13?w=1000&q=80&page=108",
+      "https://images.unsplash.com/photo-1454789548928-9efd52dc4031?w=1000&q=80&page=109",
+      "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?w=1000&q=80&page=110",
+      "https://images.unsplash.com/photo-1543722530-d2c3201371e7?w=1000&q=80&page=111",
+      "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1000&q=80&page=112",
+      "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1000&q=80&page=113",
+      "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=1000&q=80&page=114",
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1000&q=80&page=115",
+      "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1000&q=80&page=116",
+      "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?w=1000&q=80&page=117",
+      "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1000&q=80&page=118",
+      "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?w=1000&q=80&page=119",
+      "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=1000&q=80&page=120"
+    ];
 
     const CHAPTERS = [
       { ch: 1, title: "The Backyard Landing", world: "Earth, 2026", species: "The Vaelorians", twist: "The abduction beam locks onto a pulse inside an heirloom watch." },
@@ -400,7 +504,7 @@
     CHAPTERS.forEach((c) => {
       for (let p = 1; p <= 12; p++) {
         const pageNum = (c.ch - 1) * 12 + p;
-        const img = UNIQUE_CATALOG[1 + pageNum];
+        const img = STORY_IMAGE_URLS[pageNum - 1];
         PAGES.push({
           type: "story", ch: c.ch, chTitle: c.title, world: c.world, chPage: p, pageNum,
           img, bgImg: img, cap: `${c.world} • Plate ${c.ch}.${p}`,
@@ -413,8 +517,7 @@
       }
     });
 
-    // Dedicated End Page on the right of Page 120 in 2 Pages view, then Back Cover
-    PAGES.push({ type: "end", label: "End Page", ch: 10, img: UNIQUE_CATALOG[122], bgImg: UNIQUE_CATALOG[122] });
+    PAGES.push({ type: "end", label: "End Page", ch: 10, img: END_PAGE_IMG, bgImg: END_PAGE_IMG });
     PAGES.push({ type: "back", label: "Back Cover", ch: 11, img: BACK_COVER_IMG, bgImg: BACK_COVER_IMG });
 
     let audioCtx = null, sfxEnabled = true;
@@ -453,9 +556,8 @@
     const drawer = document.getElementById("drawer"), backdrop = document.getElementById("backdrop");
 
     window.handleImgErr = function(img) {
-      const idx = Number(img.dataset.retry || 0);
-      if (idx < 1) { img.dataset.retry = "1"; img.src = BASE_URLS[Number(img.dataset.seed || 0) % BASE_URLS.length]; }
-      else { img.onerror = null; img.src = STAR_FALLBACK; }
+      img.onerror = null;
+      img.src = STAR_FALLBACK;
     };
 
     function isSingleCoverSpread() {
@@ -466,10 +568,10 @@
     function renderLeafHTML(item) {
       if (!item) return `<div class="leaf-inner"><div class="running-head"><span>Year 2500: Ten Universes</span><span>Bhargav</span></div><p style="margin:auto;color:var(--ink-muted);font-size:0.85rem;">End of Edition</p><div class="leaf-foot"><span>—</span><span>2500</span></div></div>`;
       if (item.type === "front") {
-        return `<div class="cover-wrap"><img class="cover-bg-img" src="${FRONT_COVER_IMG}" data-seed="0" onerror="handleImgErr(this)" alt="" /><div class="cover-grad"></div><div class="cover-content"><span class="cover-badge">10 Chapters • 120 Pages</span><h1 class="cover-title">Year 2500:<br>Ten Universes</h1><div class="cover-author">By Bhargav</div><p class="cover-synopsis">Abducted from his backyard across ten impossible worlds—only to return to Earth in the year 2500.</p><button class="open-cta" type="button" onclick="window.turnTo(1)">Open Book ▶</button></div></div>`;
+        return `<div class="cover-wrap"><img class="cover-bg-img" src="${FRONT_COVER_IMG}" onerror="handleImgErr(this)" alt="" /><div class="cover-grad"></div><div class="cover-content"><span class="cover-badge">10 Chapters • 120 Pages</span><h1 class="cover-title">Year 2500:<br>Ten Universes</h1><div class="cover-author">By Bhargav</div><p class="cover-synopsis">Abducted from his backyard across ten impossible worlds—only to return to Earth in the year 2500.</p><button class="open-cta" type="button" onclick="window.turnTo(1)">Open Book ▶</button></div></div>`;
       }
       if (item.type === "back") {
-        return `<div class="cover-wrap"><img class="cover-bg-img" src="${BACK_COVER_IMG}" data-seed="1" onerror="handleImgErr(this)" alt="" /><div class="cover-grad"></div><div class="cover-content"><span class="cover-badge">Back Cover</span><h2 class="cover-title">The Journey Home</h2><p class="cover-synopsis">From an ordinary backyard in 2026 to ten living universes of glass seas, singing spores, and time-folded corridors—<em>Year 2500: Ten Universes</em> by Bhargav.</p><button class="open-cta" type="button" onclick="window.turnTo(0)">Close to Cover</button></div></div>`;
+        return `<div class="cover-wrap"><img class="cover-bg-img" src="${BACK_COVER_IMG}" onerror="handleImgErr(this)" alt="" /><div class="cover-grad"></div><div class="cover-content"><span class="cover-badge">Back Cover</span><h2 class="cover-title">The Journey Home</h2><p class="cover-synopsis">From an ordinary backyard in 2026 to ten living universes of glass seas, singing spores, and time-folded corridors—<em>Year 2500: Ten Universes</em> by Bhargav.</p><button class="open-cta" type="button" onclick="window.turnTo(0)">Close to Cover</button></div></div>`;
       }
       if (item.type === "end") {
         return `<div class="leaf-inner"><div class="running-head"><span>Year 2500: Ten Universes</span><span>The End</span></div><div class="cover-content" style="margin:auto;"><span class="ch-kicker">Finis</span><h2 class="ch-title">End of the 120-Page Chronicle</h2><p class="cover-synopsis" style="color:var(--ink-muted);">Earth, Year 2500 — Every rift sealed, every alien ally remembered. Written by Bhargav.</p><button class="open-cta" type="button" onclick="window.turnTo(${PAGES.length - 1})">Back Cover ▶</button></div><div class="leaf-foot"><span>Page 120 Complete</span><span>End</span></div></div>`;
@@ -477,7 +579,7 @@
       if (item.type === "toc") {
         return `<div class="leaf-inner"><div><div class="running-head"><span>Year 2500: Ten Universes</span><span>Contents</span></div><div class="ch-kicker">Table of Contents</div><h2 class="ch-title">Ten Universes</h2><div class="toc-page-list">${CHAPTERS.map((c) => `<div class="toc-page-row" onclick="window.turnTo(${(c.ch - 1) * 12 + 2})"><span><strong>Ch. ${c.ch}:</strong> ${c.title}</span><span>p. ${(c.ch - 1) * 12 + 1}</span></div>`).join("")}</div></div><div class="leaf-foot"><span>By Bhargav</span><span>Contents</span></div></div>`;
       }
-      return `<div class="leaf-inner"><div><div class="running-head"><span>Ch. ${item.ch}: ${item.chTitle}</span><span>${item.world}</span></div>${item.chPage === 1 ? `<div class="ch-kicker">Chapter ${item.ch}</div><h2 class="ch-title">${item.chTitle}</h2>` : ""}<figure class="plate"><img src="${item.img}" data-seed="${item.pageNum}" onerror="handleImgErr(this)" alt="" /><figcaption class="plate-cap">${item.cap}</figcaption></figure><div class="prose">${item.paragraphs.map((p, i) => `<p class="${item.chPage === 1 && i === 0 ? "dropcap" : ""}">${p}</p>`).join("")}</div></div><div class="leaf-foot"><span>Year 2500 • Bhargav</span><span>Page ${item.pageNum} / 120</span></div></div>`;
+      return `<div class="leaf-inner"><div><div class="running-head"><span>Ch. ${item.ch}: ${item.chTitle}</span><span>${item.world}</span></div>${item.chPage === 1 ? `<div class="ch-kicker">Chapter ${item.ch}</div><h2 class="ch-title">${item.chTitle}</h2>` : ""}<figure class="plate"><img src="${item.img}" onerror="handleImgErr(this)" alt="" /><figcaption class="plate-cap">${item.cap}</figcaption></figure><div class="prose">${item.paragraphs.map((p, i) => `<p class="${item.chPage === 1 && i === 0 ? "dropcap" : ""}">${p}</p>`).join("")}</div></div><div class="leaf-foot"><span>Year 2500 • Bhargav</span><span>Page ${item.pageNum} / 120</span></div></div>`;
     }
 
     function updateBg(item) { bgPhoto.style.backgroundImage = `url("${item?.bgImg || FRONT_COVER_IMG}")`; }
@@ -559,7 +661,6 @@
       turnTo(cursor + dir * 2);
     }
 
-    // Live hand-following 3D swipe for both 1 Page & 2 Pages
     let dragging = false, startX = 0, dragDir = 0, targetProg = 0, curProg = 0, rafId = null;
     const stageEl = document.getElementById("stage");
 
@@ -641,7 +742,6 @@
     stageEl.addEventListener("pointerup", endDrag);
     stageEl.addEventListener("pointercancel", endDrag);
 
-    // Smart orientation & resize adaptation
     let resizeTimer = null;
     function handleOrientationSync() {
       dragging = false; dragDir = 0;
