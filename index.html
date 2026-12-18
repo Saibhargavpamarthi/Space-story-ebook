@@ -5,93 +5,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
   <title>Year 2500: Ten Universes — By Bhargav</title>
   <style>
-    :root, [data-accent="indigo"] { --accent: #5b7cfa; --accent-2: #8b5cf6; --glow: rgba(91,124,250,0.34); }
-    [data-accent="cyan"]   { --accent: #06b6d4; --accent-2: #10b981; --glow: rgba(6,182,212,0.34); }
-    [data-accent="gold"]   { --accent: #d97706; --accent-2: #f59e0b; --glow: rgba(245,158,11,0.32); }
-    [data-accent="rose"]   { --accent: #e11d48; --accent-2: #a855f7; --glow: rgba(225,29,72,0.34); }
+    :root, [data-accent="indigo"] { --accent: #5b7cfa; --accent-2: #8b5cf6; --glow: rgba(91,124,250,0.28); }
+    [data-accent="cyan"]   { --accent: #0891b2; --accent-2: #059669; --glow: rgba(8,145,178,0.28); }
+    [data-accent="gold"]   { --accent: #b45309; --accent-2: #d97706; --glow: rgba(217,119,6,0.28); }
 
-    /* 1. Cream Paper */
+    /* Eye-friendly themes only */
     [data-theme="cream"] {
       color-scheme: dark;
-      --bg: #101624;
-      --bar-bg: rgba(15, 21, 36, 0.96);
-      --bar-border: rgba(255, 255, 255, 0.16);
+      --bg: #111622;
+      --bar-bg: rgba(16, 22, 36, 0.96);
+      --bar-border: rgba(255, 255, 255, 0.14);
       --bar-text: #f3f6ff;
       --cover-bg: linear-gradient(155deg, #1b3664 0%, #0f1f3d 55%, #0a1428 100%);
       --leaf-l: linear-gradient(90deg, #e7dfd0 0%, #f8f4ea 12%, #f4efe4 94%, #e5ddcd 100%);
       --leaf-r: linear-gradient(270deg, #ede6d8 0%, #fbf8f1 12%, #f7f3ea 94%, #e7dfcf 100%);
-      --ink: #1a202c; --ink-muted: #5a6477; --rule: rgba(26, 32, 44, 0.14);
+      --ink: #22262e; --ink-muted: #5b6578; --rule: rgba(34, 38, 46, 0.14);
       --edge-1: #d9d1c2; --edge-2: #c5bba8; --seam: rgba(0, 0, 0, 0.14); --curl-shadow: rgba(18, 24, 38, 0.28);
     }
 
-    /* 2. Dark Void */
-    [data-theme="dark"] {
-      color-scheme: dark;
-      --bg: #05070d;
-      --bar-bg: rgba(9, 13, 22, 0.97);
-      --bar-border: rgba(255, 255, 255, 0.16);
-      --bar-text: #eef2ff;
-      --cover-bg: linear-gradient(155deg, #1d263b 0%, #0c101b 55%, #151c2e 100%);
-      --leaf-l: linear-gradient(90deg, #0d1220 0%, #141c30 12%, #11182a 94%, #0c111f 100%);
-      --leaf-r: linear-gradient(270deg, #0f1525 0%, #161f35 12%, #131a2d 94%, #0d1221 100%);
-      --ink: #eef2ff; --ink-muted: #98a8cc; --rule: rgba(255, 255, 255, 0.12);
-      --edge-1: #1e2638; --edge-2: #121826; --seam: rgba(255, 255, 255, 0.12); --curl-shadow: rgba(0, 0, 0, 0.62);
-    }
-
-    /* 3. Sepia Parchment */
     [data-theme="sepia"] {
       color-scheme: dark;
-      --bg: #24180e;
-      --bar-bg: rgba(43, 28, 16, 0.97);
-      --bar-border: rgba(247, 219, 178, 0.24);
-      --bar-text: #fcefd9;
-      --cover-bg: linear-gradient(155deg, #5c371f 0%, #331d10 55%, #1d1008 100%);
-      --leaf-l: linear-gradient(90deg, #d7be96 0%, #f1e2c7 12%, #ebdab9 94%, #d3b88e 100%);
-      --leaf-r: linear-gradient(270deg, #dec69f 0%, #f5e8d1 12%, #efe2c8 94%, #d8be95 100%);
-      --ink: #2c1b0e; --ink-muted: #6e5037; --rule: rgba(44, 27, 14, 0.18);
-      --edge-1: #c3a476; --edge-2: #a9895b; --seam: rgba(44, 27, 14, 0.22); --curl-shadow: rgba(34, 18, 6, 0.36);
+      --bg: #23180f;
+      --bar-bg: rgba(41, 27, 16, 0.97);
+      --bar-border: rgba(247, 219, 178, 0.22);
+      --bar-text: #f8ebd6;
+      --cover-bg: linear-gradient(155deg, #54331e 0%, #2e1b10 55%, #1c1008 100%);
+      --leaf-l: linear-gradient(90deg, #d9c39e 0%, #f0e1c6 12%, #ead9b9 94%, #d4ba91 100%);
+      --leaf-r: linear-gradient(270deg, #e0caa6 0%, #f4e7d0 12%, #eee1c7 94%, #d9c098 100%);
+      --ink: #332012; --ink-muted: #6f533a; --rule: rgba(51, 32, 18, 0.16);
+      --edge-1: #c4a77b; --edge-2: #aa8c5f; --seam: rgba(51, 32, 18, 0.2); --curl-shadow: rgba(34, 18, 6, 0.34);
     }
 
-    /* 4. Mint Reading */
     [data-theme="mint"] {
       color-scheme: dark;
-      --bg: #0b221e;
-      --bar-bg: rgba(12, 36, 32, 0.97);
-      --bar-border: rgba(153, 246, 228, 0.24);
-      --bar-text: #e6fff9;
-      --cover-bg: linear-gradient(155deg, #115e59 0%, #0b3b38 55%, #062220 100%);
-      --leaf-l: linear-gradient(90deg, #bfe3d7 0%, #e5f7f1 12%, #dcf1ea 94%, #b8ddd0 100%);
-      --leaf-r: linear-gradient(270deg, #c7e8dd 0%, #edf9f5 12%, #e3f5ef 94%, #bfe2d6 100%);
-      --ink: #0c2b27; --ink-muted: #3d6b64; --rule: rgba(12, 43, 39, 0.16);
-      --edge-1: #a4cfc1; --edge-2: #86b5a5; --seam: rgba(12, 43, 39, 0.18); --curl-shadow: rgba(6, 34, 30, 0.3);
+      --bg: #0c201d;
+      --bar-bg: rgba(13, 34, 30, 0.97);
+      --bar-border: rgba(167, 243, 208, 0.2);
+      --bar-text: #e6f9f3;
+      --cover-bg: linear-gradient(155deg, #134e4a 0%, #0b3330 55%, #071e1c 100%);
+      --leaf-l: linear-gradient(90deg, #c5e0d7 0%, #e4f2ed 12%, #dcece6 94%, #bdd8cf 100%);
+      --leaf-r: linear-gradient(270deg, #cce5dc 0%, #eaf5f1 12%, #e2f0eb 94%, #c4ddd4 100%);
+      --ink: #132d29; --ink-muted: #466d66; --rule: rgba(19, 45, 41, 0.14);
+      --edge-1: #abc9bf; --edge-2: #90b2a6; --seam: rgba(19, 45, 41, 0.16); --curl-shadow: rgba(6, 34, 30, 0.28);
     }
 
-    /* 5. Midnight Nebula */
-    [data-theme="nebula"] {
+    [data-theme="dark"] {
       color-scheme: dark;
-      --bg: #100929;
-      --bar-bg: rgba(24, 14, 54, 0.97);
-      --bar-border: rgba(216, 180, 254, 0.26);
-      --bar-text: #f5ebff;
-      --cover-bg: linear-gradient(155deg, #4c1d95 0%, #250f4f 55%, #120729 100%);
-      --leaf-l: linear-gradient(90deg, #19113b 0%, #271a59 12%, #20154b 94%, #150e33 100%);
-      --leaf-r: linear-gradient(270deg, #1d1444 0%, #2d1e66 12%, #241854 94%, #18103a 100%);
-      --ink: #f6efff; --ink-muted: #c2b0eb; --rule: rgba(233, 213, 255, 0.16);
-      --edge-1: #372475; --edge-2: #21144d; --seam: rgba(233, 213, 255, 0.18); --curl-shadow: rgba(8, 3, 28, 0.65);
-    }
-
-    /* 6. Rose Dusk */
-    [data-theme="rose"] {
-      color-scheme: dark;
-      --bg: #290e1c;
-      --bar-bg: rgba(47, 16, 32, 0.97);
-      --bar-border: rgba(251, 207, 232, 0.25);
-      --bar-text: #fff0f7;
-      --cover-bg: linear-gradient(155deg, #731d49 0%, #420f29 55%, #240716 100%);
-      --leaf-l: linear-gradient(90deg, #e8cbd8 0%, #fcf0f5 12%, #f7e8ef 94%, #e3c2d0 100%);
-      --leaf-r: linear-gradient(270deg, #efd2df 0%, #fef4f8 12%, #faedf3 94%, #e7c8d6 100%);
-      --ink: #331122; --ink-muted: #7a4661; --rule: rgba(51, 17, 34, 0.16);
-      --edge-1: #d4b0c0; --edge-2: #bd95a6; --seam: rgba(51, 17, 34, 0.18); --curl-shadow: rgba(52, 8, 29, 0.34);
+      --bg: #0d1118;
+      --bar-bg: rgba(16, 21, 30, 0.97);
+      --bar-border: rgba(255, 255, 255, 0.12);
+      --bar-text: #dce3ee;
+      --cover-bg: linear-gradient(155deg, #1f293b 0%, #121824 55%, #161d2b 100%);
+      --leaf-l: linear-gradient(90deg, #141923 0%, #1c2330 12%, #19202c 94%, #131822 100%);
+      --leaf-r: linear-gradient(270deg, #161c27 0%, #1f2634 12%, #1b222f 94%, #151a25 100%);
+      --ink: #cfd8e6; --ink-muted: #8a98b0; --rule: rgba(255, 255, 255, 0.10);
+      --edge-1: #252d3d; --edge-2: #181e2a; --seam: rgba(255, 255, 255, 0.10); --curl-shadow: rgba(0, 0, 0, 0.52);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -107,14 +75,12 @@
     .bg-photo {
       position: fixed; inset: 0; z-index: 0;
       background-size: cover; background-position: center;
-      opacity: 0.24; transform: scale(1.05) translateZ(0);
+      opacity: 0.20; transform: scale(1.05) translateZ(0);
       transition: background-image 0.5s ease; pointer-events: none;
     }
     .bg-vignette {
       position: fixed; inset: 0; z-index: 1; pointer-events: none;
-      background:
-        radial-gradient(circle at 18% 18%, var(--glow) 0%, transparent 45%),
-        radial-gradient(circle at 50% 45%, rgba(6,9,18,0.28) 0%, rgba(5,7,14,0.9) 100%);
+      background: radial-gradient(circle at 50% 45%, rgba(6,9,18,0.22) 0%, rgba(5,7,14,0.88) 100%);
     }
 
     .progress-track { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: rgba(255,255,255,0.1); z-index: 120; }
@@ -128,33 +94,24 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     .group { display: flex; align-items: center; gap: 0.26rem; flex-wrap: wrap; }
-    .brand {
-      font-weight: 700; font-size: clamp(0.76rem, 1.3vw, 0.92rem); letter-spacing: 0.02em;
-      background: linear-gradient(90deg, #fff, var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      margin-right: 0.14rem;
-    }
+    .brand { font-weight: 700; font-size: clamp(0.76rem, 1.3vw, 0.92rem); letter-spacing: 0.02em; color: #f8fafc; margin-right: 0.14rem; }
 
     button, select {
-      position: relative; overflow: hidden;
-      background: rgba(255,255,255,0.1); color: var(--bar-text);
+      background: rgba(255,255,255,0.09); color: var(--bar-text);
       border: 1px solid var(--bar-border); border-radius: 7px;
       padding: 0.26rem 0.48rem; font-size: clamp(0.66rem, 0.95vw, 0.76rem); cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.14s ease, border-color 0.18s ease;
     }
     select option { background: #121726; color: #f3f6ff; }
-    button:hover:not(:disabled), select:hover { border-color: var(--accent); box-shadow: 0 0 10px var(--glow); transform: translateY(-1px); }
-    button:active:not(:disabled) { transform: scale(0.96); }
+    button:hover:not(:disabled), select:hover { border-color: var(--accent); transform: translateY(-1px); }
     button:disabled { opacity: 0.35; cursor: not-allowed; }
-    button.active-pill { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #05070d; border-color: transparent; font-weight: 700; }
-
-    .theme-chip { font-size: 0.66rem; padding: 0.22rem 0.44rem; border-radius: 999px; }
-    .theme-chip.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #05070d; border-color: transparent; font-weight: 700; }
+    button.active-pill, .theme-chip.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-color: transparent; font-weight: 700; }
+    .theme-chip { font-size: 0.66rem; padding: 0.22rem 0.48rem; border-radius: 999px; }
 
     .swatch { width: 17px; height: 17px; border-radius: 50%; padding: 0; border: 2px solid rgba(255,255,255,0.45); }
     .swatch[data-a="indigo"] { background: linear-gradient(135deg, #5b7cfa, #8b5cf6); }
-    .swatch[data-a="cyan"]   { background: linear-gradient(135deg, #06b6d4, #10b981); }
-    .swatch[data-a="gold"]   { background: linear-gradient(135deg, #d97706, #f59e0b); }
-    .swatch[data-a="rose"]   { background: linear-gradient(135deg, #e11d48, #a855f7); }
+    .swatch[data-a="cyan"]   { background: linear-gradient(135deg, #0891b2, #059669); }
+    .swatch[data-a="gold"]   { background: linear-gradient(135deg, #b45309, #d97706); }
 
     .stage {
       position: relative; z-index: 2; flex: 1; min-height: 0; width: 100%;
@@ -165,7 +122,7 @@
 
     .book-wrapper { width: 100%; height: 100%; max-width: 1480px; position: relative; transform-style: preserve-3d; transition: max-width 0.28s ease; }
     .book-wrapper.cover-mode, .book-wrapper.single-mode { max-width: 680px; }
-    .book-base { position: absolute; inset: -4px -5px -6px; border-radius: 12px; background: var(--cover-bg); border: 1px solid rgba(255,255,255,0.22); box-shadow: 0 22px 54px rgba(0,0,0,0.8); }
+    .book-base { position: absolute; inset: -4px -5px -6px; border-radius: 12px; background: var(--cover-bg); border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 22px 54px rgba(0,0,0,0.75); }
     .seam { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--seam); z-index: 22; pointer-events: none; }
     .book-wrapper.cover-mode .seam, .book-wrapper.single-mode .seam { display: none; }
 
@@ -189,14 +146,14 @@
     .flip-leaf.anim-next { animation: archTurnNext 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .flip-leaf.anim-prev { animation: archTurnPrev 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-    .ribbon { position: absolute; bottom: -16px; right: 44px; width: 20px; height: 34px; background: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%); box-shadow: 0 5px 12px rgba(0,0,0,0.55); border: none; padding: 0; z-index: 50; }
+    .ribbon { position: absolute; bottom: -16px; right: 44px; width: 20px; height: 34px; background: linear-gradient(180deg, #e11d48 0%, #be123c 100%); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%); box-shadow: 0 5px 12px rgba(0,0,0,0.5); border: none; padding: 0; z-index: 50; }
 
     .leaf-inner { height: 100%; padding: clamp(0.55rem, 1.7vh, 1.25rem) clamp(0.7rem, 2.1vw, 1.6rem) clamp(0.42rem, 1.2vh, 0.9rem); color: var(--ink); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
     .running-head { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: clamp(0.56rem, 0.8vw, 0.68rem); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); border-bottom: 1px solid var(--rule); padding-bottom: 0.22rem; margin-bottom: 0.32rem; display: flex; justify-content: space-between; gap: 0.4rem; }
     .ch-kicker { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.08rem; }
     .ch-title { font-size: clamp(0.9rem, 1.55vw, 1.26rem); line-height: 1.15; color: var(--ink); margin-bottom: 0.32rem; }
 
-    .plate { position: relative; border-radius: 7px; overflow: hidden; border: 1px solid var(--rule); background: radial-gradient(circle at 30% 25%, #1d2b4d 0%, #070b14 75%); margin-bottom: 0.38rem; box-shadow: 0 6px 16px rgba(0,0,0,0.22); flex-shrink: 0; }
+    .plate { position: relative; border-radius: 7px; overflow: hidden; border: 1px solid var(--rule); background: radial-gradient(circle at 30% 25%, #1d2b4d 0%, #070b14 75%); margin-bottom: 0.38rem; box-shadow: 0 6px 16px rgba(0,0,0,0.2); flex-shrink: 0; }
     .plate img { width: 100%; height: clamp(88px, 23vh, 210px); object-fit: cover; display: block; will-change: transform, clip-path; }
     .plate-shape-1 img { clip-path: inset(0 round 12px); animation: imgDrift 16s ease-in-out infinite alternate; }
     .plate-shape-2 img { clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); animation: imgPulseZoom 14s ease-in-out infinite alternate; }
@@ -211,8 +168,8 @@
 
     .plate-cap { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 0.62rem; color: #d8e2f5; background: #0f1522; padding: 0.2rem 0.48rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .prose { flex: 1; overflow: hidden; }
-    .prose p { font-size: clamp(0.68rem, 1.02vw, var(--font-sz, 0.9rem)); line-height: 1.46; margin-bottom: 0.34rem; color: var(--ink); text-align: justify; }
-    .prose p.dropcap::first-letter { float: left; font-size: 2.05em; line-height: 0.85; padding-right: 0.28rem; padding-top: 0.06rem; font-weight: 700; color: var(--accent); }
+    .prose p { font-size: clamp(0.7rem, 1.04vw, var(--font-sz, 0.92rem)); line-height: 1.5; margin-bottom: 0.4rem; color: var(--ink); text-align: justify; }
+    .prose p.dropcap::first-letter { float: left; font-size: 2.08em; line-height: 0.85; padding-right: 0.28rem; padding-top: 0.06rem; font-weight: 700; color: var(--accent); }
     .leaf-foot { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 0.66rem; color: var(--ink-muted); border-top: 1px solid var(--rule); padding-top: 0.24rem; margin-top: 0.24rem; display: flex; justify-content: space-between; }
 
     .cover-wrap { height: 100%; position: relative; overflow: hidden; border-radius: 7px; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.3rem 1.2rem; color: #f8fafc; background: #070b14; }
@@ -222,8 +179,8 @@
     .cover-badge { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #fde68a; border: 1px solid rgba(253,230,138,0.45); padding: 0.18rem 0.6rem; border-radius: 999px; }
     .cover-title { font-size: clamp(1.4rem, 2.8vw, 2.2rem); line-height: 1.1; font-weight: 700; letter-spacing: 0.03em; text-shadow: 0 4px 18px rgba(0,0,0,0.85); }
     .cover-author { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 0.86rem; letter-spacing: 0.14em; text-transform: uppercase; color: #e2e8f0; }
-    .cover-synopsis { font-size: 0.8rem; line-height: 1.46; color: #cbd5e1; max-width: 340px; text-align: center; }
-    .open-cta { margin-top: 0.28rem; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #05070d; border: none; font-weight: 700; padding: 0.44rem 1.12rem; font-size: 0.82rem; border-radius: 999px; }
+    .cover-synopsis { font-size: 0.82rem; line-height: 1.48; color: #cbd5e1; max-width: 360px; text-align: center; }
+    .open-cta { margin-top: 0.28rem; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border: none; font-weight: 700; padding: 0.44rem 1.12rem; font-size: 0.82rem; border-radius: 999px; }
 
     .toc-page-list { display: flex; flex-direction: column; gap: 0.22rem; margin-top: 0.22rem; flex: 1; overflow: hidden; }
     .toc-page-row { display: flex; justify-content: space-between; align-items: center; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: clamp(0.62rem, 0.88vw, 0.76rem); padding: 0.2rem 0.4rem; border-bottom: 1px dashed var(--rule); cursor: pointer; border-radius: 4px; color: var(--ink); }
@@ -234,7 +191,7 @@
 
     .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.62); z-index: 80; display: none; }
     .backdrop.open { display: block; }
-    .drawer { position: fixed; top: 0; left: 0; bottom: 0; width: min(330px, 88vw); background: #0f1422; border-right: 1px solid var(--bar-border); z-index: 90; transform: translateX(-100%); transition: transform 0.22s ease; display: flex; flex-direction: column; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .drawer { position: fixed; top: 0; left: 0; bottom: 0; width: min(330px, 88vw); background: #101622; border-right: 1px solid var(--bar-border); z-index: 90; transform: translateX(-100%); transition: transform 0.22s ease; display: flex; flex-direction: column; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     .drawer.open { transform: translateX(0); }
     .drawer-head { padding: 0.8rem 1rem; border-bottom: 1px solid var(--bar-border); display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
     .drawer-list { overflow-y: auto; padding: 0.5rem; display: flex; flex-direction: column; gap: 0.24rem; }
@@ -257,11 +214,9 @@
     </div>
     <div class="group">
       <button class="theme-chip active" type="button" data-theme="cream">Cream</button>
-      <button class="theme-chip" type="button" data-theme="dark">Dark</button>
       <button class="theme-chip" type="button" data-theme="sepia">Sepia</button>
       <button class="theme-chip" type="button" data-theme="mint">Mint</button>
-      <button class="theme-chip" type="button" data-theme="nebula">Nebula</button>
-      <button class="theme-chip" type="button" data-theme="rose">Rose</button>
+      <button class="theme-chip" type="button" data-theme="dark">Dark</button>
       <button id="modeDualBtn" type="button" class="active-pill">2 Pages</button>
       <button id="modeSingleBtn" type="button">1 Page</button>
       <button id="sfxBtn" type="button" class="active-pill">SFX</button>
@@ -272,7 +227,6 @@
       <button class="swatch" type="button" data-a="indigo" title="Indigo"></button>
       <button class="swatch" type="button" data-a="cyan" title="Cyan"></button>
       <button class="swatch" type="button" data-a="gold" title="Gold"></button>
-      <button class="swatch" type="button" data-a="rose" title="Rose"></button>
     </div>
   </header>
 
@@ -340,152 +294,6 @@
     ];
     const STORY_IMAGE_URLS = Array.from({ length: 120 }, (_, i) => `${BASE_URLS[i % BASE_URLS.length]}&page=${i + 1}`);
 
-    const CHAPTERS = [
-      { ch: 1, title: "The Backyard Landing", world: "Earth, 2026" },
-      { ch: 2, title: "Universe I: The Amber Glass Sea", world: "Solis-V" },
-      { ch: 3, title: "Universe II: The Singing Spores", world: "Mycelia Prime" },
-      { ch: 4, title: "Universe III: Twin Sun Citadel", world: "Helios Binary" },
-      { ch: 5, title: "Universe IV: The Inverted Ocean", world: "Thalassa Flip" },
-      { ch: 6, title: "Universe V: Clockwork Asteroid Belt", world: "Chronos Drift" },
-      { ch: 7, title: "Universe VI: The Crystalline Hive", world: "Prism IV" },
-      { ch: 8, title: "Universe VII: Shadow of the Silent Star", world: "Umbra Nine" },
-      { ch: 9, title: "Universe VIII & IX: The Time-Fold Corridor", world: "The Twin Gates" },
-      { ch: 10, title: "Universe X & Return to Earth 2500", world: "Earth, Year 2500" }
-    ];
-
-    // Distinct per-page scenes (120 unique entries) so consecutive pages never repeat
-    const PAGE_SCENES = {
-      1:  ["The backyard floodlight flickered twice before dying.", "A cold draft smelled of ozone and crushed mint.", "Bhargav's grandfather's brass watch began to tick backward."],
-      2:  ["Grass blades stood upright inside a pale violet column.", "A neighbor's dog barked once and went silent.", "The watch case warmed against Bhargav's palm."],
-      3:  ["He tried to step back toward the porch light.", "Gravity softened until his heels barely grazed the soil.", "A geometric chime rang out from overhead."],
-      4:  ["The Vaelorian scout hull lowered without a sound.", "Its exterior looked like wet obsidian glass.", "A narrow ramp unfolded toward the lawn."],
-      5:  ["Inside, the air tasted of crisp mountain rain.", "Wall panels shifted from star-charts to a waveform.", "The brass watch chimed in exact harmony with the core."],
-      6:  ["Bhargav realized the beam had locked onto the watch.", "He was a passenger only because he refused to drop it.", "The scout's pilot offered a bowl of glowing water."],
-      7:  ["A three-fingered hand tapped a coordinate matrix.", "Symbols rearranged themselves into familiar constellations.", "The viewport showed Earth shrinking into a sapphire bead."],
-      8:  ["A vibration ran along the floor plates.", "The watch's second hand skipped twice and held.", "Ahead, space tore open like brushed silk."],
-      9:  ["They entered the first slipstream with no turbulence.", "Colors bled into amber before snapping clear.", "A new horizon filled the glass from rim to rim."],
-      10: ["Bhargav gripped the rail as the engines throttled down.", "Below them lay a sea that did not splash.", "It hummed like a struck crystal goblet."],
-      11: ["The scout banked over ridges of frozen gold.", "Every shadow stretched three times longer than normal.", "Chapter 1 closed with the first anchor drop."],
-      12: ["The hatch hissed open onto Solis-V's edge.", "Bhargav took his first breath outside 2026.", "Across the dunes, a figure waited by the tide."],
-
-      13: ["Sora, a Sili-Weaver, knelt beside a singing ripple.", "Her cloak shimmered like oil on dark water.", "She did not turn around when Bhargav approached."],
-      14: ["'You brought a clock with teeth,' she said in chimes.", "The translation band on his cuff decoded her cadence.", "She pointed at the brass watch on his wrist."],
-      15: ["Liquid silica rolled in slow, glassy ribbons.", "Beneath the surface, old hull plates drifted like leaves.", "A faint voice echoed from a sunken mast."],
-      16: ["Bhargav dipped a gloved finger into the tide.", "Cold fire traced his knuckles without burning.", "Memories flashed: a launch, a goodbye, a star."],
-      17: ["Sora explained that Solis-V stores every crossing.", "Nothing truly vanishes once it touches the glass.", "Even his own backyard doubts were visible in the swell."],
-      18: ["A sudden tremor split a dune into twin mirrors.", "Darker currents rose from the trench below.", "The scout's sensors warned of a pressure surge."],
-      19: ["Sora gathered three amber shards in a net.", "'Take these to the spores,' she urged.", "'They remember the door you haven't found.'"],
-      20: ["A rogue wave crested above the ridge line.", "Inside its wall floated a rusted compass.", "Bhargav pulled it free before the tide retreated."],
-      21: ["The compass needle spun and locked onto zenith.", "Sora's lantern dimmed as twilight turned violet.", "Night on Solis-V arrived in a single breath."],
-      22: ["They built a windbreak from fallen silica slabs.", "The watch ticked steadily against the surf.", "Sora traced a map in the cooling glaze."],
-      23: ["At dawn, the sea turned the color of crushed copper.", "The scout lifted off with shards humming in the hold.", "Solis-V faded into a golden thread."],
-      24: ["Ahead, green mist parted around floating trunks.", "Mycelia Prime welcomed them with a low chord.", "The next world was already singing."],
-
-      25: ["Lir hung upside-down from a luminous bough.", "Spore-lanterns pulsed along his collarbone.", "He dropped lightly onto the mossy walkway."],
-      26: ["The forest had no ground—only layered canopies.", "Bhargav clipped his harness to a braided vine.", "Every step released a shower of warm pollen."],
-      27: ["Lir's root-map glowed whenever the watch chimed.", "He recognized the amber shards from Sora's tide.", "'She kept the old song alive,' Lir whispered."],
-      28: ["A swarm of silver moths mapped the canyon ahead.", "They formed rings around a hollow beacon tree.", "Inside, ancient logs hummed in binary pulses."],
-      29: ["Vine-bridges creaked as a gale swept the valley.", "One tether snapped, swinging the scout sideways.", "Bhargav anchored the winch before the hull struck."],
-      30: ["Lir pressed his palm to the damaged spar.", "Living fibers knit across the scorched alloy.", "The forest healed what metal could not."],
-      31: ["A harvest drone descended from the upper mist.", "It carried a seed pod shaped like a pocket watch.", "Lir opened it to reveal a star-chart."],
-      32: ["The twist hit when the chart zoomed in.", "It showed ten universes linked like chain mail.", "And Earth sat at the center of a closing loop."],
-      33: ["Spores gathered around the scout's intake vents.", "The engines coughed once, then purred like a cat.", "Lir climbed aboard without looking back."],
-      34: ["A chorus rose from ten thousand branches at once.", "The melody vibrated straight through Bhargav's teeth.", "Even the brass watch seemed to keep time with it."],
-      35: ["They broke through the upper spore ceiling.", "Above them hung two blinding suns locked in orbit.", "Mycelia Prime vanished beneath a silver veil."],
-      36: ["The scout's compass shifted toward Helios Binary.", "A storm of solar wind awaited at the rim.", "Lir braced for the heat."],
-
-      37: ["Helios Binary split every shadow in two.", "One edge was crisp ink; the other burned amber.", "Vexis met them on a bridge of fused quartz."],
-      38: ["The Aurelian architect wore brass lenses.", "He measured distances by how long light took to bend.", "'You are late,' he told Bhargav calmly."],
-      39: ["Spire bells rang out in uneven intervals.", "Bhargav checked his watch and gasped.", "Twenty minutes here had cost three days' drift."],
-      40: ["Vexis led them past rotating sundial rings.", "Each ring held a city suspended in tension.", "Below, molten rivers fed the twin cores."],
-      41: ["An alarm flared on the scout's chronometer.", "The watch's escapement was racing to catch up.", "Vexis cooled it with a jet of liquid argon."],
-      42: ["In the archive chamber, old maps hung like tapestries.", "One showed a backyard identical to 2026.", "A pencil note in the margin read: 'Keep walking.'"],
-      43: ["Solar flares lashed the outer parapet.", "Vexis locked the shutters with a single lever.", "The citadel groaned like a living pendulum."],
-      44: ["Lir's spores curled tightly against the cold.", "Sora's shards chimed a warning frequency.", "The twin stars were pulling the corridor off-axis."],
-      45: ["Vexis revealed the truth of the citadel.", "It wasn't a home—it was a time-brake.", "Without it, travelers arrived before they left."],
-      46: ["Bhargav traded a calibration reading for passage.", "Vexis etched a new glyph onto the watch bezel.", "The brass now glowed faintly along its rim."],
-      47: ["They launched inside a narrow eclipse window.", "Behind them, the twin suns merged into a ring.", "Helios Binary fell silent."],
-      48: ["Ahead, a wall of water arched over empty sky.", "Thalassa Flip had no horizon to trust.", "The real ocean was above them."],
-
-      49: ["Maren guided the scout into a vertical current.", "Silver fish swam past the cockpit glass.", "Gravity flipped so smoothly nobody fell."],
-      50: ["The Pelagid pilot spoke in short sonar clicks.", "Her suit shimmered with iridescent scales.", "She pointed toward a cathedral of coral."],
-      51: ["Rain fell upward in glittering threads.", "Bhargav watched droplets merge with the ceiling sea.", "Everything felt reversed and strangely peaceful."],
-      52: ["Deep inside a trench, a sunken gate hummed.", "Pressure gauges climbed past their red marks.", "Maren balanced the ballast with a flick."],
-      53: ["A shadow drifted out of the upper kelp.", "It was a derelict cruiser from an earlier age.", "Its beacon still blinked 'RETURN TO 2026'."],
-      54: ["Bhargav boarded the drift-lock with a tether.", "Inside, a brass plate bore his grandfather's initials.", "The watch answered with a sharp, clean click."],
-      55: ["A shear wave tore through the inverted reef.", "Maren spun the nose into the oncoming swell.", "The hull vibrated like a plucked string."],
-      56: ["Lir's seed pod opened another fold.", "Water parted into a tunnel of suspended glass.", "They rode the current straight through."],
-      57: ["Maren saluted as the gate stabilized.", "'Watch the tides,' she clicked softly.", "'They remember where you came from.'"],
-      58: ["The scout emerged into a roaring belt of stone.", "Gravity dropped to a feather's touch.", "Thalassa disappeared behind a curtain of spray."],
-      59: ["Massive gears drifted past in slow formation.", "Each asteroid carried tracks worn by centuries.", "Chronos Drift had begun."],
-      60: ["Bhargav locked onto a brass-plated rim.", "The real clockwork of the ten worlds awaited.", "Chapter 5 closed in silence."],
-
-      61: ["Tamsin welcomed them from a gantry of riveted iron.", "Sparks drifted like fireflies across the belt.", "She tapped a wrench against a colossal cog."],
-      62: ["The Gearwright knew the watch by sound.", "'That's a Mark-IV anchor,' she grinned.", "'Built to keep ten skies from braiding.'"],
-      63: ["Inside the foundry, cogs the size of moons turned.", "Lubricant mist smelled of cedar and hot brass.", "Bhargav sketched the escapement on his pad."],
-      64: ["A jammed tooth threatened the outer ring.", "If it snapped, three universes would shear.", "Tamsin asked for Bhargav's steady hands."],
-      65: ["Working by magnetic boots, they cleared the slag.", "The watch ticked faster as pressure normalized.", "A deep boom echoed through the rock."],
-      66: ["Tamsin showed them the central ledger.", "Every universe had a counter-weight in the belt.", "One slot had been empty since 2026."],
-      67: ["A rogue asteroid broke free from its track.", "It barreled straight toward the relay hub.", "They diverted its spin with a tether pulse."],
-      68: ["Lir's root-map aligned with the brass teeth.", "Together, biology and iron held the line.", "The belt settled back into rhythm."],
-      69: ["Tamsin handed Bhargav a tuning key.", "'Open Prism IV with patience,' she advised.", "'Light cuts harder than steel.'"],
-      70: ["The scout detached from the gantry.", "Behind them, the clockwork belt kept time.", "Every gear sang in unison."],
-      71: ["A prism gate opened like a cut diamond.", "Refracted beams painted the cockpit walls.", "Bhargav felt weightless and clear-headed."],
-      72: ["Chronos Drift vanished into a spectrum.", "Ahead rose spires of living quartz.", "Prism IV had answered."],
-
-      73: ["Thousands of crystal needles hummed in unison.", "The Lumen Swarm gathered like a living chandelier.", "Bhargav kept his hands visible and calm."],
-      74: ["A beam lanced across the scout's bow.", "Instead of melting armor, it projected a welcome.", "Lir's spores glowed bright emerald."],
-      75: ["Inside the vault, mirrors multiplied their crew.", "Every reflection showed a different possible choice.", "One showed Bhargav staying home in 2026."],
-      76: ["The swarm spoke by bending color across stone.", "Violet meant memory; gold meant debt.", "Amber meant the watch was recognized."],
-      77: ["A fracture ran through the central geode.", "Light leaked out in sharp, discordant stabs.", "Bhargav placed the brass watch on the plinth."],
-      78: ["The dissonance quieted into a single chord.", "The hive offered a prism lens for the hull.", "It could focus starlight across dead zones."],
-      79: ["Sora's shards chimed in recognition.", "Even across universes, the allies belonged together.", "The swarm opened an inner gallery."],
-      80: ["Etched into the quartz were names from Earth.", "Future historians had already mapped the ten worlds.", "Bhargav's own name sat near the final gate."],
-      81: ["A sudden tremor shook the cavern ceiling.", "The hive began to fold its outer wings.", "Time to leave was now."],
-      82: ["They carried the prism lens back to the bay.", "The scout's sensors brightened immediately.", "Prism IV sang a farewell note."],
-      83: ["Beyond the exit lay an ink-black corona.", "No stars twinkled inside the outer ring.", "Umbra Nine waited in total quiet."],
-      84: ["The comms went dead before the hull crossed.", "Chapter 7 ended on a whisper of light.", "Silence took command."],
-
-      85: ["Nyx stood on a ridge of obsidian ash.", "No sound reached the cockpit microphones.", "The Nocturne raised three fingers in a pulse."],
-      86: ["Bhargav answered with the scout's strobe.", "A shared rhythm bridged the acoustic void.", "Fear gave way to razor focus."],
-      87: ["Across Umbra Nine, the Silent Star hung dark.", "It drank radiation instead of spilling it.", "Only its corona traced the horizon."],
-      88: ["Nyx guided them to a vault of frozen echoes.", "Old radio waves from Earth crystallized like frost.", "Bhargav heard a faint song from 1999."],
-      89: ["The watch's ticking felt louder in his chest.", "Without air to carry noise, bone conducted it.", "Every beat was a small rebellion."],
-      90: ["A shadow rift opened beneath their boots.", "Nyx anchored a light-line across the gap.", "They crossed one by one without speaking."],
-      91: ["The Silent Star's gravity tugged at the lens.", "Bhargav boosted the thrusters in short bursts.", "They cleared the rim with meters to spare."],
-      92: ["Nyx pressed a cold slate against the glass.", "It held the coordinates to the Twin Gates.", "A final flash meant safe journey."],
-      93: ["The ash plains fell away into nothingness.", "Even the stars seemed to hold their breath.", "The corridor was close."],
-      94: ["A twin-ringed portal loomed ahead.", "One side shone silver; the other burned bronze.", "The Archivists' threshold had arrived."],
-      95: ["Bhargav checked the watch one last time.", "Its hands moved smoothly toward midnight.", "The final stretch began."],
-      96: ["Chapter 8 closed in absolute poise.", "Every ally had left a mark on the log.", "Now came the reckoning of time."],
-
-      97: ["The Twin Gates framed a hall of endless mirrors.", "Archivists in star-cloth waited along the aisle.", "No one spoke above a breath."],
-      98: ["'You carried ten worlds in one pocket,' said one.", "Glass spools spun with records of Bhargav's path.", "Every turn had a cost written beside it."],
-      99: ["The bronze gate showed Earth still young.", "The silver gate showed towers touching clouds.", "The watch trembled between both pulls."],
-      100: ["Bhargav asked about the people he left behind.", "The Archivists lowered a quiet lens.", "Centuries had passed while he kept faith."],
-      101: ["A rift-storm rattled the mirrored arches.", "Loose timelines tried to bleed into the hall.", "Lir and Sora braced the inner lock."],
-      102: ["Bhargav realized the watch was never a trap.", "It was a bridge built for someone who cared.", "He chose the true return over a shortcut."],
-      103: ["The Archivists stamped the final ledger.", "All ten universes signed the crossing.", "The corridor hummed like a tuning fork."],
-      104: ["One last mirror showed his own backyard.", "Lanterns glowed along a quiet garden path.", "Someone was waiting for the door to open."],
-      105: ["The silver gate parted with a clean chime.", "Momentum carried the scout homeward.", "No alarms sounded."],
-      106: ["Heat shields kissed the upper atmosphere.", "Above them, orbital rings glinted like lace.", "Earth 2500 was awake."],
-      107: ["The watch settled into a steady, warm beat.", "Every gear from Chronos Drift held firm.", "The descent was complete."],
-      108: ["Chapter 9 closed at the edge of dawn.", "The journey's debt was paid in full.", "Home waited below."],
-
-      109: ["The violet seam opened over familiar grass.", "Trees stood tall as cathedrals in the mist.", "Bhargav stepped onto the backyard soil."],
-      110: ["The air smelled of clean rain and jasmine.", "No sirens broke the night—only distant chimes.", "A warm lantern hung by the back step."],
-      111: ["A figure walked out from the veranda shadow.", "She carried a brass compass and a smile.", "'You took the long way around,' she said."],
-      112: ["Around the garden, faint echoes lingered.", "Glass chimes from Solis-V hung from the eaves.", "Spore-lanterns glowed softly along the fence."],
-      113: ["Bhargav lifted the heirloom watch to the light.", "Its face showed a clean, unhurried 2500.", "The ticking matched his own pulse."],
-      114: ["Inside the house, his 2026 notebook rested open.", "New ink filled the final blank pages.", "Every alliance had been preserved."],
-      115: ["Future neighbors gathered by the garden gate.", "They did not crowd him—they honored the road.", "A cup of hot tea waited on the table."],
-      116: ["Bhargav looked up at the ringed sky.", "Ten universes still turned beyond the dark.", "None of them felt unreachable anymore."],
-      117: ["He wrote the closing line in steady script.", "'We left as strangers; we returned as kin.'", "The brass watch clicked once and rested."],
-      118: ["A gentle breeze moved across the lawn.", "The scout vessel dissolved into starlight.", "Its mission was done."],
-      119: ["Dawn broke clear and gold over Earth 2500.", "Bhargav stood tall beside the lantern.", "The chronicle was complete."],
-      120: ["Page 120: Every rift sealed, every story kept.", "From a backyard in 2026 to ten living worlds.", "Year 2500: Ten Universes — by Bhargav."]
-    };
-
     const CHAPTERS_META = [
       { ch: 1, title: "The Backyard Landing", world: "Earth, 2026" },
       { ch: 2, title: "Universe I: The Amber Glass Sea", world: "Solis-V" },
@@ -499,6 +307,139 @@
       { ch: 10, title: "Universe X & Return to Earth 2500", world: "Earth, Year 2500" }
     ];
 
+    // 120 distinct, continuous narrative scenes (no page copies the previous page)
+    const PAGE_SCENES = {
+      1:  "The backyard floodlight blinked twice and went dark, leaving only the cool smell of ozone and crushed mint across the wet grass. In Bhargav's pocket, his grandfather's heirloom brass watch ticked backward once—hard enough to rattle against his knuckles.",
+      2:  "Every blade of lawn inside a ten-foot circle rose straight upright inside a pale violet seam. Across the wall, a neighbor's dog let out a single startled bark before the night settled into an unnatural, breathless hush.",
+      3:  "When Bhargav tried to pivot back toward the porch steps, gravity eased until his sneakers barely kissed the soil. Above the mango tree, a triple-toned chime vibrated straight through the rims of his glasses.",
+      4:  "A Vaelorian scout hull slipped out of the dark without a hint of engine roar, its skin gleaming like wet obsidian. A narrow ramp unfolded cleanly toward the center of the yard, spilling faint blue mist onto the grass.",
+      5:  "Inside the airlock, the atmosphere tasted of crisp mountain rain and static. Curved wall panels dissolved from star-charts into a pulsing waveform that matched the rhythm of the watch in exact harmonic lock.",
+      6:  "That was when Bhargav understood the beam had never been hunting him—it had locked onto the brass watch. He was aboard only because he refused to leave his grandfather's last keepsake lying in the mud.",
+      7:  "A slender, three-fingered pilot tapped a ring of translucent keys and pulled Earth onto the main viewport. In seconds, Bengaluru's lights blurred into a glowing smear, then shrank behind the curve of a sapphire globe.",
+      8:  "A deep hum traveled up through the deck plates, rattling the loose change in Bhargav's jacket. On his wrist, the watch's second hand leaped over two ticks and held steady while space ahead stretched like brushed silk.",
+      9:  "They slipped through the first rift without turbulence, colors melting briefly into warm amber before snapping razor-sharp. An entirely new horizon filled the canopy from rim to rim.",
+      10: "Below the bow stretched an ocean that neither splashed nor foamed. It moved in broad, glassy ribbons that rang like struck crystal goblets whenever the wind scraped across their crests.",
+      11: "The scout banked gracefully over ridges of frozen gold, shadows stretching three times longer than anything Earth's sun ever cast. With a soft thud, the landing struts anchored into the shore.",
+      12: "The hatch hissed open onto Solis-V, and Bhargav took his first breath outside the year 2026. Down by the ringing waterline, a cloaked figure stood waiting as if she had known his arrival time all week.",
+
+      13: "Sora, a Sili-Weaver of the outer tide, knelt beside a slow amber ripple without turning around. Her woven cloak caught the twin glare of the sky like dark oil resting on still water.",
+      14: "'You brought a clock with teeth,' she said in musical chimes that Bhargav's cuff translator rendered in calm cadence. She nodded once toward the brass case still warm against his palm.",
+      15: "Out on the liquid silica, fragments of older vessels drifted like translucent autumn leaves. A thin, echoing sentence drifted off a sunken mast—half static, half human laughter from another century.",
+      16: "Curious despite himself, Bhargav brushed a gloved fingertip across the rim of the tide. Cold fire climbed his knuckles without burning, flashing a quick montage of a launchpad, a wave, and an unfamiliar star.",
+      17: "Sora explained that Solis-V stores every crossing that breaks its horizon. Nothing truly vanishes once it touches the glass sea—even Bhargav's quiet doubts about leaving home rippled softly across the swell.",
+      18: "A sudden tremor cracked a nearby dune into twin reflective planes, releasing a low rumble from the trench beneath. On the scout's console, proximity alarms blinked amber against the deepening sky.",
+      19: "Without wasting motion, Sora scooped three glowing amber shards into a knotted mesh bag. 'Carry these to the singing spores,' she told him. 'They remember doors you haven't even named yet.'",
+      20: "A rogue swell crested higher than the ridge line, carrying a rusted brass compass suspended inside its glassy wall. Bhargav lunged sideways and hooked it free just before the wave hissed back out to sea.",
+      21: "The salvaged compass spun wildly twice before snapping straight toward zenith. Overhead, twilight bruised from honey-gold to deep violet in the span of a single breath.",
+      22: "They stacked fallen silica slabs into a narrow windbreak and shared quiet silence as the tide chimed below. With a sharp sliver of glass, Sora traced a looping three-world route across the cooling glaze.",
+      23: "At dawn, the amber sea shifted to the color of hammered copper. The scout lifted smoothly into the glare with Sora's shards singing gently inside the cargo net.",
+      24: "Minutes past the upper atmosphere, green mist parted around colossal trunks floating freely in orbit. Mycelia Prime greeted them with a low, welcoming chord that vibrated through the hull.",
+
+      25: "Lir swung down effortlessly from a luminous bough, tiny spore-lanterns pulsing along his collarbone like breathing fireflies. He landed softly on the mossy catwalk and tilted his head at the human.",
+      26: "Mycelia Prime had no ground at all—only layered canopies stacked miles above a churning cloud floor. Bhargav clipped his safety tether to a braided vine as warm pollen drifted upward past his shoulders.",
+      27: "The moment Bhargav pulled out Sora's amber shards, Lir's bioluminescent root-map flared bright emerald. 'She kept the old song alive,' he murmured, tracing a glowing path along his forearm.",
+      28: "A ribbon of silver moths poured ahead of them, weaving clean rings around a hollow beacon tree. Inside its bark, ancient root-nodes blinked in crisp binary rhythms that matched the brass watch.",
+      29: "A sudden valley gale snapped the outer vine bridge, whipping the scout's tether sideways into a trunk. Bhargav slammed his boot against a cleat and hauled the winch tight before the hull could scrape bare.",
+      30: "Lir knelt beside the bent alloy spar and laid both palms flat against the scorch mark. Living pale fibers crept across the metal gap, knitting the frame stronger than it had left the dock.",
+      31: "A quiet harvest drone drifted down through the canopy haze, holding a seed pod shaped uncannily like a pocket watch. Lir twisted its stem until it unfolded into a three-dimensional star-chart.",
+      32: "When the chart zoomed out, Bhargav went completely still. Ten universes sat linked like rings of interlocking chain mail—and Earth sat dead center inside a loop that was slowly pulling tight.",
+      33: "Glowing spores gathered around the scout's intake vents, flushing away the silica dust from Solis-V. The engines coughed once, cleared, and settled into a deep, steady purr.",
+      34: "Ten thousand branches began to sing in unison as they prepared to launch, a chord so rich it hummed right behind Bhargav's eyes. Even the brass watch kept clean beat with the forest.",
+      35: "They climbed cleanly past the upper spore ceiling into open sky. Waiting beyond the mist were two blinding suns locked in a tight, relentless binary waltz.",
+      36: "The compass needle swung briskly toward Helios Binary while solar static crackled across the glass. Lir buckled into the co-pilot harness and braced calmly for the heat.",
+
+      37: "Helios Binary cast two overlapping shadows beneath Bhargav's boots—one razor-sharp ink, the other bruised gold. Waiting on a bridge of fused quartz stood Vexis, an Aurelian architect draped in brass lenses.",
+      38: "Vexis measured distance by the subtle bend of twin starlight rather than straight lines. 'You are late,' he observed quietly, lowering his astrolabe just enough to inspect Bhargav's face.",
+      39: "Hollow obelisk bells rang out in uneven, haunting intervals across the citadel. When Bhargav glanced down at his watch, his breath caught—twenty minutes here had cost three days on the scout's clock.",
+      40: "They walked past colossal rotating sundial rings, each holding an entire district balanced on cables of light. Far below, molten copper rivers fed the pulsing hearts of the twin reactors.",
+      41: "An urgent chime pierced the corridor as the watch's escapement spun out of phase to catch up. Vexis vented a thin plume of liquid argon across the bezel, cooling the gears before they could seize.",
+      42: "Inside the observatory archive, woven star-maps hung like royal tapestries. One faded cloth depicted a quiet backyard identical to 2026, with a single pencil note in the margin: 'Keep walking.'",
+      43: "A violent solar flare lashed the outer quartz shutters, turning the hall momentarily white. Vexis hauled a heavy brass lever down, and the entire citadel groaned like an iron pendulum.",
+      44: "Lir's spore-lanterns curled tight against the sudden thermal drop while Sora's amber shards sang a warning pitch. The twin stars were nudging the next transit corridor dangerously off-axis.",
+      45: "Vexis stepped back from the rail and finally explained Helios Binary's true purpose. It had never been built as a palace—it was a planetary time-brake keeping travelers from arriving before they left.",
+      46: "In exchange for Bhargav's clean sensor log, Vexis etched a fine alignment glyph onto the watch rim. The brass caught the blue sun and glowed with a steady, reassuring warmth.",
+      47: "They launched through a razor-thin eclipse slot just as the shutters rattled open. Behind the tail, both suns overlapped into a single blinding crown of gold.",
+      48: "Ahead waited a sight that broke every instinct in Bhargav's body: an ocean arched cleanly over an empty sky. Thalassa Flip had no trustworthy horizon left.",
+
+      49: "Maren, a Pelagid pilot clad in iridescent scales, guided the scout cleanly into a vertical updraft. Silver fish flickered past the cockpit glass as gravity inverted so smoothly no one left their seat.",
+      50: "She communicated in crisp sonar clicks that translated into dry, practical humor. Pointing a gloved fin upward, she traced the glowing ridge of a coral cathedral hanging inverted from the clouds.",
+      51: "Rain fell upward in neat silver needles, stitching the lower mist straight into the overhead sea. Bhargav rested his forehead against the viewport, strangely comforted by the quiet reversal.",
+      52: "Deep inside a suspended trench, a ringed transit gate throbbed against the pressure. Maren adjusted the ballast with two effortless flicks as the gauges climbed toward the red band.",
+      53: "A massive dark silhouette drifted free from the hanging kelp forest—a derelict cruiser from an older crossing. Its beacon still blinked a single exhausted loop: 'RETURN TO 2026.'",
+      54: "Bhargav clipped onto a guide tether and drifted over to the cruiser's lock. Riveted above the hatch sat a tarnished brass plate carrying his grandfather's exact initials.",
+      55: "Before he could unlatch the panel, a shear current slammed across the inverted reef. Maren spun the nose sharply into the swell, turning the hull into a blade until the roar faded.",
+      56: "Lir's seed pod split a narrow pocket of calm air through the water column. The scout rode the dry tunnel straight toward the glowing gate while foam roared inches outside.",
+      57: "Maren lingered at the rim as the lock stabilized and snapped a crisp two-finger salute. 'Watch the tides,' her translator clicked softly. 'They always remember where you began.'",
+      58: "They burst clear of Thalassa Flip into a roaring belt of drifting stone and iron. Gravity snapped away to a feather's touch, leaving droplets floating softly around the console.",
+      59: "Slowly, monumental shapes emerged from the dust: gears the size of continents meshing in dead silence. Every asteroid bore tracks polished bright by centuries of rotation.",
+      60: "Bhargav eased the ship alongside a riveted brass rim as Chronos Drift loomed ahead. The real machinery holding ten universes apart was humming right beneath their boots.",
+
+      61: "Tamsin waved them in from a suspended gantry, welding sparks drifting like lazy orange fireflies across the vacuum. She tapped a heavy wrench twice against a colossal cog that rang deep and true.",
+      62: "The Gearwright knew Bhargav's heirloom watch the instant she heard its tick. 'That's a Mark-IV anchor,' she grinned beneath her visor. 'Built to keep ten skies from braiding into one.'",
+      63: "Inside the asteroid foundry, wheels the width of valleys rotated with hushed, terrifying grace. Oil mist smelled faintly of wet cedar and heated brass as Bhargav sketched the escapement.",
+      64: "A warped tooth screeched along the outer ring, throwing off sharp arcs of blue heat. If the cog sheared clean through, three neighboring universes would slip straight out of alignment.",
+      65: "Braced by magnetic boots, Bhargav and Tamsin cleared the hardened slag before the next full rotation. As the tooth dropped flush into its notch, the entire belt exhaled a deep resonant boom.",
+      66: "Back in the control balcony, Tamsin tapped open a holographic ledger listing every connected universe. Ten counter-weights burned bright green—except one slot left blank since 2026.",
+      67: "A stray fragment tore loose from an upper rim and hurtled directly toward the relay mast. Tamsin fired a magnetic pulse tether, nudging the rock's spin cleanly past the solar array.",
+      68: "Lir pressed his glowing root-map flush against the bronze timing wheel, syncing organic rhythm with machined iron. The belt hummed back into dead-center perfection.",
+      69: "Before they cast off, Tamsin pressed a slender tuning key into Bhargav's glove. 'Meet Prism IV gently,' she warned. 'Pure light cuts much cleaner than steel.'",
+      70: "The scout disengaged smoothly from the gantry, gliding backward through the ticking cavern of brass and stone. Behind them, every gear kept steady, faithful time.",
+      71: "At the far edge of the belt, a faceted doorway opened like a freshly cut diamond. Fractured shafts of rainbow washed warmly across every panel inside the cockpit.",
+      72: "Chronos Drift dissolved into pure spectrum as living quartz spires rose from a pale fog. Prism IV had heard the tuning key and answered.",
+
+      73: "Thousands of hovering crystal needles vibrated together in an airy chorus as the Lumen Swarm gathered ahead. Bhargav lifted both hands openly beside the console and held his breath.",
+      74: "A focused beam sliced cleanly across the scout's bow—only to bloom into a rotating welcome crest rather than a weapon. Beside him, Lir's spore-lanterns flared triumphant emerald.",
+      75: "Inside the soaring vault, flawless mineral mirrors multiplied their reflection down endless halls. One panel showed Bhargav still standing on his wet lawn in 2026, watching the light vanish.",
+      76: "The swarm spoke strictly through color bent across angled facets: violet for memory, silver for endurance, deep amber for debt repaid. When gold settled over the watch, the hall fell quiet.",
+      77: "A hairline crack split the central geode, leaking sharp stabs of dissonant white light. Stepping forward calmly, Bhargav laid his grandfather's brass watch flat upon the crystal plinth.",
+      78: "The harsh scatter collapsed instantly into a single warm chord that steadied the cavern walls. In gratitude, the hive formed a polished prism lens and fitted it over the scout's main sensor.",
+      79: "Sora's amber shards chimed softly inside their bag, harmonizing with the quartz dome overhead. Every ally they had met along the road still echoed inside the ship.",
+      80: "Fine script etched along the rear gallery caught Bhargav's eye—a roster of future travelers honored across Earth's archives. His own name rested quietly beside the tenth door.",
+      81: "A sharp rumble rolled through the vault as the outer crystal wings began to fold inward for eclipse. Lir tapped the hatch control and signaled it was time to climb.",
+      82: "With the new prism lens mounted, the cockpit telemetry lit crisp and wide even against deep void. Prism IV released one last bell-like chord as they cleared the spires.",
+      83: "Waiting beyond the spectrum lay a ring of utter, ink-black stillness where not a single star flickered. Umbra Nine hung silent in the distance.",
+      84: "One by one, the audio channels faded into zero as the bow crossed the outer corona. Chapter 7 closed on a clean pulse of light.",
+
+      85: "Nyx stood poised along a ridge of dark obsidian ash, completely untouched by the acoustic dead zone. Raising three fingers, the Nocturne signaled in crisp, measured flashes.",
+      86: "Bhargav answered immediately using the scout's bow strobe, establishing a steady call-and-response rhythm. Without sound to amplify panic, every choice felt suddenly sharp and calm.",
+      87: "Overhead, the Silent Star hung like a velvet hole drinking light instead of spilling it. Only a razor-thin ring of pale silver traced the edge of the dark sky.",
+      88: "Nyx led them down into a sunken vault filled with translucent frost columns. Each crystal held an old radio broadcast swept out from Earth—Bhargav caught the faint echo of a 1999 song.",
+      89: "In absolute silence, the ticking of the brass watch seemed to echo inside his own ribs. Every beat felt stubborn, alive, and unmistakably human.",
+      90: "A jagged shadow rift split the ridge directly across their path back to the hull. Nyx anchored a braided light-line across the drop, and the crew crossed cleanly without a single wasted glance.",
+      91: "Gravity from the Silent Star dragged hard at the prism lens as the engines lit. Short, disciplined thruster bursts carried them clear of the rim with only meters to spare.",
+      92: "At the outer perimeter, Nyx pressed a cool slate tile against the cockpit glass bearing coordinates for the Twin Gates. One brief pulse of silver wished them safe crossing.",
+      93: "The ash plains dissolved cleanly into dark velvet behind them. Ahead, the silence softened into anticipation.",
+      94: "Two monumental rings rose from the fog—one hammered bronze, the other polished mirror-silver. The Twin Gates waited without guards or locks.",
+      95: "Bhargav glanced down at the watch face and noticed the hands gliding smoothly toward midnight. The longest leg of the journey was nearly paid.",
+      96: "Every friend along the ten-world road had left a mark in his pack and on his hull. Ahead lay only the Archivists and the true ledger of time.",
+
+      97: "The hall between the Twin Gates stretched endlessly behind curved walls of quiet glass. Tall Archivists draped in woven star-cloth stood neatly along the aisle in complete composure.",
+      98: "'You carried ten living worlds inside one coat pocket,' an Archivist murmured, lifting a spinning glass spool. Threads of light traced every turn Bhargav had made from Solis-V to Umbra Nine.",
+      99: "To his left, the bronze ring framed Earth still loud and hurried in 2026. To his right, the silver ring revealed sweeping green towers rising gently toward orbital lace.",
+      100: "Bhargav asked quietly how much time had slipped past his own front gate. The Archivists lowered a clear focusing lens without hiding a single number: centuries had moved forward.",
+      101: "A sudden rift-storm shuddered through the mirrored arches, spilling stray fragments of mismatched years across the floor. Lir and Sora stepped forward instinctively to brace the inner lock.",
+      102: "Standing in the glare, Bhargav understood the watch had never been a cruel trap—it was a bridge entrusted to someone willing to keep faith. He chose the honest return over any shortcut.",
+      103: "The Archivists stamped the final bronze ledger and turned away from the bronze gate. Every universe along the chain hummed one unified note of consent.",
+      104: "A single clear mirror lingered open before them, showing a quiet backyard drenched in soft evening lantern light. Someone stood near the back step waiting for the door to open.",
+      105: "The silver gate slid wide with a pure, unhurried chime. Momentum lifted the scout forward into the homeward lane without a single warning light.",
+      106: "Heat shields kissed Earth's upper atmosphere in a gentle veil of rose-gold. Far above the clouds, clean orbital rings shimmered like silver lace across the night.",
+      107: "Every patched spar from Mycelia Prime and brass tooth calibrated at Chronos Drift held rock solid. Beneath them, a peaceful future waited quietly.",
+      108: "Chapter 9 closed at the edge of morning with the journey's debt finally settled. Home waited right below the mist.",
+
+      109: "The violet seam dissolved neatly over wet, familiar grass—yet the neighborhood trees rose tall and proud as quiet cathedrals. Bhargav stepped off the ramp onto soil that smelled like home.",
+      110: "Night air carried clean rain and blooming jasmine instead of traffic exhaust. No harsh sirens cut the dark; only distant orbital bells drifted faintly across the ridge.",
+      111: "A calm figure stepped forward out of the veranda shadow holding a warm brass compass and an easy smile. 'You took the scenic route,' she teased softly, extending her hand.",
+      112: "Along the eaves hung delicate amber chimes shaped like Solis-V glass, while soft spore-lanterns from Mycelia Prime pulsed gently along the garden fence.",
+      113: "Bhargav lifted his grandfather's heirloom watch into the lantern glow. Its hands rested cleanly inside the year 2500, ticking in effortless match with his own heart.",
+      114: "Inside the study lay his old 2026 notebook open to the final pages. Generations of keepers had carefully copied every coordinate, note, and alien name he had earned.",
+      115: "By dawn, neighbors paused politely beside the garden gate without crowding the porch. A steaming cup of tea waited patiently on the wooden table.",
+      116: "Looking up through the clear morning air, Bhargav traced the ringed sky above Bengaluru's future horizon. Ten universes still turned beyond the dark—and none felt out of reach.",
+      117: "He picked up a pen and wrote a single steady line across the bottom margin: 'We left as strangers; we returned as kin.'",
+      118: "A light breeze moved across the lawn as the Vaelorian scout softened into drifting starlight. Its long errand had finally come to rest.",
+      119: "Gold morning spilled effortlessly across Earth 2500. Beside the lantern, Bhargav stood quietly with nothing left to prove and every promise kept.",
+      120: "Page 120: Every rift sealed, every alliance honored, every voice remembered. From a backyard in 2026 to ten living universes—Year 2500: Ten Universes, by Bhargav."
+    };
+
     const PAGES = [
       { type: "front", label: "Front Cover", ch: 0, img: FRONT_COVER_IMG, bgImg: FRONT_COVER_IMG },
       { type: "toc", label: "Table of Contents", ch: 0, img: TOC_BG_IMG, bgImg: TOC_BG_IMG }
@@ -508,14 +449,16 @@
       for (let p = 1; p <= 12; p++) {
         const pageNum = (c.ch - 1) * 12 + p;
         const img = STORY_IMAGE_URLS[pageNum - 1];
-        const paragraphs = PAGE_SCENES[pageNum] || [`Page ${pageNum} of ${c.title}.`];
+        const text = PAGE_SCENES[pageNum];
         PAGES.push({
           type: "story", ch: c.ch, chTitle: c.title, world: c.world, chPage: p, pageNum,
-          img, bgImg: img, cap: `${c.world} • Page ${pageNum}`, paragraphs
+          img, bgImg: img, cap: `${c.world} • Page ${pageNum}`,
+          paragraphs: [text]
         });
       }
     });
 
+    // Dedicated End Page stays right after Page 120 in 2 Pages mode; Back Cover is separate
     PAGES.push({ type: "end", label: "End Page", ch: 10, img: END_PAGE_IMG, bgImg: END_PAGE_IMG });
     PAGES.push({ type: "back", label: "Back Cover", ch: 11, img: BACK_COVER_IMG, bgImg: BACK_COVER_IMG });
 
@@ -536,7 +479,7 @@
       } catch (_) {}
     }
 
-    let mode = "dual", manualModeOverride = false, fontSize = 0.9, speaking = false, turning = false;
+    let mode = "dual", manualModeOverride = false, fontSize = 0.94, speaking = false, turning = false;
     let cursor = Number(storage.get("y2500_cursor") || 0);
     if (Number.isNaN(cursor) || cursor < 0 || cursor >= PAGES.length) cursor = 0;
 
@@ -702,8 +645,8 @@
     sfxBtn.addEventListener("click", () => { sfxEnabled = !sfxEnabled; sfxBtn.classList.toggle("active-pill", sfxEnabled); sfxBtn.textContent = sfxEnabled ? "SFX" : "Mute"; });
     document.getElementById("ribbonBtn").addEventListener("click", () => { storage.set("y2500_bookmark", String(cursor)); navInfo.textContent = "Bookmark saved!"; setTimeout(paintStatic, 900); });
     fullscreenBtn.addEventListener("click", () => { if (!document.fullscreenElement) { document.documentElement.requestFullscreen?.(); fullscreenBtn.textContent = "Exit"; } else { document.exitFullscreen?.(); fullscreenBtn.textContent = "Full"; } });
-    document.getElementById("fontUpBtn").addEventListener("click", () => { fontSize = Math.min(1.06, Number((fontSize + 0.04).toFixed(2))); document.documentElement.style.setProperty("--font-sz", `${fontSize}rem`); });
-    document.getElementById("fontDownBtn").addEventListener("click", () => { fontSize = Math.max(0.74, Number((fontSize - 0.04).toFixed(2))); document.documentElement.style.setProperty("--font-sz", `${fontSize}rem`); });
+    document.getElementById("fontUpBtn").addEventListener("click", () => { fontSize = Math.min(1.12, Number((fontSize + 0.04).toFixed(2))); document.documentElement.style.setProperty("--font-sz", `${fontSize}rem`); });
+    document.getElementById("fontDownBtn").addEventListener("click", () => { fontSize = Math.max(0.76, Number((fontSize - 0.04).toFixed(2))); document.documentElement.style.setProperty("--font-sz", `${fontSize}rem`); });
     document.getElementById("tocOpenBtn").addEventListener("click", () => { drawer.classList.add("open"); backdrop.classList.add("open"); });
     document.getElementById("tocCloseBtn").addEventListener("click", () => { drawer.classList.remove("open"); backdrop.classList.remove("open"); });
     backdrop.addEventListener("click", () => { drawer.classList.remove("open"); backdrop.classList.remove("open"); });
