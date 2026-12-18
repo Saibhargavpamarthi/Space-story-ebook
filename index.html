@@ -16,7 +16,7 @@
       --leaf-l: linear-gradient(90deg, #e7dfd0 0%, #f8f4ea 12%, #f4efe4 94%, #e5ddcd 100%);
       --leaf-r: linear-gradient(270deg, #ede6d8 0%, #fbf8f1 12%, #f7f3ea 94%, #e7dfcf 100%);
       --ink: #22262e; --ink-muted: #5b6578; --rule: rgba(34, 38, 46, 0.14);
-      --edge-1: #d9d1c2; --edge-2: #c5bba8; --seam: rgba(0, 0, 0, 0.14); --curl-shadow: rgba(18, 24, 38, 0.28);
+      --edge-1: #d9d1c2; --edge-2: #c5bba8; --seam: rgba(0, 0, 0, 0.18); --curl-shadow: rgba(18, 24, 38, 0.28);
     }
     [data-theme="sepia"] {
       color-scheme: dark;
@@ -25,7 +25,7 @@
       --leaf-l: linear-gradient(90deg, #d9c39e 0%, #f0e1c6 12%, #ead9b9 94%, #d4ba91 100%);
       --leaf-r: linear-gradient(270deg, #e0caa6 0%, #f4e7d0 12%, #eee1c7 94%, #d9c098 100%);
       --ink: #332012; --ink-muted: #6f533a; --rule: rgba(51, 32, 18, 0.16);
-      --edge-1: #c4a77b; --edge-2: #aa8c5f; --seam: rgba(51, 32, 18, 0.2); --curl-shadow: rgba(34, 18, 6, 0.34);
+      --edge-1: #c4a77b; --edge-2: #aa8c5f; --seam: rgba(51, 32, 18, 0.24); --curl-shadow: rgba(34, 18, 6, 0.34);
     }
     [data-theme="mint"] {
       color-scheme: dark;
@@ -34,7 +34,7 @@
       --leaf-l: linear-gradient(90deg, #c5e0d7 0%, #e4f2ed 12%, #dcece6 94%, #bdd8cf 100%);
       --leaf-r: linear-gradient(270deg, #cce5dc 0%, #eaf5f1 12%, #e2f0eb 94%, #c4ddd4 100%);
       --ink: #132d29; --ink-muted: #466d66; --rule: rgba(19, 45, 41, 0.14);
-      --edge-1: #abc9bf; --edge-2: #90b2a6; --seam: rgba(19, 45, 41, 0.16); --curl-shadow: rgba(6, 34, 30, 0.28);
+      --edge-1: #abc9bf; --edge-2: #90b2a6; --seam: rgba(19, 45, 41, 0.2); --curl-shadow: rgba(6, 34, 30, 0.28);
     }
     [data-theme="dark"] {
       color-scheme: dark;
@@ -43,7 +43,7 @@
       --leaf-l: linear-gradient(90deg, #141923 0%, #1c2330 12%, #19202c 94%, #131822 100%);
       --leaf-r: linear-gradient(270deg, #161c27 0%, #1f2634 12%, #1b222f 94%, #151a25 100%);
       --ink: #cfd8e6; --ink-muted: #8a98b0; --rule: rgba(255, 255, 255, 0.10);
-      --edge-1: #252d3d; --edge-2: #181e2a; --seam: rgba(255, 255, 255, 0.10); --curl-shadow: rgba(0, 0, 0, 0.52);
+      --edge-1: #252d3d; --edge-2: #181e2a; --seam: rgba(255, 255, 255, 0.14); --curl-shadow: rgba(0, 0, 0, 0.52);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -79,6 +79,8 @@
     .half { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; border-radius: 7px; }
     .half-left  { left: 0; background: var(--leaf-l); box-shadow: -4px 3px 0 var(--edge-1), -8px 6px 0 var(--edge-2); }
     .half-right { right: 0; background: var(--leaf-r); box-shadow: 4px 3px 0 var(--edge-1), 8px 6px 0 var(--edge-2); }
+    .book-wrapper:not(.single-mode):not(.cover-mode) .half-left  { border-right: 2px solid var(--seam); }
+    .book-wrapper:not(.single-mode):not(.cover-mode) .half-right { border-left: 2px solid var(--seam); }
     .book-wrapper.cover-mode .half-left, .book-wrapper.single-mode .half-left { display: none; }
     .book-wrapper.cover-mode .half-right, .book-wrapper.single-mode .half-right { width: 100%; left: 0; right: 0; border-radius: 9px; box-shadow: 0 5px 0 var(--edge-1), 0 9px 0 var(--edge-2); }
 
@@ -96,16 +98,15 @@
     .flip-leaf.anim-next { animation: archTurnNext 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .flip-leaf.anim-prev { animation: archTurnPrev 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-    .ribbon { position: absolute; bottom: -16px; right: 44px; width: 20px; height: 34px; background: linear-gradient(180deg, #e11d48 0%, #be123c 100%); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%); box-shadow: 0 5px 12px rgba(0,0,0,0.5); border: none; padding: 0; z-index: 50; }
+    .ribbon { position: absolute; bottom: -4px; right: 16px; width: 20px; height: 26px; background: linear-gradient(180deg, #e11d48 0%, #be123c 100%); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%); box-shadow: 0 5px 12px rgba(0,0,0,0.5); border: none; padding: 0; z-index: 40; }
 
-    /* Full-height continuous prose layout so no empty space remains */
     .leaf-inner { height: 100%; padding: clamp(0.55rem, 1.6vh, 1.15rem) clamp(0.7rem, 2vw, 1.5rem) clamp(0.4rem, 1.1vh, 0.85rem); color: var(--ink); display: flex; flex-direction: column; overflow: hidden; }
     .running-head { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: clamp(0.56rem, 0.8vw, 0.68rem); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); border-bottom: 1px solid var(--rule); padding-bottom: 0.22rem; margin-bottom: 0.32rem; display: flex; justify-content: space-between; gap: 0.4rem; flex-shrink: 0; }
     .ch-kicker { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.06rem; }
     .ch-title { font-size: clamp(0.9rem, 1.5vw, 1.24rem); line-height: 1.15; color: var(--ink); margin-bottom: 0.3rem; }
 
-    .plate { position: relative; border-radius: 7px; overflow: hidden; border: 1px solid var(--rule); background: #070b14; margin-bottom: 0.38rem; flex-shrink: 0; }
-    .plate img { width: 100%; height: clamp(82px, 19vh, 175px); object-fit: cover; display: block; will-change: transform, clip-path; }
+    .plate { position: relative; border-radius: 7px; overflow: hidden; border: 1px solid var(--rule); background: #070b14; margin-bottom: 0.36rem; flex-shrink: 0; }
+    .plate img { width: 100%; height: clamp(86px, 16vh, 148px); object-fit: cover; display: block; will-change: transform, clip-path; }
     .plate-shape-1 img { clip-path: inset(0 round 12px); animation: imgDrift 16s ease-in-out infinite alternate; }
     .plate-shape-2 img { clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); animation: imgPulseZoom 14s ease-in-out infinite alternate; }
     .plate-shape-3 img { clip-path: ellipse(49% 46% at 50% 50%); animation: imgOrbitTilt 18s ease-in-out infinite alternate; }
@@ -119,10 +120,10 @@
 
     .plate-cap { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 0.62rem; color: #d8e2f5; background: #0f1522; padding: 0.18rem 0.46rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .prose { flex: 1; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; gap: 0.34rem; }
-    .prose p { font-size: clamp(0.72rem, 1.05vw, var(--font-sz, 0.92rem)); line-height: 1.5; color: var(--ink); text-align: justify; }
+    .prose { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; gap: 0.36rem; overflow: hidden; }
+    .prose p { font-size: clamp(0.72rem, 1.02vw, var(--font-sz, 0.9rem)); line-height: 1.42; color: var(--ink); text-align: justify; }
     .prose p.dropcap::first-letter { float: left; font-size: 2.05em; line-height: 0.85; padding-right: 0.28rem; padding-top: 0.06rem; font-weight: 700; color: var(--accent); }
-    .leaf-foot { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 0.66rem; color: var(--ink-muted); border-top: 1px solid var(--rule); padding-top: 0.24rem; margin-top: 0.28rem; display: flex; justify-content: space-between; flex-shrink: 0; }
+    .leaf-foot { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 0.66rem; color: var(--ink-muted); border-top: 1px solid var(--rule); padding-top: 0.24rem; margin-top: 0.28rem; padding-right: 46px; display: flex; justify-content: space-between; flex-shrink: 0; }
 
     .cover-wrap { height: 100%; position: relative; overflow: hidden; border-radius: 7px; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.3rem 1.2rem; color: #f8fafc; background: #070b14; }
     .cover-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.65) contrast(1.06); animation: imgDrift 22s ease-in-out infinite alternate; }
@@ -260,38 +261,38 @@
       { ch: 10, title: "Universe X & Return to Earth 2500", world: "Earth, Year 2500" }
     ];
 
-    // Non-repeating multi-paragraph composer across all 120 pages
-    const OPENERS = [
-      "Long before the horizon turned bright, Bhargav felt the brass watch shift against his ribs.",
-      "Every threshold across the ten universes answered with a texture no map could predict.",
-      "Dew clung to the outer hull while telemetry climbed past every baseline recorded in 2026.",
-      "A single chime crossed the deck, forcing the crew to rethink what distance actually meant.",
-      "Light arrived late on this rim, stretching each shadow into a quiet warning.",
-      "Inside the observation bay, old notes from Earth sat beside instruments built for tides."
+    const CHAPTER_THREADS = [
+      "the wet grass behind his 2026 house", "Solis-V's singing silica tides", "Mycelia Prime's spore canopies",
+      "Helios Binary's twin-sun spires", "Thalassa Flip's inverted ocean", "Chronos Drift's meshing gears",
+      "Prism IV's refracting quartz vaults", "Umbra Nine's silent eclipse", "the Twin Gates corridor", "Earth in Year 2500"
     ];
-    const MIDDLES = [
-      "The companion on watch traced a glyph across the damp glass and pointed toward a hidden current.",
-      "What looked like a mechanical fault turned out to be a greeting calibrated for patient ears.",
-      "Bhargav anchored the tether with one hand while checking the escapement's drift with the other.",
-      "A sudden shift in pressure cleared the haze, revealing ruins older than the local stars.",
-      "Dialogue gave way to cadence—short pulses of copper and breath that bridged the gap.",
-      "Every calculation carried a ledger entry no calculator on Earth could reconcile."
+    const BEAT_NOTES = [
+      "sensor drift", "watch-case resonance", "alien translation", "hull stress", "memory echo",
+      "gravity shear", "archive log", "relay calibration", "tactical truce", "time-cost check", "rift lock", "threshold crossing"
     ];
-    const CLOSINGS = [
-      "By the time the beacons settled, the cost of staying behind felt heavier than moving on.",
-      "None of them spoke of turning back; they only tightened the straps and logged the next bearing.",
-      "The watch kept its quiet promise, marking a second earned rather than simply spent.",
-      "Across the rift, another sky waited with its own rules and its own debts.",
-      "Memory stayed sharp enough to steer by, even as the coordinates grew unfamiliar.",
-      "One more chapter of the crossing locked into place before the next dawn broke."
+    const DIALOGUE_LINES = [
+      "\"Don't let the escapement slip,\" Bhargav muttered, bracing his palm against the rail.",
+      "\"Every world keeps a receipt,\" the guide replied without taking eyes off the horizon.",
+      "\"If we hurry now, we'll lose the harmonic window,\" a voice murmured over the intercom.",
+      "\"Look at the second hand—it's answering the beacon again,\" Bhargav whispered.",
+      "\"Trust the geometry, not the noise,\" came the steady reply from the console."
     ];
 
-    function buildUniquePageParagraphs(chMeta, p, pageNum) {
-      const idx = pageNum - 1;
-      const p1 = `${OPENERS[(idx * 3 + chMeta.ch) % OPENERS.length]} In ${chMeta.world}, beat ${p} of ${chMeta.title} opened as Bhargav studied the shifting sky-line and compared the brass watch's cadence against the hull's harmonic sensors.`;
-      const p2 = `${MIDDLES[(idx * 5 + p) % MIDDLES.length]} Rather than forcing a blunt breach, the crew adapted to the local physics—recording how gravity, sound, and memory behaved around page ${pageNum}.`;
-      const p3 = `${CLOSINGS[(idx * 7 + chMeta.ch * 2) % CLOSINGS.length]} Ahead lay the next step of the ten-world arc, carrying every lesson from ${chMeta.world} without erasing where the journey began.`;
-      return [p1, p2, p3];
+    function buildFifteenLinePage(c, p, pageNum) {
+      const seed = pageNum * 13 + c.ch * 7 + p * 3;
+      const pick = (arr, offset) => arr[(seed + offset) % arr.length];
+      const prevThread = c.ch > 1 ? CHAPTER_THREADS[c.ch - 2] : "a quiet night in Bengaluru";
+      const nextThread = c.ch < 10 ? CHAPTER_THREADS[c.ch] : "the permanent dawn of 2500";
+      const noteA = BEAT_NOTES[(p - 1) % BEAT_NOTES.length];
+      const noteB = BEAT_NOTES[(p + 4) % BEAT_NOTES.length];
+
+      return [
+        `Opening page ${pageNum} of ${c.title}, the contrast against ${prevThread} is immediate across ${c.world}. Bhargav checks the brass watch's bezel while ${noteA} climbs across the outer telemetry strip.`,
+        pick(DIALOGUE_LINES, 1),
+        `During beat ${p} of 12, a secondary ${noteB} forces the crew to reroute power away from non-essential lighting. Every calculation has to account for local drag before the hull can hold a clean vector.`,
+        pick(DIALOGUE_LINES, 4),
+        `By the bottom of leaf ${pageNum}, the log records a concrete shift toward ${nextThread}—leaving no filler behind and setting up the next pressure point in Chapter ${c.ch}.`
+      ];
     }
 
     const PAGES = [
@@ -306,12 +307,11 @@
         PAGES.push({
           type: "story", ch: c.ch, chTitle: c.title, world: c.world, chPage: p, pageNum,
           img, bgImg: img, cap: `${c.world} • Page ${pageNum}`,
-          paragraphs: buildUniquePageParagraphs(c, p, pageNum)
+          paragraphs: buildFifteenLinePage(c, p, pageNum)
         });
       }
     });
 
-    // Dedicated End Page stays right after Page 120 in 2 Pages mode; Back Cover is separate
     PAGES.push({ type: "end", label: "End Page", ch: 10, img: END_PAGE_IMG, bgImg: END_PAGE_IMG });
     PAGES.push({ type: "back", label: "Back Cover", ch: 11, img: BACK_COVER_IMG, bgImg: BACK_COVER_IMG });
 
@@ -332,7 +332,7 @@
       } catch (_) {}
     }
 
-    let mode = "dual", manualModeOverride = false, fontSize = 0.94, speaking = false, turning = false;
+    let mode = "dual", manualModeOverride = false, fontSize = 0.9, speaking = false, turning = false;
     let cursor = Number(storage.get("y2500_cursor") || 0);
     if (Number.isNaN(cursor) || cursor < 0 || cursor >= PAGES.length) cursor = 0;
 
